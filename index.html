@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>My Music</title>
 <meta name="claude:search" content="A local MP3 player with a liquid glass look, tinted by the colours of the song that is playing. Add MP3 files or a folder; it reads tags and cover art, keeps them in the browser, and plays them with a full-screen player you swipe down to close, a liquid visualizer around the cover, a queue, and playlists you can fill, reorder and edit. Resembles Apple Music on iOS, with a floating glass tab bar and mini player.">
-<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796922209";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
+<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796922414";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday app, calm and exact: My Bimax structure, iOS liquid glass surfaces
@@ -146,6 +146,26 @@ nav .brand,nav .nsub{display:none}
 .m-folded main,.m-landscape main{padding-right:max(66px,env(safe-area-inset-right));padding-bottom:calc(env(safe-area-inset-bottom) + 100px)}
 .m-folded .mini,.m-landscape .mini{left:max(12px,env(safe-area-inset-left));right:max(66px,env(safe-area-inset-right));bottom:max(16px,calc(env(safe-area-inset-bottom) + 8px));max-width:560px}
 .m-portrait main{padding-bottom:calc(env(safe-area-inset-bottom) + 170px)}
+/* scrub the tab bar: hold and slide, it grows, shows names, and a liquid lens follows the finger (Apple Music, iOS 26) */
+nav{touch-action:none}
+nav button{transition:color .3s,transform .35s var(--spring),width .5s var(--spring),height .5s var(--spring),min-height .5s var(--spring),padding .5s var(--spring)}
+.m-phone nav button.on,.m-portrait nav button.on,.m-folded nav button.on,.m-landscape nav button.on,.spanned nav button.on{color:rgb(var(--acc))}
+.lens{position:absolute;z-index:3;top:0;left:0;pointer-events:none;opacity:0;scale:.6;border-radius:999px;transition:opacity .22s ease,scale .45s var(--spring);
+background:radial-gradient(closest-side,rgb(255 255 255/.02),rgb(255 255 255/.08) 72%,rgb(255 255 255/.32));
+box-shadow:inset 0 0 0 1px rgb(255 255 255/.6),inset 5px 0 9px rgb(255 70 190/.38),inset -5px 0 9px rgb(40 210 255/.42),inset 0 6px 10px rgb(255 255 255/.32),inset 0 -6px 10px rgb(0 0 0/.12),0 12px 30px rgb(0 0 0/.32);
+-webkit-backdrop-filter:saturate(1.9) brightness(1.15) contrast(1.05);backdrop-filter:saturate(1.9) brightness(1.15) contrast(1.05)}
+.scrub .lens{opacity:1;scale:1}
+.scrub .nind{opacity:0!important}
+.scrub nav button.on{color:rgb(var(--ink))}
+.scrub nav button.hot{color:rgb(var(--acc))!important;transform:scale(1.1)}
+.scrub nav button span{animation:lbl .35s var(--spring) both}
+@keyframes lbl{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.scrub.m-folded nav,.scrub.m-landscape nav{padding:6px;gap:2px}
+.scrub.m-folded nav button,.scrub.m-landscape nav button{width:66px;height:68px;min-height:68px;border-radius:22px;font-size:11px}
+.scrub.m-folded nav button span,.scrub.m-landscape nav button span{display:block}
+.scrub.m-portrait nav button{height:62px;min-height:62px;width:74px;font-size:11px}.scrub.m-portrait nav button span{display:block}
+.scrub.m-phone nav,.scrub.spanned nav{scale:1.04;transition:scale .45s var(--spring)}
+.m-phone nav,.spanned nav{transition:scale .45s var(--spring)}
 /* desktop: glass sidebar */
 .m-desktop nav{top:12px;bottom:12px;left:12px;width:228px;border-radius:26px;padding:max(18px,calc(env(safe-area-inset-top) + 8px)) 10px 16px;display:flex;flex-direction:column;gap:2px}
 .m-desktop nav .brand,.m-desktop nav .nsub{display:block}.m-desktop nav .brand{font-size:20px;font-weight:700;letter-spacing:-.02em;padding:0 12px}.m-desktop nav .nsub{font-size:12px;color:rgb(var(--mute));padding:0 12px;margin-bottom:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -175,7 +195,7 @@ nav .brand,nav .nsub{display:none}
 .relayout main{animation:relay .45s cubic-bezier(.2,.8,.2,1) both}
 @keyframes relay{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
 </style>
-<nav id="nav" aria-label="Sections"><div class="brand">My Music</div><div class="nsub" id="navsub">Local player</div><div class="nind" id="nind"></div></nav>
+<nav id="nav" aria-label="Sections"><div class="brand">My Music</div><div class="nsub" id="navsub">Local player</div><div class="nind" id="nind"></div><div class="lens" id="lens"></div></nav>
 <div class="tops" id="tops"></div>
 <div class="mini" id="mini"></div>
 </div>
@@ -870,6 +890,44 @@ function settleAnim(type){const h=document.documentElement;if(reduce)return;h.cl
   document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);
 }
 
+
+/* ---------- tab bar scrubbing ---------- */
+{
+  const nav=$('#nav'),lens=$('#lens'),html=document.documentElement;let sc=null,swallow=0;
+  const vert=()=>!SPAN&&(MODE==='folded'||MODE==='landscape');
+  const btns=()=>[...nav.querySelectorAll('button[data-tab]')].filter(b=>b.offsetParent!==null);
+  const place=(px,py)=>{
+    const bs=btns();if(!bs.length)return;const v=vert(),nr=nav.getBoundingClientRect();
+    const cs=bs.map(b=>{const r=b.getBoundingClientRect();return v?r.top+r.height/2:r.left+r.width/2});
+    const p=v?py:px,c=Math.max(cs[0],Math.min(cs[cs.length-1],p));
+    let hot=0;cs.forEach((x,i)=>{if(Math.abs(x-p)<Math.abs(cs[hot]-p))hot=i});
+    bs.forEach((b,i)=>b.classList.toggle('hot',i===hot));
+    if(sc.hot!==bs[hot]){sc.hot=bs[hot];try{navigator.vibrate&&navigator.vibrate(6)}catch(e){}}
+    if(v){const w=nr.width+18,h=Math.min(84,bs[0].offsetHeight+14);lens.style.width=w+'px';lens.style.height=h+'px';lens.style.transform=`translate(${-9}px,${c-nr.top-h/2}px)`}
+    else{const h=nr.height+16,w=Math.min(110,bs[0].offsetWidth+22);lens.style.width=w+'px';lens.style.height=h+'px';lens.style.transform=`translate(${c-nr.left-w/2}px,${-8}px)`}
+  };
+  const start=()=>{if(!sc||sc.on)return;sc.on=true;try{nav.setPointerCapture(sc.id)}catch(e){}html.classList.add('scrub');requestAnimationFrame(()=>place(sc.lx,sc.ly));setTimeout(()=>sc&&place(sc.lx,sc.ly),60)};
+  nav.addEventListener('pointerdown',e=>{
+    if((MODE==='desktop'&&!SPAN)||e.button)return;
+    sc={id:e.pointerId,x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,on:false,hot:null};
+    sc.timer=setTimeout(start,280);
+  });
+  nav.addEventListener('pointermove',e=>{
+    if(!sc)return;sc.lx=e.clientX;sc.ly=e.clientY;
+    if(!sc.on&&Math.hypot(e.clientX-sc.x,e.clientY-sc.y)>7){clearTimeout(sc.timer);start()}
+    if(sc.on)place(e.clientX,e.clientY);
+  });
+  const end=e=>{
+    if(!sc)return;clearTimeout(sc.timer);const s0=sc;sc=null;
+    if(!s0.on)return;
+    swallow=Date.now();html.classList.remove('scrub');
+    nav.querySelectorAll('.hot').forEach(b=>b.classList.remove('hot'));
+    const k=s0.hot?.dataset.tab;
+    if(k&&e.type!=='pointercancel'){if(S.tab===k){libSub=null;listSub=null}S.tab=k;editing=false;save();render()}
+  };
+  nav.addEventListener('pointerup',end);nav.addEventListener('pointercancel',end);nav.addEventListener('lostpointercapture',e=>{if(sc&&sc.on)end(e)});
+  document.addEventListener('click',e=>{if(Date.now()-swallow<350&&e.target.closest('nav')){e.stopPropagation();e.preventDefault()}},true);
+}
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
   const g=k=>e.target.closest(k);let x;
@@ -916,7 +974,7 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='/'){e.preventDefault();closePlayer();S.tab='search';render();$('#q')?.focus()}
 });
 /* no double-tap zoom: swallow a quick second tap's zoom but keep its click */
-{let lastTap=0;document.addEventListener('touchend',e=>{const n=Date.now(),t=e.target;if(n-lastTap<350&&e.changedTouches.length===1&&!t.closest('input,textarea,select,[data-grip]')){e.preventDefault();const b=t.closest('button,[data-tab],[data-i],[data-q],[data-sub],[data-open],[data-pick],[data-open-player],.row');if(b)b.click()}lastTap=n},{passive:false});
+{let lastTap=0;document.addEventListener('touchend',e=>{const n=Date.now(),t=e.target;if(n-lastTap<350&&e.changedTouches.length===1&&!t.closest('input,textarea,select,[data-grip],nav')){e.preventDefault();const b=t.closest('button,[data-tab],[data-i],[data-q],[data-sub],[data-open],[data-pick],[data-open-player],.row');if(b)b.click()}lastTap=n},{passive:false});
 document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false})}
 let dc=0;
 addEventListener('dragenter',e=>{if(e.dataTransfer?.types?.includes('Files')){dc++;$('#drop').classList.add('on')}});
