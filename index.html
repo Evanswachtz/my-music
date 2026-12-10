@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>My Music</title>
 <meta name="claude:search" content="A local MP3 player with a liquid glass look, tinted by the colours of the song that is playing. Add MP3 files or a folder; it reads tags and cover art, keeps them in the browser, and plays them with a full-screen player you swipe down to close, a liquid visualizer around the cover, a queue, and playlists you can fill, reorder and edit. Resembles Apple Music on iOS, with a floating glass tab bar and mini player.">
-<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796924788";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
+<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796924999";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday app, calm and exact: My Bimax structure, iOS liquid glass surfaces
@@ -26,6 +26,7 @@
 :root[data-theme=light]{color-scheme:light;--bg:255 255 255;--card:242 242 247;--hover:229 229 234;--line:224 224 228;--ink:0 0 0;--ink2:40 40 42;--ink3:88 88 92;--mute:128 128 133;--faint:190 190 195;--acc:0 122 255;--bad:255 59 48;--gs:.7;--gsh:.08}
 @supports (animation-timing-function:linear(0,1)){:root{--spring:linear(0,0.0178,0.0645,0.1315,0.2113,0.2982,0.3873,0.4752,0.5591,0.6371,0.7082,0.7715,0.8269,0.8744,0.9144,0.9474,0.974,0.9949,1.0108,1.0224,1.0303,1.0353,1.0378,1.0384,1.0376,1.0356,1.033,1.0299,1.0265,1.0231,1.0197,1.0165,1.0136,1.0109,1.0085,1.0064,1.0046,1.0031,1.0019,1.0009,1.0001,0.9995,0.9991,0.9988,0.9986,0.9985,0.9985,0.9986,1);--spring-soft:linear(0,0.0305,0.1048,0.2025,0.3094,0.4162,0.5168,0.6078,0.6876,0.7557,0.8126,0.8592,0.8966,0.9262,0.949,0.9664,0.9792,0.9885,0.9951,0.9995,1.0023,1.004,1.0048,1.005,1.0049,1.0045,1.004,1.0035,1.003,1.0025,1.002,1.0016,1.0013,1.001,1.0007,1.0005,1)}}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{height:100%;margin:0;overflow:hidden;background:rgb(var(--bg));color:rgb(var(--ink));font:15px/1.5 Inter,system-ui,sans-serif;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
 input,textarea{-webkit-user-select:text;user-select:text}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
@@ -226,6 +227,11 @@ nav{view-transition-name:nav}.mini{view-transition-name:mini}.tops{view-transiti
 .gb{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;color:rgb(var(--ink));background:rgb(var(--ink)/.08);border:1px solid rgb(var(--ink)/.08);transition:transform .35s var(--spring),background-color .2s,color .2s}
 .gb:active{transform:scale(.86)}.gb.on{background:rgb(var(--ink));color:rgb(var(--bg))}
 .gb.big{width:80px;height:80px;background:rgb(var(--ink));color:rgb(var(--bg));border-color:transparent}.gb.mid{width:62px;height:62px;background:none;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.sl{position:relative;height:32px;display:flex;align-items:center;touch-action:none;cursor:pointer;flex:1;outline:none;--p:0%}
+.sl .tr{position:relative;flex:1;height:6px;border-radius:6px;background:rgb(var(--ink)/.2);overflow:hidden;transition:height .25s var(--spring)}
+.sl .fi{position:absolute;left:0;top:0;bottom:0;width:var(--p);background:rgb(var(--ink));border-radius:inherit}
+.sl .kn{position:absolute;left:var(--p);top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:rgb(var(--ink));box-shadow:0 2px 8px rgb(0 0 0/.3);transition:transform .25s var(--spring)}
+.sl.drag .tr{height:10px}.sl.drag .kn{transform:scale(1.35)}.sl:focus-visible .kn{outline:2px solid rgb(var(--acc));outline-offset:2px}
 .rng{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;margin:0;cursor:pointer;--p:0%}
 .rng::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(rgb(var(--ink)),rgb(var(--ink))) 0/var(--p) 100% no-repeat,rgb(var(--ink)/.22)}
 .rng::-moz-range-track{height:6px;border-radius:6px;background:linear-gradient(rgb(var(--ink)),rgb(var(--ink))) 0/var(--p) 100% no-repeat,rgb(var(--ink)/.22)}
@@ -448,20 +454,23 @@ async function tint(){
 }
 
 /* ---------- playback ---------- */
-const au=new Audio();au.preload='auto';
+let au=new Audio();
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 let cur=null,queue=[],base=[],qi=-1,url=null,counted=false,seeking=false,from='Library';
-au.volume=S.vol;
+const PF=new Map();
 const shuffled=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 async function load(i,go=true,at=0){
   if(i<0||i>=queue.length)return;
   qi=i;const t=byId(queue[i]);if(!t){queue.splice(i,1);return load(Math.min(i,queue.length-1),go)}
-  const b=await getBlob(t.id);if(!b){toast('That file is no longer stored');return}
+  const b=mem.get(t.id)||PF.get(t.id)||await getBlob(t.id);if(!b){toast('That file is no longer stored');return}
   if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);cur=t.id;counted=false;
   au.src=url;applyRate();
   if(at)au.addEventListener('loadedmetadata',()=>{au.currentTime=at},{once:true});
   if(go){try{await au.play()}catch(e){}}
-  session();tint();analyse(t.id);syncPlayback('track');save();
+  session();tint();analyse(t.id);syncPlayback('track');save();prefetchNext();
 }
+/* the next song's file is read ahead, so a song can follow the last one at once, even with the app in the background */
+async function prefetchNext(){const nid=queue[qi+1]??(S.repeat!=='off'?queue[0]:null);if(!nid||mem.has(nid)||PF.has(nid))return;const b=await getBlob(nid);if(b){PF.set(nid,b);while(PF.size>3)PF.delete(PF.keys().next().value)}}
 function playIds(ids,start=0,shuf=S.shuffle,label){
   if(!ids.length)return;S.shuffle=shuf;base=ids.slice();if(label)from=label;
   if(shuf){const first=ids[start]??ids[0];queue=[first,...shuffled(ids.filter(x=>x!==first))];load(0)}
@@ -483,17 +492,20 @@ function setShuffle(){
 const setRepeat=()=>{S.repeat={off:'all',all:'one',one:'off'}[S.repeat];toast({off:'Repeat off',all:'Repeat all',one:'Repeat this song'}[S.repeat]);save();syncPlayback('queue')};
 const RATES=[.75,1,1.25,1.5,2];
 const setRate=()=>srSheet();
-au.addEventListener('ended',()=>next(true));
-au.addEventListener('play',()=>syncPlayback());au.addEventListener('pause',()=>{syncPlayback();save()});
-au.addEventListener('timeupdate',()=>{
-  tick();
-  const t=byId(cur);
-  if(t&&!counted&&au.currentTime>Math.min(30,(au.duration||60)/2)){counted=true;t.plays=(t.plays||0)+1;t.lastPlayed=Date.now();if(!t.demo)putTrack(t)}
-});
+function bindAudio(a){
+  a.preload='auto';
+  a.addEventListener('ended',()=>{if(a===au)next(true)});
+  a.addEventListener('play',()=>{if(a!==au)return;if(FX.ctx&&FX.ctx.state!=='running')FX.ctx.resume().catch(()=>{});syncPlayback()});
+  a.addEventListener('pause',()=>{if(a!==au)return;syncPlayback();save()});
+  a.addEventListener('timeupdate',()=>{if(a!==au)return;tick();const t=byId(cur);
+    if(t&&!counted&&a.currentTime>Math.min(30,(a.duration||60)/2)){counted=true;t.plays=(t.plays||0)+1;t.lastPlayed=Date.now();if(!t.demo)putTrack(t)}});
+  a.addEventListener('error',()=>{if(a!==au||!a.getAttribute('src'))return;toast('Couldn’t play this song, skipping');setTimeout(()=>{if(a===au)next()},900)});
+}
+bindAudio(au);
 setInterval(()=>{if(!au.paused)save()},5000);
 function tick(){
   const d=au.duration||byId(cur)?.dur||0,c=au.currentTime||0,p=d?c/d*100:0;
-  const s=$('#seek');if(s&&!seeking){s.value=d?c/d*1000:0;s.style.setProperty('--p',p+'%')}
+  const s=$('#seek');if(s&&!seeking)s.style.setProperty('--p',p+'%');
   const a=$('#tc'),b=$('#tr');if(a&&!seeking)a.textContent=fmt(c);if(b&&!seeking)b.textContent='-'+fmt(d-c);
   const m=$('#mbar');if(m)m.style.width=p+'%';
   try{if(d&&au.playbackRate>0&&navigator.mediaSession?.setPositionState)navigator.mediaSession.setPositionState({duration:d,position:Math.min(c,d),playbackRate:au.playbackRate})}catch(e){}
@@ -510,8 +522,18 @@ function session(){
    the audio is routed through Web Audio only once this mode is first switched on */
 const FX={ctx:null};
 /* iOS ignores audio.volume (read-only there); detect it and use a gain stage instead */
-const VOLOK=(()=>{try{const a=new Audio();a.volume=.5;return Math.abs(a.volume-.5)<.01}catch(e){return false}})();
-function applyVolume(){if(VOLOK){au.volume=S.vol;return}if(S.vol<1)ensureFX();if(FX.master)FX.master.gain.setTargetAtTime(S.vol,FX.ctx.currentTime,.015)}
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+const VOLOK=!IOS&&(()=>{try{const a=new Audio();a.volume=.5;return Math.abs(a.volume-.5)<.01}catch(e){return false}})();
+function applyVolume(){if(VOLOK){au.volume=S.vol;return}if(FX.master)FX.master.gain.setTargetAtTime(S.vol,FX.ctx.currentTime,.015)}
+/* the effects pipeline only exists while volume (on iPhone) or reverb needs it; back at neutral, playback returns to a plain audio element so it keeps going in the background */
+const needFX=()=>S.reverb>0||(!VOLOK&&S.vol<.995);
+function maybeDropFX(){
+  if(!FX.ctx||needFX())return;
+  const old=au,t=old.currentTime,playing=!old.paused,n=new Audio();bindAudio(n);au=n;lastPitch=null;
+  n.muted=true;n.src=url;applyRate();if(playing)n.play().catch(()=>{});
+  n.addEventListener('loadedmetadata',()=>{try{n.currentTime=t}catch(e){}n.muted=false;old.pause();old.removeAttribute('src');try{old.load()}catch(e){}try{FX.ctx.close()}catch(e){}Object.assign(FX,{ctx:null,master:null,dry:null,wet:null})},{once:true});
+  session();
+}
 const effRate=()=>S.speed;
 const fxOn=()=>S.speed!==1||S.reverb>0||S.pitch==='drop';
 function ensureFX(){
@@ -534,34 +556,54 @@ function applyRate(){
   const r=effRate();if(Math.abs(au.playbackRate-r)>.001)au.playbackRate=r;au.defaultPlaybackRate=r;
 }
 function applyReverb(){
-  if(S.reverb>0)ensureFX();
   if(FX.ctx){const n=FX.ctx.currentTime;FX.wet.gain.setTargetAtTime(S.reverb*1.5,n,.04);FX.dry.gain.setTargetAtTime(1-S.reverb*.35,n,.04)}
 }
-document.addEventListener('pointerdown',()=>{if(S.reverb>0||(!VOLOK&&S.vol<1))ensureFX()},{capture:true,passive:true});
-au.addEventListener('play',()=>{if(FX.ctx&&FX.ctx.state!=='running')FX.ctx.resume().catch(()=>{})});
+document.addEventListener('pointerdown',()=>{if(needFX())ensureFX()},{capture:true,passive:true});
 const SRP=[['normal','Normal',1,'keep',0],['light','Light',.92,'drop',.25],['classic','Classic',.85,'drop',.4],['deep','Deep',.78,'drop',.6]];
 function srSheet(){
   const pc=()=>SRP.find(p=>Math.abs(S.speed-p[2])<.005&&S.pitch===p[3]&&Math.abs(S.reverb-p[4])<.005)?.[0];
   const body=()=>{const cur=pc();return `<div class="seg" role="tablist" style="display:grid;margin:0 0 14px">${SRP.map(([k,l])=>`<button class="${cur===k?'on':''}" data-srp="${k}">${l}</button>`).join('')}</div>
     <div class="sgrp" style="padding:6px 16px 14px">
-    <label class="kv" for="srs" style="border:0;padding:6px 0 0"><span>Speed</span><span class="mono" id="srsv">${S.speed.toFixed(2)}×</span></label><input type="range" class="rng" id="srs" min="50" max="200" step="1" value="${Math.round(S.speed*100)}" style="--p:${(S.speed*100-50)/150*100}%">
+    <div class="kv" style="border:0;padding:6px 0 0"><span>Speed</span><span class="mono" id="srsv">${S.speed.toFixed(2)}×</span></div>${slider('srs','srs',S.speed,.5,2,.01,'Speed')}
     <div class="seg" role="tablist" style="display:grid;margin:8px 0 10px">${[['keep','Keep pitch'],['drop','Pitch follows speed']].map(([k,l])=>`<button class="${S.pitch===k?'on':''}" data-pitch="${k}">${l}</button>`).join('')}</div>
-    <label class="kv" for="srr" style="border:0;padding:2px 0 0"><span>Reverb</span><span class="mono" id="srrv">${Math.round(S.reverb*100)}%</span></label><input type="range" class="rng" id="srr" min="0" max="100" value="${Math.round(S.reverb*100)}" style="--p:${S.reverb*100}%"></div>
+    <div class="kv" style="border:0;padding:2px 0 0"><span>Reverb</span><span class="mono" id="srrv">${Math.round(S.reverb*100)}%</span></div>${slider('srr','srr',S.reverb,0,1,.01,'Reverb')}</div>
     <p class="note" style="margin:4px 4px 0">Light, Classic and Deep are slowed + reverb: the pitch drops with the speed. With reverb on, an iPhone may pause music when the screen locks.</p>`};
   sheet('Speed and reverb',body(),el=>{
     const sb=el.querySelector('.sb'),re=()=>{sb.innerHTML=body()};let rt=0;
     const ui=()=>{const b=$('#pctl [data-c=rate]');if(b){b.textContent=String(+S.speed.toFixed(2))+'×';b.classList.toggle('on',fxOn())}};
     el.addEventListener('click',e=>{const t=e.target.closest('[data-srp],[data-pitch]');if(!t)return;
       if(t.dataset.srp){const p=SRP.find(x=>x[0]===t.dataset.srp);S.speed=p[2];S.pitch=p[3];S.reverb=p[4]}else S.pitch=t.dataset.pitch;
-      applyRate();applyReverb();save();re();ui()});
-    el.addEventListener('input',e=>{const t=e.target;
-      if(t.id==='srs'){S.speed=t.value/100;t.style.setProperty('--p',(t.value-50)/150*100+'%');el.querySelector('#srsv').textContent=S.speed.toFixed(2)+'×';
-        if(!rt)rt=requestAnimationFrame(()=>{rt=0;applyRate()})}
-      else if(t.id==='srr'){S.reverb=t.value/100;t.style.setProperty('--p',t.value+'%');el.querySelector('#srrv').textContent=t.value+'%';applyReverb()}else return;
-      el.querySelectorAll('[data-srp]').forEach(b=>b.classList.toggle('on',b.dataset.srp===pc()));ui()});
-    el.addEventListener('change',e=>{if(e.target.id==='srs'||e.target.id==='srr'){applyRate();save()}});
+      if(needFX())ensureFX();applyRate();applyReverb();save();re();ui();maybeDropFX()});
   });
 }
+
+/* ---------- sliders that respond anywhere on the track ---------- */
+const slider=(id,name,val,min,max,step,label)=>{const f=Math.max(0,Math.min(1,(val-min)/(max-min)));return `<div class="sl" id="${id}" data-sl="${name}" data-min="${min}" data-max="${max}" data-step="${step}" data-val="${val}" role="slider" tabindex="0" aria-label="${label}" aria-valuemin="${min}" aria-valuemax="${max}" aria-valuenow="${val}" style="--p:${(f*100).toFixed(2)}%"><i class="tr"><b class="fi"></b></i><span class="kn"></span></div>`};
+let srRaf=0;
+const SL={
+  seek:{input:v=>{seeking=true;const d=au.duration||byId(cur)?.dur||0,a=$('#tc'),b=$('#tr');if(a)a.textContent=fmt(v*d);if(b)b.textContent='-'+fmt(d-v*d)},commit:v=>{const d=au.duration||0;if(d)au.currentTime=Math.min(d-.05,v*d);seeking=false;tick()}},
+  vol:{down:()=>{if(!VOLOK)ensureFX()},input:v=>{S.vol=v;au.muted=false;applyVolume()},commit:()=>{save();maybeDropFX();const m=$('#pctl [data-c=mute]');if(m)m.innerHTML=I(!S.vol?'mute':'vlo',17)}},
+  srs:{input:v=>{S.speed=v;if(!srRaf)srRaf=requestAnimationFrame(()=>{srRaf=0;applyRate()});srUI()},commit:()=>{applyRate();save()}},
+  srr:{down:()=>ensureFX(),input:v=>{S.reverb=v;applyReverb();srUI()},commit:()=>{save();maybeDropFX()}},
+};
+{
+  let dr=null;
+  const val=(el,x)=>{const r=el.getBoundingClientRect(),mn=+el.dataset.min,mx=+el.dataset.max,st=+el.dataset.step;let f=Math.max(0,Math.min(1,(x-r.left)/r.width)),v=mn+f*(mx-mn);v=Math.round(v/st)*st;v=Math.max(mn,Math.min(mx,+v.toFixed(4)));return[v,(v-mn)/(mx-mn)]};
+  const set=(el,v,f)=>{el.style.setProperty('--p',(f*100).toFixed(2)+'%');el.dataset.val=v;el.setAttribute('aria-valuenow',v);SL[el.dataset.sl]?.input(v,el)};
+  document.addEventListener('pointerdown',e=>{const el=e.target.closest('.sl');if(!el||e.button)return;e.preventDefault();e.stopPropagation();try{el.setPointerCapture(e.pointerId)}catch(x){}dr={el,id:e.pointerId};el.classList.add('drag');SL[el.dataset.sl]?.down?.();const [v,f]=val(el,e.clientX);set(el,v,f)});
+  document.addEventListener('pointermove',e=>{if(!dr||e.pointerId!==dr.id)return;const [v,f]=val(dr.el,e.clientX);set(dr.el,v,f)});
+  const up=e=>{if(!dr||e.pointerId!==dr.id)return;const el=dr.el;dr=null;el.classList.remove('drag');SL[el.dataset.sl]?.commit?.(+el.dataset.val,el)};
+  document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);
+  document.addEventListener('keydown',e=>{const el=e.target.closest?.('.sl');if(!el||!/^Arrow(Left|Right|Up|Down)$/.test(e.key))return;e.preventDefault();e.stopPropagation();
+    const mn=+el.dataset.min,mx=+el.dataset.max,st=+el.dataset.step*(el.dataset.sl==='seek'?10:1),d=/Right|Up/.test(e.key)?1:-1;const v=Math.max(mn,Math.min(mx,+(+el.dataset.val+d*Math.max(st,(mx-mn)/50)).toFixed(4)));set(el,v,(v-mn)/(mx-mn));SL[el.dataset.sl]?.commit?.(v,el)},true);
+}
+function srUI(){
+  const a=$('#srsv'),b=$('#srrv');if(a)a.textContent=S.speed.toFixed(2)+'×';if(b)b.textContent=Math.round(S.reverb*100)+'%';
+  const pc=SRP.find(p=>Math.abs(S.speed-p[2])<.005&&S.pitch===p[3]&&Math.abs(S.reverb-p[4])<.005)?.[0];
+  document.querySelectorAll('[data-srp]').forEach(x=>x.classList.toggle('on',x.dataset.srp===pc));
+  const r=$('#pctl [data-c=rate]');if(r){r.textContent=String(+S.speed.toFixed(2))+'×';r.classList.toggle('on',fxOn())}
+}
+
 /* ---------- visualizer: the song is decoded separately, so playback never runs through Web Audio
    (keeps lock-screen and background playback working on iPhone) ---------- */
 const VZ={feats:new Map(),pend:new Set(),B:16,sm:new Float32Array(16),raf:0,cols:[[150,160,190],[90,100,140],[40,40,60]],t:0};
@@ -818,9 +860,9 @@ function stageHTML(t){
 }
 function ctlHTML(t){
   return `<div class="pmeta"><div class="t"><div class="a">${esc(t.title)}</div><div class="b">${esc(t.artist)}${t.album&&t.album!=='Unknown album'?' · '+esc(t.album):''}</div></div><button class="gb" data-m="${esc(t.id)}" aria-label="More">${I('more',20)}</button></div>
-  <div style="margin-top:10px"><input type="range" class="rng" id="seek" min="0" max="1000" value="0" aria-label="Seek"><div class="times mono"><span id="tc">0:00</span><span id="tr">-${fmt(t.dur)}</span></div></div>
+  <div style="margin-top:10px">${slider('seek','seek',(au.duration?au.currentTime/au.duration:0),0,1,.001,'Seek')}<div class="times mono"><span id="tc">0:00</span><span id="tr">-${fmt(t.dur)}</span></div></div>
   <div class="trans"><button class="gb mid" data-c="prev" aria-label="Previous">${I('prev',34)}</button><button class="gb big" data-c="toggle" aria-label="${au.paused?'Play':'Pause'}">${I(au.paused?'play':'pause',34)}</button><button class="gb mid" data-c="next" aria-label="Next">${I('next',34)}</button></div>
-  <div class="vol"><button class="ib" data-c="mute" aria-label="Mute" style="width:30px;color:inherit">${I(au.muted||!S.vol?'mute':'vlo',17)}</button><input type="range" class="rng" id="vol" min="0" max="100" value="${Math.round(S.vol*100)}" style="--p:${S.vol*100}%" aria-label="Volume">${I('vol',17)}</div>
+  <div class="vol"><button class="ib" data-c="mute" aria-label="Mute" style="width:30px;color:inherit">${I(au.muted||!S.vol?'mute':'vlo',17)}</button>${slider('vol','vol',S.vol,0,1,.01,'Volume')}${I('vol',17)}</div>
   <div class="ptools"><button class="gb ${S.shuffle?'on':''}" data-c="shuffle" aria-label="Shuffle" aria-pressed="${S.shuffle}">${I('shuffle',19)}</button><button class="gb rate mono ${fxOn()?'on':''}" data-c="rate" aria-label="Speed and reverb" style="width:auto;padding:0 14px">${String(+S.speed.toFixed(2))}×</button><button class="gb ${S.repeat!=='off'?'on':''}" data-c="repeat" aria-label="Repeat: ${S.repeat}">${I(S.repeat==='one'?'repeat1':'repeat',19)}</button><button class="gb ${pview==='queue'?'on':''}" data-c="qview" aria-label="Up next" aria-pressed="${pview==='queue'}">${I('queue',19)}</button></div>`;
 }
 function playerHTML(inline){
@@ -843,6 +885,7 @@ function syncPlayback(kind='state'){
   const m=$('#mini');m.classList.toggle('show',!!t);
   if(t){if(m.dataset.id!==cur){m.innerHTML=miniHTML(t);m.dataset.id=cur}else{const b=m.querySelector('[data-c=toggle]');b.innerHTML=I(au.paused?'play':'pause',24);b.setAttribute('aria-label',au.paused?'Play':'Pause')}}
   $('#navsub').textContent=t?(au.paused?'Paused · ':'Playing · ')+t.title:'Local player';
+  try{if(navigator.mediaSession)navigator.mediaSession.playbackState=t?(au.paused?'paused':'playing'):'none'}catch(e){}
   const pin=$('#pin');
   if(SPAN&&t&&!pin){render(false);return}
   if(!t){if(plOpen)closePlayer();return}
@@ -864,7 +907,7 @@ function closePlayer(){
 /* swipe down from the top (or from anywhere while the player is scrolled to its top) to go back */
 {
   const p=$('#player');let sy=0,dy=0,st=0,drag=false,ok=false,armed=false;
-  const begin=(y,target)=>{if(target.closest('input,.rng'))return;const pin=$('#pin');armed=true;ok=!pin||pin.scrollTop<=0||!!target.closest('[data-drag]');sy=y;dy=0;st=performance.now();drag=false};
+  const begin=(y,target)=>{if(target.closest('input,.rng,.sl'))return;const pin=$('#pin');armed=true;ok=!pin||pin.scrollTop<=0||!!target.closest('[data-drag]');sy=y;dy=0;st=performance.now();drag=false};
   const move=(y,e)=>{if(!armed||!ok)return;dy=y-sy;if(dy>6&&!drag){drag=true;p.classList.remove('settle')}if(drag){if(e.cancelable)e.preventDefault();p.style.transform=`translateY(${Math.max(0,dy)}px)`}};
   const end=()=>{if(!armed)return;armed=false;if(!drag)return;const v=dy/Math.max(1,performance.now()-st);
     if(dy>130||v>.55){p.style.setProperty('--dy',dy+'px');closePlayer()}else{p.classList.add('settle');p.style.transform='';setTimeout(()=>p.classList.remove('settle'),520)}
@@ -1040,7 +1083,7 @@ function morph(update){if(reduce||vtBusy||!document.startViewTransition||documen
   remember(fold);
   addEventListener('resize',()=>{relayout();burst()});
   addEventListener('orientationchange',burst);
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden){burst();startViz()}else remember(fold)});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){burst();startViz();if(FX.ctx&&FX.ctx.state!=='running')FX.ctx.resume().catch(()=>{})}else{remember(fold);save()}});
   addEventListener('pageshow',burst);
   try{window.viewport?.addEventListener?.('segmentschange',burst)}catch(e){}
 }
@@ -1144,14 +1187,10 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{
   if(e.target.id==='q'){query=e.target.value;render(false)}
-  if(e.target.id==='seek'){seeking=true;const d=au.duration||byId(cur)?.dur||0;e.target.style.setProperty('--p',e.target.value/10+'%');const a=$('#tc'),b=$('#tr');if(a)a.textContent=fmt(e.target.value/1000*d);if(b)b.textContent='-'+fmt(d-e.target.value/1000*d)}
-  if(e.target.id==='vol'){S.vol=e.target.value/100;applyVolume();au.muted=false;e.target.style.setProperty('--p',e.target.value+'%');save()}
 });
 document.addEventListener('change',e=>{
-  if(e.target.id==='seek'){const d=au.duration||0;if(d)au.currentTime=e.target.value/1000*d;seeking=false}
   if(e.target.id==='fIn'||e.target.id==='dIn'){const f=e.target.files;if(f&&f.length)addFiles(f);e.target.value=''}
 });
-document.addEventListener('pointerup',()=>{if(seeking){const s=$('#seek');if(s){const d=au.duration||0;if(d)au.currentTime=s.value/1000*d}seeking=false}});
 document.addEventListener('keydown',e=>{
   if(e.target.matches('input,textarea')){if(e.key==='Escape')e.target.blur();return}
   if(e.key==='Escape'){if($('#scrim'))return closeSheet();return closePlayer()}
@@ -1164,7 +1203,7 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='/'){e.preventDefault();closePlayer();S.tab='search';render();$('#q')?.focus()}
 });
 /* no double-tap zoom: swallow a quick second tap's zoom but keep its click */
-{let lastTap=0;document.addEventListener('touchend',e=>{const n=Date.now(),t=e.target;if(n-lastTap<350&&e.changedTouches.length===1&&!t.closest('input,textarea,select,[data-grip],nav')){e.preventDefault();const b=t.closest('button,[data-tab],[data-i],[data-q],[data-sub],[data-open],[data-pick],[data-open-player],.row');if(b)b.click()}lastTap=n},{passive:false});
+{let lastTap=0;document.addEventListener('touchend',e=>{const n=Date.now(),t=e.target;if(n-lastTap<350&&e.changedTouches.length===1&&!t.closest('input,textarea,select,[data-grip],nav,.sl')){e.preventDefault();const b=t.closest('button,[data-tab],[data-i],[data-q],[data-sub],[data-open],[data-pick],[data-open-player],.row');if(b)b.click()}lastTap=n},{passive:false});
 document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false})}
 let dc=0;
 addEventListener('dragenter',e=>{if(e.dataTransfer?.types?.includes('Files')){dc++;$('#drop').classList.add('on')}});
