@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>My Music</title>
 <meta name="claude:search" content="A local MP3 player with a liquid glass look, tinted by the colours of the song that is playing. Add MP3 files or a folder; it reads tags and cover art, keeps them in the browser, and plays them with a full-screen player you swipe down to close, a liquid visualizer around the cover, a queue, and playlists you can fill, reorder and edit. Resembles Apple Music on iOS, with a floating glass tab bar and mini player.">
-<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796931776";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
+<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796932255";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
 
 <style>
 /* VOICE everyday app, calm and exact: My Bimax structure, iOS liquid glass surfaces
@@ -233,7 +233,8 @@ main{view-transition-name:main}.pl.on{view-transition-name:player}nav{view-trans
 .pbg .pf{position:absolute;inset:0;background:linear-gradient(180deg,rgb(0 0 0/.35) 0%,transparent 14%,transparent 45%,rgb(0 0 0/.3) 68%,rgb(0 0 0/.55) 100%)}
 .grab{flex:none;height:30px;display:flex;align-items:center;justify-content:center;cursor:grab}.grab i{width:40px;height:5px;border-radius:3px;background:rgb(255 255 255/.65)}
 .from{text-align:center;font-size:12px;color:rgb(255 255 255/.78);margin:-2px auto 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 8px rgb(0 0 0/.45)}.from b{font-weight:600;color:#fff}
-#pst{flex:1 1 auto;min-height:60px;margin:0}
+#pst{flex:1 1 auto;min-height:60px;margin:0;position:relative;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.pbg .sh{transition:opacity .3s ease,filter .3s ease}.pin.eqon .pbg .sh{opacity:.18;filter:blur(6px)}
 #pst canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #pst .qv{position:absolute;inset:8px 0 10px;overflow-y:auto;overscroll-behavior:contain;border-radius:26px;padding:12px 10px;background:rgb(0 0 0/.32);-webkit-backdrop-filter:blur(30px) saturate(160%);backdrop-filter:blur(30px) saturate(160%);border:1px solid rgb(255 255 255/.14);margin:0}
 .ctl{flex:none}
@@ -762,8 +763,42 @@ function vizFrame(now){
   }
   const bass=(sm[0]+sm[1]+sm[2])/3,mid=(sm[5]+sm[6]+sm[7]+sm[8])/4;
   const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
-  if(cv.dataset.name!==undefined)drawName(x,cv,W,H,PW,PH,dpr,t,bass,mid,playing);
+  if(cv.dataset.eq)drawEq(x,W,H,t,playing);
+  else if(cv.dataset.name!==undefined)drawName(x,cv,W,H,PW,PH,dpr,t,bass,mid,playing);
   else{cv.parentElement.style.setProperty('--beat',(playing?bass:0).toFixed(3));drawHalo(x,W,H,t,bass,playing)}
+}
+const EQ={n:0,h:null,pk:null};
+function drawEq(x,W,H,t,playing){
+  const n=W<380?24:32;if(EQ.n!==n){EQ.n=n;EQ.h=new Float32Array(n);EQ.pk=new Float32Array(n)}
+  const pad=Math.max(8,W*.04),gap=W<380?5:6,bw=Math.max(3,(W-pad*2-gap*(n-1))/n),base=H-10,maxH=Math.min(H-24,W*.9);
+  const x0=(W-(bw*n+gap*(n-1)))/2,r=Math.min(bw/2,5);
+  for(let i=0;i<n;i++){
+    const u=i/(n-1);let v=band(Math.pow(u,.85));v=v*(.75+.35*Math.sin(u*Math.PI))+(playing?.03:0);
+    const tg=Math.max(.025,Math.min(1,v));EQ.h[i]+=(tg-EQ.h[i])*(tg>EQ.h[i]?.55:.14);
+    EQ.pk[i]=Math.max(EQ.pk[i]-.006,EQ.h[i]);
+    const h=Math.max(r*2,EQ.h[i]*maxH),bx=x0+i*(bw+gap);
+    const g=x.createLinearGradient(0,base-h,0,base);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(1,'rgba(255,255,255,.35)');
+    x.fillStyle=g;x.beginPath();x.roundRect?x.roundRect(bx,base-h,bw,h,r):x.rect(bx,base-h,bw,h);x.fill();
+    const py=base-Math.max(r*2,EQ.pk[i]*maxH)-6;x.fillStyle='rgba(255,255,255,.55)';x.beginPath();x.roundRect?x.roundRect(bx,py,bw,2.5,1.25):x.rect(bx,py,bw,2.5);x.fill();
+  }
+}
+/* hold the cover to switch between the cover and the equalizer */
+{
+  let lp=null;
+  const cancel=()=>{if(lp){clearTimeout(lp.t);lp=null}};
+  document.addEventListener('pointerdown',e=>{const st=e.target.closest('#pst,.pbg');if(!st||!plOpen||pview==='queue'||e.target.closest('button,.sl'))return;
+    lp={x:e.clientX,y:e.clientY,t:setTimeout(()=>{lp=null;toggleStage()},420)}},true);
+  document.addEventListener('pointermove',e=>{if(lp&&Math.hypot(e.clientX-lp.x,e.clientY-lp.y)>8)cancel()},true);
+  document.addEventListener('pointerup',cancel,true);document.addEventListener('pointercancel',cancel,true);
+  document.addEventListener('contextmenu',e=>{if(e.target.closest('#pst'))e.preventDefault()});
+}
+function toggleStage(){
+  S.stage=S.stage==='eq'?'art':'eq';save();
+  const pin=$('#pin'),pst=$('#pst'),t=byId(cur);if(!pin||!pst||!t)return;
+  pin.classList.toggle('eqon',S.stage==='eq');
+  const swap=()=>{pst.innerHTML=stageHTML(t);startViz()};
+  if(reduce||!pst.animate){swap();return}
+  pst.animate([{opacity:1,transform:'none'},{opacity:0,transform:'scale(.96)'}],{duration:120,easing:'ease-in'}).onfinish=()=>{swap();pst.animate([{opacity:0,transform:'scale(.96)'},{opacity:1,transform:'none'}],{duration:220,easing:'cubic-bezier(.2,.9,.3,1)'})};
 }
 const band=u=>{const B=VZ.B,pos=Math.max(0,Math.min(1,u))*(B-1),i=Math.floor(pos),w=pos-i;return VZ.sm[i]*(1-w)+VZ.sm[Math.min(B-1,i+1)]*w};
 const lift=(c,k)=>c.map(v=>Math.min(255,Math.round(v+k)));
@@ -1067,6 +1102,7 @@ function bgHTML(t){
 }
 function stageHTML(t){
   if(pview==='queue')return queueHTML();
+  if(S.stage==='eq')return `<canvas id="viz" data-eq="1" role="img" aria-label="Equalizer"></canvas>`;
   return S.cover==='art'?'':`<canvas id="viz" data-name="${esc(artistOf(t))}" data-photo="1" role="img" aria-label="${esc(artistOf(t))}"></canvas>`;
 }
 /* ---------- output: AirPlay / Bluetooth picker on iOS, device picker elsewhere ---------- */
@@ -1164,7 +1200,7 @@ function ctlHTML(t){
 }
 function playerHTML(inline){
   const t=byId(cur);if(!t)return '';
-  return `<div class="pin" id="pin" data-id="${esc(t.id)}"><div class="pbg" id="pbg">${bgHTML(t)}</div>${inline?'':'<div class="grab" data-drag title="Swipe down to close"><i></i></div>'}<div class="from" id="pfrom">Playing from <b>${esc(from)}</b></div><div id="pst">${stageHTML(t)}</div><div class="ctl" id="pctl">${ctlHTML(t)}</div></div>`;
+  return `<div class="pin${S.stage==='eq'?' eqon':''}" id="pin" data-id="${esc(t.id)}"><div class="pbg" id="pbg">${bgHTML(t)}</div>${inline?'':'<div class="grab" data-drag title="Swipe down to close"><i></i></div>'}<div class="from" id="pfrom">Playing from <b>${esc(from)}</b></div><div id="pst">${stageHTML(t)}</div><div class="ctl" id="pctl">${ctlHTML(t)}</div></div>`;
 }
 function renderPlayer(){
   const p=$('#player');
