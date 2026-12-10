@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>My Music</title>
 <meta name="claude:search" content="A local MP3 player with a liquid glass look, tinted by the colours of the song that is playing. Add MP3 files or a folder; it reads tags and cover art, keeps them in the browser, and plays them with a full-screen player you swipe down to close, a liquid visualizer around the cover, a queue, and playlists you can fill, reorder and edit. Resembles Apple Music on iOS, with a floating glass tab bar and mini player.">
-<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796926094";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
+<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796926143";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday app, calm and exact: My Bimax structure, iOS liquid glass surfaces
@@ -332,10 +332,11 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- storage ---------- */
 const KEY='mymusic.v1';
-let S={lookup:true,tab:'library',lists:[],last:null,vol:1,rate:1,shuffle:false,repeat:'off',cover:'name',photos:true,sr:{on:false,speed:.85,reverb:.4}};
+let S={lookup:true,tab:'library',lists:[],last:null,vol:1,rate:1,shuffle:false,repeat:'off',cover:'art',photos:true,sr:{on:false,speed:.85,reverb:.4}};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 if(!['library','lists','search','more'].includes(S.tab))S.tab='library';
 S.lists.forEach(l=>{l.ids=l.ids||[];l.desc=l.desc||''});
+if(!S.coverV2){S.cover='art';S.coverV2=1}
 S.sr=Object.assign({on:false,speed:.85,reverb:.4},S.sr||{});
 if(S.speed===undefined){if(S.sr.on){S.speed=S.sr.speed;S.pitch='drop';S.reverb=S.sr.reverb}else{S.speed=S.rate||1;S.pitch='keep';S.reverb=0}}
 const save=()=>{try{S.last=cur?{id:cur,t:au.currentTime||0,queue,base,qi,from}:null;localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -435,7 +436,7 @@ const tame=([r,g,b],lo,hi)=>{let [h,s,l]=rgb2hsl(r,g,b);s=Math.max(.3,Math.min(.
 async function palette(t){
   if(!t)return null;if(PAL.has(t.id))return PAL.get(t.id);
   let out;
-  const u=coverURL(t)||photoUrl(t);
+  const u=coverURL(t)||(S.cover==='art'?null:photoUrl(t));
   if(u){try{
     const img=new Image();if(/^https?:/.test(u))img.crossOrigin='anonymous';img.src=u;await img.decode();
     const c=document.createElement('canvas');c.width=c.height=24;const x=c.getContext('2d');x.drawImage(img,0,0,24,24);
@@ -885,10 +886,10 @@ async function pump(){
   aqBusy=false;
 }
 function applyPhoto(k,u){
-  document.querySelectorAll(`[data-ap="${CSS.escape(k)}"]`).forEach(el=>{if(!el.querySelector('img'))el.insertAdjacentHTML('beforeend',`<img src="${esc(u)}" alt="" class="fadein" decoding="async">`)});
-  const t=byId(cur);if(t&&apKey(t)===k){PAL.delete(t.id);tint();if($('#pin'))syncPlayback('view')}
+  document.querySelectorAll(`[data-ap="${CSS.escape(k)}"]`).forEach(el=>{if(S.cover==='art'&&!el.closest('[data-sub=artist]'))return;if(!el.querySelector('img'))el.insertAdjacentHTML('beforeend',`<img src="${esc(u)}" alt="" class="fadein" decoding="async">`)});
+  const t=byId(cur);if(t&&apKey(t)===k&&S.cover!=='art'){PAL.delete(t.id);tint();if($('#pin'))syncPlayback('view')}
 }
-const art=(t,cls='art')=>{const u=coverURL(t);if(u)return `<div class="${cls}"><img src="${u}" alt="" decoding="async" loading="lazy"></div>`;const k=apKey(t),pu=photoUrl(t);return `<div class="${cls}"${k?` data-ap="${esc(k)}"`:''}>${gen(t)}${pu?`<img src="${esc(pu)}" alt="" decoding="async" loading="lazy">`:''}</div>`};
+const art=(t,cls='art')=>{const u=coverURL(t);if(u)return `<div class="${cls}"><img src="${u}" alt="" decoding="async" loading="lazy"></div>`;const k=apKey(t),pu=S.cover==='art'?null:photoUrl(t);return `<div class="${cls}"${k?` data-ap="${esc(k)}"`:''}>${gen(t)}${pu?`<img src="${esc(pu)}" alt="" decoding="async" loading="lazy">`:''}</div>`};
 const artistArt=(l,cls)=>{const t=l.find(x=>x.cover)||l[0],k=apKey(t),pu=photoUrl(t);if(pu||!t.cover)return `<div class="${cls}"${k?` data-ap="${esc(k)}"`:''}>${gen(t)}${pu?`<img src="${esc(pu)}" alt="" decoding="async" loading="lazy">`:''}</div>`;return art(t,cls)};
 function collage(ids,cls='art'){const ts=ids.map(byId).filter(Boolean),c=ts.filter(t=>t.cover).slice(0,4);
   if(c.length>=4)return `<div class="${cls} col">${c.map(t=>`<img src="${coverURL(t)}" alt="">`).join('')}</div>`;
@@ -998,7 +999,7 @@ function queueHTML(){
       ${up.length?`<div class="grp">${up.slice(0,60).map((u,i)=>`<div class="row" data-q="${qi+1+i}">${art(u)}<div class="t"><div class="a">${esc(u.title)}</div><div class="b">${esc(u.artist)}</div></div><button class="ib" data-rq="${qi+1+i}" aria-label="Remove from queue">${I('x',16)}</button></div>`).join('')}</div>`:`<div class="note">${S.repeat==='all'?'The queue starts again after this song.':'Nothing after this song.'}</div>`}</div>`;
 }
 function bgHTML(t){
-  const u=S.cover==='art'?(coverURL(t)||photoUrl(t)):(photoUrl(t)||coverURL(t));
+  const u=S.cover==='art'?coverURL(t):(photoUrl(t)||coverURL(t));
   if(u)return `<img class="sh fadein" src="${esc(u)}" alt=""><div class="pbl"></div><div class="pf"></div>`;
   const c=PAL.get(t.id)||VZ.cols;return `<div class="sh" style="background:linear-gradient(160deg,rgb(${c[0]}),rgb(${c[1]}) 55%,rgb(${c[2]}))"></div><div class="pbl"></div><div class="pf"></div>`;
 }
@@ -1136,12 +1137,12 @@ function More(){
   <div class="card"><h2>Your files</h2><div class="kv"><span>Songs stored</span><span class="mono">${tracks.length}</span></div><div class="kv"><span>Playlists</span><span class="mono">${S.lists.length}</span></div><div class="kv"><span>Space used</span><span class="mono">${(size/1048576).toFixed(1)} MB</span></div><div class="kv"><span>Browser allows</span><span class="mono" id="quota">…</span></div>
   <p class="note" style="margin:10px 0 14px">${db?'Songs are copied into this browser on this device. Nothing is uploaded, and other devices won’t see them.':'This browser blocked storage, so songs stay only until you close the page.'}</p>
   <div class="btns"><button class="btn pri" data-go="add">${I('up',16)}Add MP3s</button><button class="btn" data-go="folder">${I('folder',16)}Add a folder</button>${tracks.length?`<button class="btn dng" data-clear>${I('trash',16)}Delete all</button>`:''}</div></div>
-  <div class="card"><h2>Player cover</h2><div class="seg" role="tablist" style="margin:2px 0 10px">${[['name','Artist name'],['art','Album art']].map(([k,l])=>`<button class="${S.cover===k?'on':''}" data-cover="${k}" role="tab" aria-selected="${S.cover===k}">${l}</button>`).join('')}<div class="ind" style="width:calc((100% - 8px)/2);transform:translateX(${S.cover==='art'?100:0}%)"></div></div>
+  <div class="card"><h2>Player cover</h2><div class="seg" role="tablist" style="margin:2px 0 10px">${[['art','Album covers'],['name','Artist photo']].map(([k,l])=>`<button class="${S.cover===k?'on':''}" data-cover="${k}" role="tab" aria-selected="${S.cover===k}">${l}</button>`).join('')}<div class="ind" style="width:calc((100% - 8px)/2);transform:translateX(${S.cover==='art'?0:100}%)"></div></div>
   <div class="seg" role="tablist" style="margin:6px 0 10px">${[[true,'Artist photos on'],[false,'Off']].map(([k,l])=>`<button class="${S.photos===k?'on':''}" data-photos="${k}" role="tab" aria-selected="${S.photos===k}">${l}</button>`).join('')}<div class="ind" style="width:calc((100% - 8px)/2);transform:translateX(${S.photos?0:100}%)"></div></div>
   <div class="seg" role="tablist" style="margin:6px 0 10px">${[[true,'Find album art'],[false,'Off']].map(([k,l])=>`<button class="${S.lookup===k?'on':''}" data-lookup="${k}" role="tab" aria-selected="${S.lookup===k}">${l}</button>`).join('')}<div class="ind" style="width:calc((100% - 8px)/2);transform:translateX(${S.lookup?0:100}%)"></div></div>
   <p class="note" style="margin:0 0 8px">Find album art reads each song’s name and artist (ignoring tags like “slowed + reverb” or “lyrics”), looks it up on iTunes and Deezer, and fills in the album and cover when it finds a confident match. Covers already inside a file are kept. Use ··· on a song to look it up again or undo it.</p>
   <p class="note" style="margin:0 0 8px">Artist photos are looked up on Deezer by the artist’s name; only the name is sent. They work in the installed app (GitHub Pages) and need a connection the first time.</p>
-  <p class="note" style="margin:0">Artist name sets the artist in large type and fills the letters with liquid that rises and ripples with the music. Album art puts a soft liquid glow around the cover; songs without art always use the artist name. Tap the mini player to open the player and swipe down from its top to go back.</p></div>
+  <p class="note" style="margin:0">Album covers shows each song’s own cover, from the file or found online, across the whole player. Artist photo shows the artist with their name in large type and the liquid visualizer in the letters. Tap the mini player to open the player and swipe down from its top to go back.</p></div>
   <div class="card"><h2>Keyboard</h2>${[['Play or pause','Space'],['Back or forward 10 s','← →'],['Previous or next song','Shift ← →'],['Volume','↑ ↓'],['Open or close the player','P'],['Search','/']].map(([a,b])=>`<div class="kv"><span>${a}</span><kbd>${b}</kbd></div>`).join('')}</div>
   <div class="card"><h2>Formats</h2><p class="note" style="margin:0">MP3 is the main format. Most browsers also play M4A, AAC, WAV and OGG. Title, artist, album, track number and cover art come from each file’s ID3 tags, or from an “Artist - Title” file name.</p></div>`;
 }
