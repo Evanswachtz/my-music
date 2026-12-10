@@ -21,7 +21,7 @@
 @media (prefers-color-scheme: light){:root:not([data-theme=dark]){color-scheme:light;--bg:250 249 245;--card:255 255 255;--hover:242 240 233;--line:229 227 219;--ink:31 30 29;--ink2:56 55 52;--ink3:94 92 88;--mute:125 123 118;--faint:196 193 186;--acc:37 99 235;--bad:220 38 38}}
 :root[data-theme=light]{color-scheme:light;--bg:250 249 245;--card:255 255 255;--hover:242 240 233;--line:229 227 219;--ink:31 30 29;--ink2:56 55 52;--ink3:94 92 88;--mute:125 123 118;--faint:196 193 186;--acc:37 99 235;--bad:220 38 38}
 @supports (animation-timing-function:linear(0,1)){:root{--spring:linear(0,0.0178,0.0645,0.1315,0.2113,0.2982,0.3873,0.4752,0.5591,0.6371,0.7082,0.7715,0.8269,0.8744,0.9144,0.9474,0.974,0.9949,1.0108,1.0224,1.0303,1.0353,1.0378,1.0384,1.0376,1.0356,1.033,1.0299,1.0265,1.0231,1.0197,1.0165,1.0136,1.0109,1.0085,1.0064,1.0046,1.0031,1.0019,1.0009,1.0001,0.9995,0.9991,0.9988,0.9986,0.9985,0.9985,0.9986,1);--spring-soft:linear(0,0.0305,0.1048,0.2025,0.3094,0.4162,0.5168,0.6078,0.6876,0.7557,0.8126,0.8592,0.8966,0.9262,0.949,0.9664,0.9792,0.9885,0.9951,0.9995,1.0023,1.004,1.0048,1.005,1.0049,1.0045,1.004,1.0035,1.003,1.0025,1.002,1.0016,1.0013,1.001,1.0007,1.0005,1)}}
-*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 html,body{height:100%;margin:0;overflow:hidden;background:rgb(var(--bg));color:rgb(var(--ink));font:15px/1.5 Inter,system-ui,sans-serif;overscroll-behavior:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
 .mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -124,13 +124,19 @@ nav .brand,#navsub{display:none}
 .m-portrait .nind{top:4px;left:4px;width:64px;height:48px}.m-portrait .nind i{width:100%;height:100%;border-radius:22px;background:rgb(var(--hover))}
 .m-portrait main{padding-bottom:calc(env(safe-area-inset-bottom) + 170px)}
 .m-portrait .mini{left:50%;right:auto;width:min(520px,calc(100% - 32px));transform:translateX(-50%);bottom:max(76px,calc(env(safe-area-inset-bottom) + 68px));animation:none}
-/* Duo folded + unfolded landscape: tab rail bottom-right */
-.m-folded nav,.m-landscape nav{right:max(8px,env(safe-area-inset-right));bottom:max(16px,calc(env(safe-area-inset-bottom) + 8px));display:flex;flex-direction:column;gap:2px;padding:2px;border-radius:999px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
-.m-folded nav button,.m-landscape nav button{width:44px;height:44px;min-height:44px;border-radius:50%;color:rgb(var(--ink3))}.m-folded nav button span,.m-landscape nav button span{display:none}
-.m-folded nav button.on,.m-landscape nav button.on{color:rgb(var(--bg))}
-.m-folded .nind,.m-landscape .nind{top:2px;left:2px;width:44px;height:44px}.m-folded .nind i,.m-landscape .nind i{width:100%;height:100%;border-radius:50%}
+/* Duo folded + unfolded landscape: Claude-app style rail at the right edge, round buttons up top */
+.m-folded nav,.m-landscape nav{right:max(8px,calc(env(safe-area-inset-right) - 60px));bottom:max(16px,calc(env(safe-area-inset-bottom) + 8px));display:flex;flex-direction:column;gap:6px;padding:3px;border-radius:999px;background:linear-gradient(rgb(var(--hover)/.96),rgb(var(--card)/.96));box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.m-folded nav button,.m-landscape nav button{width:46px;height:46px;min-height:46px;border-radius:50%;color:rgb(var(--ink3))}.m-folded nav button span,.m-landscape nav button span{display:none}
+.m-folded nav button.on,.m-landscape nav button.on{color:rgb(var(--ink))}
+.m-folded nav [data-tab=more],.m-landscape nav [data-tab=more]{display:none}
+.m-folded .nind,.m-landscape .nind{top:3px;left:3px;width:46px;height:46px;transition:transform .55s var(--spring),opacity .3s}.m-folded .nind i,.m-landscape .nind i{width:100%;height:100%;border-radius:50%;background:rgb(var(--ink)/.12);box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.tops{display:none}
+.m-folded .tops,.m-landscape .tops{display:flex;position:fixed;z-index:40;flex-direction:column;gap:12px;right:max(8px,calc(env(safe-area-inset-right) - 60px));top:max(calc(env(safe-area-inset-top) + 12px),min(174px,25.7vh))}
+.tops button{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:rgb(var(--ink));background:linear-gradient(rgb(var(--hover)/.96),rgb(var(--card)/.96));border:1px solid rgb(var(--line));box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .3s var(--spring),background-color .2s}
+.tops button:active{transform:scale(.9)}.tops button.on{background:rgb(var(--ink)/.18)}
 .m-folded main,.m-landscape main{padding-right:max(66px,env(safe-area-inset-right));padding-bottom:calc(env(safe-area-inset-bottom) + 100px)}
-.m-folded .mini,.m-landscape .mini{left:max(12px,env(safe-area-inset-left));right:max(66px,calc(env(safe-area-inset-right) + 58px));bottom:max(16px,calc(env(safe-area-inset-bottom) + 8px));max-width:560px}
+.m-folded .mini,.m-landscape .mini{left:max(12px,env(safe-area-inset-left));right:max(66px,env(safe-area-inset-right));bottom:max(16px,calc(env(safe-area-inset-bottom) + 8px));max-width:560px}
+.spanned .tops{display:none!important}.spanned nav [data-tab=more]{display:flex!important}
 /* desktop (>=1025): sidebar */
 .m-desktop nav{top:0;bottom:0;left:0;width:240px;border-width:0 1px 0 0;background:rgb(var(--bg));padding:max(20px,calc(env(safe-area-inset-top) + 10px)) 12px 16px;display:flex;flex-direction:column;gap:2px;-webkit-backdrop-filter:none;backdrop-filter:none}
 .m-desktop nav .brand,.m-desktop #navsub{display:block}.m-desktop nav .brand{font-size:19px;font-weight:600;letter-spacing:-.01em;padding:0 10px;margin-bottom:2px}.m-desktop #navsub{font-size:11px;color:rgb(var(--mute));padding:0 10px;margin-bottom:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -151,6 +157,7 @@ nav .brand,#navsub{display:none}
 .spanned .scrim{justify-content:flex-start;padding-left:0}.spanned .sheet{max-width:calc(50% - var(--hinge)/2)}
 </style>
 <nav id="nav" aria-label="Sections"><div class="brand">My Music</div><div id="navsub">Local player</div></nav>
+<div class="tops" id="tops"></div>
 <div class="mini" id="mini"></div>
 </div>
 
@@ -242,6 +249,7 @@ listplus:'<path d="M11 12H3"/><path d="M16 6H3"/><path d="M16 18H3"/><path d="M1
 nextup:'<path d="M16 12H3"/><path d="M16 18H3"/><path d="M10 6H3"/><path d="M21 18V8a2 2 0 0 0-2-2h-5"/><path d="m16 8-2-2 2-2"/>',
 pen:'<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>',
 check:'<path d="M20 6 9 17l-5-5"/>',
+menu:'<path d="M4 9h16"/><path d="M4 15h10"/>',
 user:'<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>'
 };
 const I=(n,s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
@@ -556,7 +564,9 @@ function render(anim=true){
   $('#nav').insertAdjacentHTML('beforeend',TABS.map(([k,l,i])=>`<button class="${S.tab===k?'on':''}" data-tab="${k}" aria-label="${l}" title="${l}" aria-current="${S.tab===k?'page':'false'}">${I(i,18)}<span>${l}</span></button>`).join(''));
   let ni=$('#nind');if(!ni){$('#nav').insertAdjacentHTML('beforeend','<div class="nind" id="nind"></div>');ni=$('#nind')}
   const rail=MODE==='folded'||MODE==='landscape';
-  ni.style.transform=MODE==='phone'?`translateX(${idx*100}%)`:MODE==='portrait'?`translateX(${idx*64}px)`:rail?`translateY(${idx*46}px)`:'none';
+  ni.style.transform=MODE==='phone'?`translateX(${idx*100}%)`:MODE==='portrait'?`translateX(${idx*64}px)`:rail?`translateY(${Math.min(idx,2)*52}px)`:'none';
+  ni.style.opacity=rail&&S.tab==='more'&&!SPAN?0:'';
+  $('#tops').innerHTML=`<button data-tab="more" class="${S.tab==='more'?'on':''}" aria-label="More" title="More">${I('menu',22)}</button><button data-go="add" aria-label="Add MP3s" title="Add MP3s">${I('plus',22)}</button>`;
   if(ni.dataset.t!==S.tab+MODE){ni.innerHTML=`<i class="${rail?'by':'bx'}"></i>`;ni.dataset.t=S.tab+MODE}
   const t=byId(cur),m=$('#mini');
   $('#navsub').textContent=t?(au.paused?'Paused · ':'Playing · ')+t.title:'Local player';
@@ -654,6 +664,9 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();S.vol=Math.max(0,Math.min(1,S.vol+(e.key==='ArrowUp'?.1:-.1)));au.volume=S.vol;render(false);save()}
   else if(e.key==='/'){e.preventDefault();S.tab='library';libSub=null;render();$('#q')?.focus()}
 });
+/* no double-tap zoom: iOS can ignore touch-action in some views, so swallow a second tap's zoom but keep its click */
+{let lastTap=0;document.addEventListener('touchend',e=>{const n=Date.now(),t=e.target;if(n-lastTap<350&&e.changedTouches.length===1&&!t.closest('input,textarea,select')){e.preventDefault();const b=t.closest('button,[data-tab],[data-i],[data-q],[data-sub],[data-open],.row');if(b)b.click()}lastTap=n},{passive:false});
+document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false})}
 let dc=0;
 addEventListener('dragenter',e=>{if(e.dataTransfer?.types?.includes('Files')){dc++;$('#drop').classList.add('on')}});
 addEventListener('dragleave',()=>{if(--dc<=0){dc=0;$('#drop').classList.remove('on')}});
