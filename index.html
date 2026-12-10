@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>My Music</title>
 <meta name="claude:search" content="A local MP3 player with a liquid glass look, tinted by the colours of the song that is playing. Add MP3 files or a folder; it reads tags and cover art, keeps them in the browser, and plays them with a full-screen player you swipe down to close, a liquid visualizer around the cover, a queue, and playlists you can fill, reorder and edit. Resembles Apple Music on iOS, with a floating glass tab bar and mini player.">
-<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796932829";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
+<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796933242";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
 
 <style>
 /* VOICE everyday app, calm and exact: My Bimax structure, iOS liquid glass surfaces
@@ -78,7 +78,13 @@ textarea.inp{padding:10px 14px;min-height:80px;resize:vertical}
 .seg button{position:relative;z-index:1;height:34px;padding:0 16px;font-size:13px;color:rgb(var(--ink3));border-radius:999px}.seg button.on{color:rgb(var(--ink));text-shadow:.35px 0 0 currentColor,-.35px 0 0 currentColor}
 .seg.drag .ind{background:rgb(var(--ink)/.16)}.seg button.hot{color:rgb(var(--ink))}
 .seg .ind{position:absolute;top:4px;bottom:4px;left:4px;border-radius:999px;background:rgb(var(--ink)/.12);transition:transform .34s var(--spring);will-change:transform}
-.grp{overflow:hidden}
+.grp{overflow:hidden;position:relative}
+.swa{position:absolute;left:0;right:0;display:flex;align-items:center;pointer-events:none;z-index:0}
+.swa.on{pointer-events:auto}
+.swa .sa{height:44px;min-width:44px;border-radius:999px;display:flex;align-items:center;justify-content:center;color:#fff;flex:none;transform:scale(var(--k,1));transition:min-width .22s var(--spring),transform .15s;border:.5px solid rgb(255 255 255/.14);box-shadow:inset 0 1px 0 rgb(255 255 255/.22)}
+.swa .sa.nx{background:rgb(var(--acc))}.swa .sa.lt{background:linear-gradient(180deg,rgb(255 255 255/.1),rgb(255 255 255/.02)),rgb(60 60 66);margin-left:10px}.swa .sa.del{background:rgb(var(--bad))}
+.swa .L{display:flex;align-items:center;padding-left:12px}.swa .Rt{display:flex;align-items:center;margin-left:auto;padding-right:12px}
+.row.swp{z-index:1;background:rgb(var(--bg))!important;transition:none}.row.swb{z-index:1;background:rgb(var(--bg))!important;transition:transform .32s var(--spring)}
 .row{content-visibility:auto;contain-intrinsic-size:auto 62px;position:relative;display:flex;align-items:center;gap:12px;min-height:62px;padding:8px 6px 8px 10px;cursor:pointer;transition:background-color .15s;background:transparent}
 .row+.row::before{content:"";position:absolute;top:0;left:70px;right:0;height:1px;background:rgb(var(--ink)/.1)}
 .row{border-radius:12px}
@@ -1560,7 +1566,7 @@ function setLibMode(m,fromDrag,vel){
 {
   const main=$('#main');let sw=null,swallow=0;
   main.addEventListener('pointerdown',e=>{
-    if(e.button||S.tab!=='library'||libSub||SPAN||e.target.closest('.seg,.sl,input,textarea,nav,.mini,[data-grip]'))return;
+    if(e.button||S.tab!=='library'||libSub||SPAN||(!selMode&&e.target.closest('.view .row[data-id]'))||e.target.closest('.seg,.sl,input,textarea,nav,.mini,[data-grip]'))return;
     sw={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now(),on:false,dead:false,hist:[]};
   });
   main.addEventListener('pointermove',e=>{
@@ -1590,6 +1596,51 @@ function setLibMode(m,fromDrag,vel){
   };
   main.addEventListener('pointerup',end);main.addEventListener('pointercancel',end);
   document.addEventListener('click',e=>{if(e.isTrusted&&Date.now()-swallow<350&&e.target.closest('main')){e.stopPropagation();e.preventDefault()}},true);
+}
+/* ---------- swipe a song row: right = play next / play last, left = remove (like Apple Music) ---------- */
+{
+  let sw=null,open=null;const OPENR=118,OPENL=66;
+  const closeOpen=(now)=>{if(!open)return;const o=open;open=null;o.row.classList.remove('swp');o.row.classList.add('swb');o.row.style.transform='';setTimeout(()=>{o.row.classList.remove('swb');o.lay.remove()},now?0:330)};
+  const layer=row=>{const lay=document.createElement('div');lay.className='swa';lay.style.top=row.offsetTop+'px';lay.style.height=row.offsetHeight+'px';
+    const inList=!!row.closest('[data-list]');
+    lay.innerHTML=`<div class="L"><button class="sa nx" data-sw="next" aria-label="Play next">${I('nextup',20)}</button><button class="sa lt" data-sw="last" aria-label="Play last">${I('listplus',20)}</button></div><div class="Rt"><button class="sa del" data-sw="${inList?'unlist':'del'}" aria-label="${inList?'Remove from playlist':'Delete'}">${I(inList?'minus':'trash',20)}</button></div>`;
+    row.parentElement.insertBefore(lay,row);return lay};
+  const act=(k,row)=>{const id=row.dataset.id,t=byId(id);if(!t)return;
+    if(k==='next')enqueue([id],true);else if(k==='last')enqueue([id],false);
+    else if(k==='unlist'){const l=S.lists.find(z=>z.id===row.closest('[data-list]').dataset.list);const i=l?l.ids.indexOf(id):-1;if(i>-1){l.ids.splice(i,1);save();toast('Removed from playlist');setTimeout(()=>render(false),200)}}
+    else if(k==='del'){if(t.demo){toast('Sample tones go away when you add music');return}deleteSongs([id])}};
+  document.addEventListener('pointerdown',e=>{
+    if(open&&!e.target.closest('.swa')){closeOpen();if(e.target.closest('.row')){sw={dead:true,id:e.pointerId};return}}
+    const row=e.target.closest('.view .row[data-id]');if(!row||e.button||selMode||editing||e.target.closest('[data-grip],[data-m],.ib'))return;
+    sw={row,id:e.pointerId,x:e.clientX,y:e.clientY,on:false,dx:0,t:performance.now()};
+  },true);
+  document.addEventListener('pointermove',e=>{
+    if(!sw||sw.dead||e.pointerId!==sw.id)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;
+    if(!sw.on){if(Math.abs(dy)>8&&Math.abs(dy)>Math.abs(dx)){sw=null;return}if(Math.abs(dx)<10||Math.abs(dx)<Math.abs(dy)*1.3)return;
+      sw.on=true;sw.lay=layer(sw.row);sw.w=sw.row.offsetWidth;sw.row.classList.add('swp');try{sw.row.setPointerCapture(sw.id)}catch(x){}}
+    let v=dx;const lim=sw.w*.92;if(Math.abs(v)>lim)v=Math.sign(v)*(lim+(Math.abs(v)-lim)*.2);sw.dx=v;
+    if(!sw.raf)sw.raf=requestAnimationFrame(()=>{if(!sw)return;sw.raf=0;const v=sw.dx,full=Math.abs(v)>sw.w*.55;
+      sw.row.style.transform=`translateX(${v}px)`;
+      const nx=sw.lay.querySelector('.nx'),lt=sw.lay.querySelector('.lt'),dl=sw.lay.querySelector('.del');
+      const r=Math.max(0,v),l=Math.max(0,-v);
+      nx.style.setProperty('--k',Math.min(1,r/50).toFixed(2));lt.style.setProperty('--k',Math.min(1,Math.max(0,(r-40)/50)).toFixed(2));dl.style.setProperty('--k',Math.min(1,l/50).toFixed(2));
+      nx.style.minWidth=full&&v>0?Math.max(44,v-24)+'px':'';lt.style.opacity=full&&v>0?'0':'';dl.style.minWidth=full&&v<0?Math.max(44,l-24)+'px':'';
+      if(full!==sw.full){sw.full=full}});
+  },true);
+  const end=e=>{
+    if(!sw||e.pointerId!==sw.id)return;const g=sw;sw=null;if(g.dead||!g.on)return;if(g.raf)cancelAnimationFrame(g.raf);
+    const kill=ev=>{ev.stopPropagation();ev.preventDefault()};document.addEventListener('click',kill,{capture:true,once:true});setTimeout(()=>document.removeEventListener('click',kill,{capture:true}),80);
+    const v=g.dx,row=g.row,lay=g.lay;row.classList.remove('swp');row.classList.add('swb');
+    if(Math.abs(v)>g.w*.55&&e.type==='pointerup'){row.style.transform=`translateX(${Math.sign(v)*g.w}px)`;
+      setTimeout(()=>{act(v>0?'next':(row.closest('[data-list]')?'unlist':'del'),row);row.style.transform='';setTimeout(()=>{row.classList.remove('swb');lay.remove()},330)},180);return}
+    if(v>OPENR*.6){row.style.transform=`translateX(${OPENR}px)`;lay.classList.add('on');lay.querySelectorAll('.sa').forEach(b=>{b.style.minWidth='';b.style.opacity='';b.style.setProperty('--k',1)});open={row,lay};
+      lay.onclick=ev=>{const b=ev.target.closest('[data-sw]');if(!b)return;ev.stopPropagation();act(b.dataset.sw,row);closeOpen()};return}
+    if(v<-OPENL*.6){row.style.transform=`translateX(${-OPENL}px)`;lay.classList.add('on');lay.querySelectorAll('.sa').forEach(b=>{b.style.minWidth='';b.style.opacity='';b.style.setProperty('--k',1)});open={row,lay};
+      lay.onclick=ev=>{const b=ev.target.closest('[data-sw]');if(!b)return;ev.stopPropagation();act(b.dataset.sw,row);closeOpen()};return}
+    row.style.transform='';setTimeout(()=>{row.classList.remove('swb');lay.remove()},330);
+  };
+  document.addEventListener('pointerup',end,true);document.addEventListener('pointercancel',end,true);
+  $('#main').addEventListener('scroll',()=>closeOpen(),{passive:true});
 }
 /* ---------- select, rename, delete, covers ---------- */
 function selBar(){
