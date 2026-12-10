@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>My Music</title>
 <meta name="claude:search" content="A local MP3 player with a liquid glass look, tinted by the colours of the song that is playing. Add MP3 files or a folder; it reads tags and cover art, keeps them in the browser, and plays them with a full-screen player you swipe down to close, a liquid visualizer around the cover, a queue, and playlists you can fill, reorder and edit. Resembles Apple Music on iOS, with a floating glass tab bar and mini player.">
-<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796931739";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
+<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796931776";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
 
 <style>
 /* VOICE everyday app, calm and exact: My Bimax structure, iOS liquid glass surfaces
@@ -1047,6 +1047,14 @@ function listMenu(l){
 
 /* ---------- player sheet ---------- */
 let pview='art',plOpen=false;
+function qBody(){
+  const up=queue.slice(qi+1).map(byId).filter(Boolean);
+  if(!up.length)return `<div class="note" style="margin:4px 4px 12px">${S.repeat==='all'?'The queue starts again after this song.':'Nothing after this song.'}</div>`;
+  return `<div style="display:flex;align-items:center;justify-content:space-between;margin:0 4px 8px"><span style="color:rgb(var(--ink3));font-size:13px">${plural(up.length,'song')}</span><button class="btn" data-c="clearq" style="min-height:32px;font-size:13px;padding:0 14px">Clear</button></div>
+    <div class="sgrp">${up.slice(0,80).map((u,i)=>`<div class="row" data-q="${qi+1+i}">${art(u)}<div class="t"><div class="a">${esc(u.title)}</div><div class="b">${esc(u.artist)}</div></div><button class="ib" data-rq="${qi+1+i}" aria-label="Remove from queue">${I('x',16)}</button></div>`).join('')}</div>`;
+}
+const qOpen=()=>document.querySelector('#scrim:not(.closing) .sheet[aria-label="Up next"]');
+function qSheet(){sheet('Up next',qBody())}
 function queueHTML(){
   const up=queue.slice(qi+1).map(byId).filter(Boolean);
   return `<div class="qv"><div class="qh"><span>Up next${up.length?` <span class="mono" style="font-weight:400;opacity:.7">· ${up.length}</span>`:''}</span>${up.length?'<button class="btn" data-c="clearq" style="min-height:32px;font-size:12px;padding:0 12px">Clear</button>':''}</div>
@@ -1152,7 +1160,7 @@ function ctlHTML(t){
   <div style="margin-top:10px">${slider('seek','seek',(au.duration?au.currentTime/au.duration:0),0,1,.001,'Seek')}<div class="times mono"><span id="tc">0:00</span><span id="tr">-${fmt(t.dur)}</span></div></div>
   <div class="trans"><button class="gb mid" data-c="prev" aria-label="Previous">${I('prev',34)}</button><button class="gb big" data-c="toggle" aria-label="${au.paused?'Play':'Pause'}">${I(au.paused?'play':'pause',34)}</button><button class="gb mid" data-c="next" aria-label="Next">${I('next',34)}</button></div>
   ${VOLOK?`<div class="vol"><button class="ib" data-c="mute" aria-label="Mute" style="width:30px;color:inherit">${I(au.muted||!S.vol?'mute':'vlo',17)}</button>${slider('vol','vol',S.vol,0,1,.01,'Volume')}${I('vol',17)}</div>`:'<div style="height:8px"></div>'}
-  <div class="ptools"><button class="gb ${S.shuffle?'on':''}" data-c="shuffle" aria-label="Shuffle" aria-pressed="${S.shuffle}">${I('shuffle',19)}</button><button class="gb rate mono ${fxOn()?'on':''}" data-c="rate" aria-label="Speed and reverb" style="width:auto;padding:0 14px">${String(+S.speed.toFixed(2))}×</button><button class="gb ${S.repeat!=='off'?'on':''}" data-c="repeat" aria-label="Repeat: ${S.repeat}">${I(S.repeat==='one'?'repeat1':'repeat',19)}</button>${OUTOK?`<button class="gb ${outWire()?'on':''}" data-c="output" aria-label="Output: ${esc(outName())}" title="${esc(outName())}">${I('airplay',19)}</button>`:''}<button class="gb ${pview==='queue'?'on':''}" data-c="qview" aria-label="Up next" aria-pressed="${pview==='queue'}">${I('queue',19)}</button></div>`;
+  <div class="ptools"><button class="gb ${S.shuffle?'on':''}" data-c="shuffle" aria-label="Shuffle" aria-pressed="${S.shuffle}">${I('shuffle',19)}</button><button class="gb rate mono ${fxOn()?'on':''}" data-c="rate" aria-label="Speed and reverb" style="width:auto;padding:0 14px">${String(+S.speed.toFixed(2))}×</button><button class="gb ${S.repeat!=='off'?'on':''}" data-c="repeat" aria-label="Repeat: ${S.repeat}">${I(S.repeat==='one'?'repeat1':'repeat',19)}</button>${OUTOK?`<button class="gb ${outWire()?'on':''}" data-c="output" aria-label="Output: ${esc(outName())}" title="${esc(outName())}">${I('airplay',19)}</button>`:''}<button class="gb" data-c="qview" aria-label="Up next" aria-pressed="false">${I('queue',19)}</button></div>`;
 }
 function playerHTML(inline){
   const t=byId(cur);if(!t)return '';
@@ -1168,6 +1176,7 @@ const miniHTML=t=>`<div data-open-player style="display:contents">${art(t)}<div 
 /* playback changes patch only what changed: no page rebuild, no image reloads */
 function syncPlayback(kind='state'){
   const t=byId(cur);
+  if((kind==='queue'||kind==='track')&&qOpen()){const sb=qOpen().querySelector('.sb'),y=sb.scrollTop;sb.innerHTML=qBody();sb.scrollTop=y}
   if(cur&&!SPEC.has(cur))idle(()=>loadSpec(cur));
   document.querySelectorAll('.view .row.cur').forEach(r=>{if(r.dataset.id!==cur){r.classList.remove('cur');r.querySelector('.eq')?.remove()}});
   if(cur)document.querySelectorAll(`.view .row[data-id="${CSS.escape(cur)}"]`).forEach(r=>{if(!r.classList.contains('cur')){r.classList.add('cur');const a=r.querySelector('.a');if(a&&!a.querySelector('.eq'))a.insertAdjacentHTML('afterbegin','<span class="eq"><i></i><i></i><i></i></span>')}});
@@ -1600,7 +1609,7 @@ document.addEventListener('click',e=>{
   if(x=g('[data-tab]')){const k=x.dataset.tab;if(plOpen){closePlayer();if(S.tab===k)return}showTab(k);if(k==='search'&&MODE!=='phone')setTimeout(()=>$('.tv:not([hidden]) #q')?.focus(),50);return}
   if(g('[data-open-player]')){openPlayer();return}
   if(x=g('[data-spec]')){specSheet(x.dataset.spec);return}
-  if(x=g('[data-c]')){({toggle,output:pickOutput,sr:srSheet,next:()=>next(),prev,shuffle:setShuffle,repeat:setRepeat,rate:setRate,qview:()=>{pview=pview==='queue'?'art':'queue';syncPlayback('view')},mute:()=>{au.muted=!au.muted;syncPlayback()},clearq:()=>{queue=queue.slice(0,qi+1);base=queue.slice();syncPlayback('queue')}})[x.dataset.c]();return}
+  if(x=g('[data-c]')){({toggle,output:pickOutput,sr:srSheet,next:()=>next(),prev,shuffle:setShuffle,repeat:setRepeat,rate:setRate,qview:qSheet,mute:()=>{au.muted=!au.muted;syncPlayback()},clearq:()=>{queue=queue.slice(0,qi+1);base=queue.slice();syncPlayback('queue')}})[x.dataset.c]();return}
   if(x=g('[data-go]')){const k=x.dataset.go;if(k==='addmenu'){sheet('Add music',`<div class="sgrp"><button class="opt" data-go="add">${I('up')}Add MP3s</button><button class="opt" data-go="folder">${I('folder')}Add a folder</button></div><p class="note" style="margin:4px 4px 0">Add MP3s also takes .zip files; they are unpacked on your phone. You can also drag files onto the app.</p>`);return}if(k==='add'||k==='folder')closeSheet(true);if(k==='add')$('#fIn').click();else if(k==='folder')$('#dIn').click();return}
   if(x=g('[data-rq]')){e.stopPropagation();const i=+x.dataset.rq;const id=queue[i];queue.splice(i,1);base=base.filter(z=>z!==id);syncPlayback('queue');return}
   if(x=g('[data-q]')){load(+x.dataset.q);return}
