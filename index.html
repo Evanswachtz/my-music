@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>My Music</title>
 <meta name="claude:search" content="A local MP3 player with a liquid glass look, tinted by the colours of the song that is playing. Add MP3 files or a folder; it reads tags and cover art, keeps them in the browser, and plays them with a full-screen player you swipe down to close, a liquid visualizer around the cover, a queue, and playlists you can fill, reorder and edit. Resembles Apple Music on iOS, with a floating glass tab bar and mini player.">
-<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796930447";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
+<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796930630";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
 
 <style>
 /* VOICE everyday app, calm and exact: My Bimax structure, iOS liquid glass surfaces
@@ -135,7 +135,7 @@ nav .brand,nav .nsub{display:none}
 .mini .bar{position:absolute;left:16px;right:16px;bottom:0;height:2px;border-radius:2px;background:rgb(var(--ink)/.12);overflow:hidden}.mini .bar i{display:block;height:100%;width:0;background:rgb(var(--ink)/.8)}
 .selbar{position:fixed;z-index:45;left:12px;right:12px;margin:0 auto;max-width:520px;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 140px);display:flex;align-items:center;gap:2px;padding:6px;border-radius:999px;background:linear-gradient(180deg,rgb(var(--glt)/var(--ga1)),rgb(var(--glt)/var(--ga2))),rgb(var(--gb)/calc(var(--gba) + .1));border:.5px solid rgb(var(--gbc)/var(--gbd));-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:inset 0 .5px 0 rgb(255 255 255/var(--ghl)),0 10px 30px rgb(0 0 0/var(--gsh));animation:miniIn .3s var(--spring) both}
 .selbar[hidden],.lsel[hidden]{display:none!important}.selbar .n{font-size:12px;font-weight:600;padding:0 4px 0 10px;white-space:nowrap;flex:none;max-width:30%;overflow:hidden;text-overflow:ellipsis}.selbar button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;height:48px;border-radius:999px;font-size:10px;color:rgb(var(--ink2))}.selbar button:disabled{opacity:.35}.selbar button.dng{color:rgb(var(--bad))}.selbar button:active{background:rgb(var(--ink)/.1)}
-.m-folded .selbar,.m-landscape .selbar{left:max(12px,env(safe-area-inset-left));margin:0;max-width:none;right:calc(max(8px, calc(env(safe-area-inset-right) - 60px)) + 60px);bottom:calc(max(16px,calc(env(safe-area-inset-bottom) + 8px)) + 72px)}
+.m-folded .selbar,.m-landscape .selbar{left:max(12px,env(safe-area-inset-left));margin:0;max-width:none;right:calc(max(8px, calc(env(safe-area-inset-right) - 60px)) + 60px);bottom:calc(max(16px,calc(var(--sb) + 8px)) + 72px)}
 .covg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}.covg button{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:rgb(var(--ink)/.08)}.covg img{width:100%;height:100%;object-fit:cover;display:block}.covg span{position:absolute;left:0;right:0;bottom:0;padding:14px 6px 4px;font-size:10px;text-align:left;color:#fff;background:linear-gradient(transparent,rgb(0 0 0/.75));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 .tops{display:none}
@@ -145,10 +145,11 @@ nav .brand,nav .nsub{display:none}
 .m-phone .nind{top:5px;left:5px;height:52px;width:calc((100% - 10px)/4)}
 .m-phone .mini{left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));bottom:calc(max(10px,calc(env(safe-area-inset-bottom) - 6px)) + 70px)}
 /* Duo unfolded portrait: centred icon pill */
-.m-portrait nav{left:50%;transform:translateX(-50%);bottom:max(14px,calc(env(safe-area-inset-bottom) + 6px));display:flex;padding:4px}
+html.m-portrait{--sb:min(env(safe-area-inset-bottom),22px)}html.m-portrait .sheet{margin-bottom:max(8px,var(--sb))}
+.m-portrait nav{left:50%;transform:translateX(-50%);bottom:max(12px,calc(var(--sb) + 4px));display:flex;padding:4px}
 .m-portrait nav button{width:64px;height:48px;min-height:48px;border-radius:999px}.m-portrait nav button span{display:none}
 .m-portrait .nind{top:4px;left:4px;width:64px;height:48px}
-.m-portrait .mini{left:50%;width:min(520px,calc(100% - 32px));transform:translateX(-50%);bottom:max(76px,calc(env(safe-area-inset-bottom) + 68px));animation:none}
+.m-portrait .mini{left:50%;width:min(520px,calc(100% - 32px));transform:translateX(-50%);bottom:max(72px,calc(var(--sb) + 64px));animation:none}
 /* Duo folded + unfolded landscape: Claude-app rail at the right edge, round buttons up top */
 .m-folded nav,.m-landscape nav{right:max(8px,calc(env(safe-area-inset-right) - 60px));bottom:max(16px,calc(env(safe-area-inset-bottom) + 8px));display:flex;flex-direction:column;gap:6px;padding:3px}
 .m-folded nav button,.m-landscape nav button{width:46px;height:46px;min-height:46px;border-radius:50%}.m-folded nav button span,.m-landscape nav button span{display:none}
@@ -160,7 +161,7 @@ nav .brand,nav .nsub{display:none}
 html.m-folded main .back,html.m-landscape main .back{display:none}.tops button.on{filter:brightness(1.5)}
 .m-folded main,.m-landscape main{padding-right:calc(max(8px, calc(env(safe-area-inset-right) - 60px)) + 60px);padding-bottom:calc(env(safe-area-inset-bottom) + 100px)}
 .m-folded .mini,.m-landscape .mini{left:max(12px,env(safe-area-inset-left));right:calc(max(8px, calc(env(safe-area-inset-right) - 60px)) + 60px);bottom:max(16px,calc(env(safe-area-inset-bottom) + 8px));max-width:560px}
-.m-portrait main{padding-bottom:calc(env(safe-area-inset-bottom) + 170px)}
+.m-portrait main{padding-bottom:calc(var(--sb) + 150px)}
 /* scrub the tab bar: hold and slide, it grows, shows names, and a liquid lens follows the finger (Apple Music, iOS 26) */
 nav{touch-action:none}
 nav button{transition:color .2s,transform .3s var(--spring),width .38s var(--spring-soft),height .38s var(--spring-soft),min-height .38s var(--spring-soft),padding .38s var(--spring-soft)}
@@ -176,7 +177,7 @@ box-shadow:inset 0 0 0 1px rgb(255 255 255/.6),inset 5px 0 9px rgb(255 70 190/.3
 .scrub nav button span{animation:lbl .3s ease both}
 @keyframes lbl{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 .scrub.m-folded nav,.scrub.m-landscape nav{padding:6px;gap:2px}
-.scrub.m-portrait .mini{bottom:max(92px,calc(env(safe-area-inset-bottom) + 84px))}.scrub.m-phone .mini{transform:translateY(-6px)}
+.scrub.m-portrait .mini{bottom:max(88px,calc(var(--sb) + 80px))}.scrub.m-phone .mini{transform:translateY(-6px)}
 .scrub.m-folded nav button,.scrub.m-landscape nav button{width:66px;height:68px;min-height:68px;border-radius:22px;font-size:11px}
 .scrub.m-folded nav button span,.scrub.m-landscape nav button span{display:block}
 .scrub.m-portrait nav button{height:62px;min-height:62px;width:74px;font-size:11px}.scrub.m-portrait nav button span{display:block}
@@ -236,7 +237,8 @@ main{view-transition-name:main}.pl.on{view-transition-name:player}nav{view-trans
 #pst .qv{position:absolute;inset:8px 0 10px;overflow-y:auto;overscroll-behavior:contain;border-radius:26px;padding:12px 10px;background:rgb(0 0 0/.32);-webkit-backdrop-filter:blur(30px) saturate(160%);backdrop-filter:blur(30px) saturate(160%);border:1px solid rgb(255 255 255/.14);margin:0}
 .ctl{flex:none}
 .qh{display:flex;align-items:center;justify-content:space-between;margin:2px 4px 8px;font-weight:600}
-.pmeta{display:flex;align-items:center;gap:10px}.pmeta .t{flex:1;min-width:0}
+.pmeta{display:flex;align-items:center;gap:10px}
+.spec{display:grid;grid-template-columns:auto 1fr;gap:0;padding:4px 16px;margin:0}.spec dt{padding-right:14px}.spec>*{padding:11px 0;border-bottom:.5px solid rgb(var(--ink)/.1);font-size:15px}.spec>:nth-last-child(-n+2){border-bottom:0}.spec dt{color:rgb(var(--ink3))}.spec dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.spec .hl{color:rgb(var(--acc));font-weight:600}.pmeta .t{flex:1;min-width:0}
 .pmeta .a{font-size:22px;font-weight:700;letter-spacing:-.015em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 12px rgb(0 0 0/.3)}.pmeta .b{font-size:17px;color:rgb(255 255 255/.72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gb{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;color:#fff;background:linear-gradient(180deg,rgb(255 255 255/.22),rgb(255 255 255/.08));-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);border:1px solid rgb(255 255 255/.18);box-shadow:inset 0 1px 0 rgb(255 255 255/.34);transition:transform .22s var(--spring),background-color .2s,color .2s}
 .gb:active{transform:scale(.86)}.gb.on{background:rgb(255 255 255/.92);color:#111}
@@ -324,6 +326,7 @@ down:'<path d="m6 9 6 6 6-6"/>',
 listplus:'<path d="M11 12H3"/><path d="M16 6H3"/><path d="M16 18H3"/><path d="M18 9v6"/><path d="M21 12h-6"/>',
 nextup:'<path d="M16 12H3"/><path d="M16 18H3"/><path d="M10 6H3"/><path d="M21 18V8a2 2 0 0 0-2-2h-5"/><path d="m16 8-2-2 2-2"/>',
 airplay:'<path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1"/><path d="m12 15 5 6H7Z"/>',
+info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
 queue:'<path d="M3 6h13"/><path d="M3 12h9"/><path d="M3 18h9"/><path d="M17 12v8"/><path d="m14 17 3 3 3-3"/>',
 pen:'<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>',
 check:'<path d="M20 6 9 17l-5-5"/>',
@@ -951,7 +954,7 @@ function trackMenu(id,ctx={}){
     <button class="opt" data-a="pl">${I('lists')}Add to playlist…</button></div>
     <div class="sgrp"><button class="opt" data-a="album">${I('disc')}Go to album</button>
     <button class="opt" data-a="artist">${I('user')}Go to artist</button></div>
-    ${t.demo?'':`<div class="sgrp"><button class="opt" data-a="edit">${I('pen')}Edit title, artist and album</button><button class="opt" data-a="cover">${I('disc')}Choose cover…</button><button class="opt" data-a="look">${I('search')}Find album and cover art</button>${t.meta?`<button class="opt" data-a="unlook">${I('x')}Remove looked-up info</button>`:''}</div>`}
+    ${t.demo?'':`<div class="sgrp"><button class="opt" data-a="edit">${I('pen')}Edit title, artist and album</button><button class="opt" data-a="cover">${I('disc')}Choose cover…</button><button class="opt" data-a="spec">${I('info')}File info</button><button class="opt" data-a="look">${I('search')}Find album and cover art</button>${t.meta?`<button class="opt" data-a="unlook">${I('x')}Remove looked-up info</button>`:''}</div>`}
     ${ctx.list||!t.demo?`<div class="sgrp">${ctx.list?`<button class="opt dng" data-a="unlist">${I('x')}Remove from this playlist</button>`:''}${t.demo?'':`<button class="opt dng" data-a="del">${I('trash')}Delete from library</button>`}</div>`:''}
     <div class="note mono" style="white-space:normal">${esc(t.name||'Generated sample')} · ${fmt(t.dur)}${t.size?` · ${(t.size/1048576).toFixed(1)} MB`:''}</div>`,el=>{
     el.addEventListener('click',async e=>{
@@ -963,6 +966,7 @@ function trackMenu(id,ctx={}){
       if(a==='del'){await removeTrack(id);closeSheet();toast('Deleted');render(false)}
       if(a==='edit'){editInfo([id]);return}
       if(a==='cover'){coverSheet([id]);return}
+      if(a==='spec'){specSheet(t.id);return}
       if(a==='look'){closeSheet();toast('Looking it up…',true);const ok=await lookupTrack(t,true);toast(ok?'Found album and cover art':'No confident match found')}
       if(a==='unlook'){undoLookup(t);closeSheet();toast('Restored the file’s own info')}
     });
@@ -1065,8 +1069,61 @@ async function pickOutput(){
   if(e?.remote?.prompt){try{await e.remote.prompt();return}catch(x){}}
   toast('Pick the output from Control Center');
 }
+/* ---------- file info: format, bitrate, sample rate, size ---------- */
+function audioSpec(u8,size,dur){
+  const o={};let off=0;
+  if(u8[0]===0x49&&u8[1]===0x44&&u8[2]===0x33){o.id3='ID3v2.'+u8[3];off=10+((u8[6]&127)<<21|(u8[7]&127)<<14|(u8[8]&127)<<7|(u8[9]&127))+((u8[5]&16)?10:0)}
+  const str=(i,n)=>String.fromCharCode(...u8.subarray(i,i+n));
+  if(str(off,4)==='fLaC'){o.fmt='FLAC (lossless)';return o}
+  if(str(off,4)==='OggS'){o.fmt='Ogg';return o}
+  if(str(0,4)==='RIFF'&&str(8,4)==='WAVE'){o.fmt='WAV (uncompressed)';let i=12;while(i<u8.length-8){const id=str(i,4),n=u8[i+4]|u8[i+5]<<8|u8[i+6]<<16|u8[i+7]<<24;if(id==='fmt '){o.ch=u8[i+10]|u8[i+11]<<8;o.sr=(u8[i+12]|u8[i+13]<<8|u8[i+14]<<16|u8[i+15]<<24)>>>0;o.bits=u8[i+22]|u8[i+23]<<8;break}i+=8+n}return o}
+  if(str(off+4,4)==='ftyp'||str(4,4)==='ftyp'){o.fmt='MPEG-4 audio (AAC/ALAC)';return o}
+  const BR={'1-1':[0,32,64,96,128,160,192,224,256,288,320,352,384,416,448],'1-2':[0,32,48,56,64,80,96,112,128,160,192,224,256,320,384],'1-3':[0,32,40,48,56,64,80,96,112,128,160,192,224,256,320],'2-1':[0,32,48,56,64,80,96,112,128,144,160,176,192,224,256],'2-2':[0,8,16,24,32,40,48,56,64,80,96,112,128,144,160]};
+  const hdr=i=>{if(u8[i]!==0xFF||(u8[i+1]&0xE0)!==0xE0)return null;const v=(u8[i+1]>>3)&3,l=(u8[i+1]>>1)&3,bi=u8[i+2]>>4,si=(u8[i+2]>>2)&3;if(v===1||l===0||bi===0||bi===15||si===3)return null;
+    const ver=v===3?1:v===2?2:2.5,layer=4-l,key=(ver===1?'1-':'2-')+(ver===1?layer:(layer===1?1:2)),br=BR[key][bi],sr=[44100,48000,32000][si]/(ver===1?1:ver===2?2:4),pad=(u8[i+2]>>1)&1,mode=u8[i+3]>>6;
+    const len=layer===1?(Math.floor(12*br*1000/sr)+pad)*4:Math.floor((layer===3&&ver!==1?72:144)*br*1000/sr)+pad;return{ver,layer,br,sr,mode,len}};
+  let f=null,at=-1;for(let i=off;i<u8.length-4&&i<off+65536;i++){const h=hdr(i);if(h&&h.len>0){const n=hdr(i+h.len);if(n||i+h.len>=u8.length){f=h;at=i;break}}}
+  if(!f){o.fmt=o.id3?'MP3?':'Unknown';return o}
+  o.fmt=`MPEG-${f.ver} Layer ${['','I','II','III'][f.layer]}${f.layer===3?' (MP3)':''}`;o.sr=f.sr;o.ch=f.mode===3?1:2;o.mode=['Stereo','Joint stereo','Dual channel','Mono'][f.mode];
+  const side=f.ver===1?(f.mode===3?17:32):(f.mode===3?9:17),x=at+4+side,tag=str(x,4);
+  if(tag==='Xing'||tag==='Info'){o.vbr=tag==='Xing'?'VBR':'CBR';const fl=u8[x+7];if(fl&1){const fr=(u8[x+8]<<24|u8[x+9]<<16|u8[x+10]<<8|u8[x+11])>>>0;o.frames=fr}}
+  else if(str(at+36,4)==='VBRI')o.vbr='VBR';else o.vbr='CBR';
+  const fr=str(at,Math.min(f.len||400,400)),le=fr.search(/LAME\d|Lavc|Lavf/);if(le>=0)o.enc=fr.slice(le,le+9).replace(/[^\x20-\x7e]/g,'').trim();
+  if(tag==='Xing'||tag==='Info'){const n=hdr(at+f.len);if(n)o.br=n.br}
+  o.br=o.br||f.br;o.audioBytes=size-off;if(dur)o.avg=Math.round((size-off)*8/dur/1000);
+  return o;
+}
+async function specSheet(id){
+  const t=byId(id);if(!t)return;
+  const b=await getBlob(id);let o={};
+  if(b){try{const u8=new Uint8Array(await b.slice(0,Math.min(b.size,1<<20)).arrayBuffer());o=audioSpec(u8,b.size,t.dur)}catch(e){}}
+  const size=b?.size||t.size||0,mb=size?(size/1048576).toFixed(size<1048576*10?2:1)+' MB':'—';
+  const q=o.vbr==='VBR'?(o.avg||o.br):(o.br||o.avg);const tier=o.fmt&&/FLAC|WAV|ALAC/.test(o.fmt)?'Lossless':q?(q>=256?'High':q>=160?'Good':q>=112?'OK':'Low'):'';
+  const row=(k,v,hl)=>v||v===0?`<dt>${k}</dt><dd${hl?' class="hl"':''}>${esc(String(v))}</dd>`:'';
+  let cover='';if(t.cover){try{const im=new Image();im.src=t.cover;await im.decode();cover=`${im.naturalWidth}×${im.naturalHeight} px`}catch(e){cover='Yes'}}
+  const live=fxOn()?`${String(+S.speed.toFixed(2))}× · ${S.reverb>0?'reverb '+Math.round(S.reverb*100)+'%':'no reverb'} · ${S.pitch==='keep'?'pitch kept':'pitch drops'}`:'Original';
+  const html=`<div class="sgrp"><dl class="spec">
+    ${row('Quality',tier&&(tier+(q&&!/Lossless/.test(tier)?` · ${q} kbps`:'')),1)}
+    ${row('Format',o.fmt||(t.name?.split('.').pop()||'').toUpperCase())}
+    ${row('Bitrate',o.br?(o.vbr==='VBR'?`${o.avg||o.br} kbps average (VBR)`:`${o.br} kbps ${o.vbr||''}`):o.avg?`${o.avg} kbps`:'')}
+    ${row('Sample rate',o.sr?(o.sr/1000).toFixed(o.sr%1000?1:0)+' kHz':'')}
+    ${row('Bit depth',o.bits?o.bits+'-bit':'')}
+    ${row('Channels',o.mode||(o.ch?o.ch===1?'Mono':o.ch===2?'Stereo':o.ch:''))}
+    ${row('Encoder',o.enc)}
+    ${row('Length',fmt(t.dur))}
+    ${row('File size',mb)}
+    ${row('Tags',o.id3)}
+    ${row('Cover',cover||'None')}
+  </dl></div><div class="sgrp"><dl class="spec">
+    ${row('File',t.name)}
+    ${row('Added',t.added?new Date(t.added).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'')}
+    ${row('Plays',t.plays||0)}
+    ${cur===id?row('Playing as',live):''}
+  </dl></div>`;
+  sheet('File info',html);
+}
 function ctlHTML(t){
-  return `<div class="pmeta"><div class="t"><div class="a">${esc(t.title)}</div><div class="b">${esc(t.artist)}${t.album&&t.album!=='Unknown album'?' · '+esc(t.album):''}</div></div><button class="gb" data-m="${esc(t.id)}" aria-label="More">${I('more',20)}</button></div>
+  return `<div class="pmeta"><div class="t"><div class="a">${esc(t.title)}</div><div class="b">${esc(t.artist)}${t.album&&t.album!=='Unknown album'?' · '+esc(t.album):''}</div></div><button class="gb" data-spec="${esc(t.id)}" aria-label="File info">${I('info',20)}</button><button class="gb" data-m="${esc(t.id)}" aria-label="More">${I('more',20)}</button></div>
   <div style="margin-top:10px">${slider('seek','seek',(au.duration?au.currentTime/au.duration:0),0,1,.001,'Seek')}<div class="times mono"><span id="tc">0:00</span><span id="tr">-${fmt(t.dur)}</span></div></div>
   <div class="trans"><button class="gb mid" data-c="prev" aria-label="Previous">${I('prev',34)}</button><button class="gb big" data-c="toggle" aria-label="${au.paused?'Play':'Pause'}">${I(au.paused?'play':'pause',34)}</button><button class="gb mid" data-c="next" aria-label="Next">${I('next',34)}</button></div>
   ${VOLOK?`<div class="vol"><button class="ib" data-c="mute" aria-label="Mute" style="width:30px;color:inherit">${I(au.muted||!S.vol?'mute':'vlo',17)}</button>${slider('vol','vol',S.vol,0,1,.01,'Volume')}${I('vol',17)}</div>`:'<div style="height:8px"></div>'}
@@ -1502,6 +1559,7 @@ document.addEventListener('click',e=>{
   const g=k=>e.target.closest(k);let x;
   if(x=g('[data-tab]')){const k=x.dataset.tab;if(plOpen){closePlayer();if(S.tab===k)return}showTab(k);if(k==='search'&&MODE!=='phone')setTimeout(()=>$('.tv:not([hidden]) #q')?.focus(),50);return}
   if(g('[data-open-player]')){openPlayer();return}
+  if(x=g('[data-spec]')){specSheet(x.dataset.spec);return}
   if(x=g('[data-c]')){({toggle,output:pickOutput,sr:srSheet,next:()=>next(),prev,shuffle:setShuffle,repeat:setRepeat,rate:setRate,qview:()=>{pview=pview==='queue'?'art':'queue';syncPlayback('view')},mute:()=>{au.muted=!au.muted;syncPlayback()},clearq:()=>{queue=queue.slice(0,qi+1);base=queue.slice();syncPlayback('queue')}})[x.dataset.c]();return}
   if(x=g('[data-go]')){const k=x.dataset.go;if(k==='addmenu'){sheet('Add music',`<div class="sgrp"><button class="opt" data-go="add">${I('up')}Add MP3s</button><button class="opt" data-go="folder">${I('folder')}Add a folder</button></div><p class="note" style="margin:4px 4px 0">Add MP3s also takes .zip files; they are unpacked on your phone. You can also drag files onto the app.</p>`);return}if(k==='add'||k==='folder')closeSheet(true);if(k==='add')$('#fIn').click();else if(k==='folder')$('#dIn').click();return}
   if(x=g('[data-rq]')){e.stopPropagation();const i=+x.dataset.rq;const id=queue[i];queue.splice(i,1);base=base.filter(z=>z!==id);syncPlayback('queue');return}
