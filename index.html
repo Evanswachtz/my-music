@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>My Music</title>
 <meta name="claude:search" content="A local MP3 player with a liquid glass look, tinted by the colours of the song that is playing. Add MP3 files or a folder; it reads tags and cover art, keeps them in the browser, and plays them with a full-screen player you swipe down to close, a liquid visualizer around the cover, a queue, and playlists you can fill, reorder and edit. Resembles Apple Music on iOS, with a floating glass tab bar and mini player.">
-<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796935564";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
+<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796935685";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
 
 <style>
 /* VOICE everyday app, calm and exact: My Bimax structure, iOS liquid glass surfaces
@@ -285,7 +285,7 @@ body:has(.scrim) .row{background:none!important}
 .sheet{position:relative}.sbar{position:absolute;right:5px;top:0;width:2.5px;border-radius:2px;background:rgb(var(--ink)/.35);opacity:0;transition:opacity .35s;pointer-events:none;will-change:transform}.sbar.on{opacity:1;transition:opacity .1s}
 .closing .sheet{animation:sheetDown .2s cubic-bezier(.4,0,1,1) both}
 @keyframes sheetUp{from{transform:translateY(100%)}}@keyframes sheetDown{from{transform:translateY(var(--dy,0px))}to{transform:translateY(105%)}}
-html.m-folded .scrim,html.m-landscape .scrim{padding-right:calc(max(8px, calc(env(safe-area-inset-right) - 60px)) + 60px)}
+html.m-folded .scrim{padding-right:calc(max(8px, calc(env(safe-area-inset-right) - 60px)) + 60px)}
 
 
 .sgrab{width:36px;height:5px;border-radius:3px;background:rgb(var(--ink)/.25);margin:0 auto 8px;flex:none}
@@ -312,7 +312,7 @@ html.m-landscape .mini .art{order:6;width:40px;height:40px;border-radius:8px}htm
 html.m-landscape .mini .mx[data-c=shuffle],html.m-landscape .mini .mx[data-c=repeat]{color:rgb(var(--ink3))}html.m-landscape .mini .mx.on{color:rgb(var(--acc))}
 html.m-landscape .mini .bar{left:24px;right:24px}
 html.m-landscape:has(#player.on) nav,html.m-landscape:has(#player.on) .tops{display:none!important}
-html.m-landscape .pl .pin{padding:max(10px,env(safe-area-inset-top)) max(24px,calc(env(safe-area-inset-right) + 8px)) 14px max(24px,env(safe-area-inset-left));align-items:center}
+html.m-landscape .pl .pin{--sx:max(24px,env(safe-area-inset-left),calc(env(safe-area-inset-right) + 8px));padding:max(10px,env(safe-area-inset-top)) var(--sx) 14px var(--sx);align-items:center}
 html.m-landscape .pl .pbg .sh{opacity:0}
 html.m-landscape .pl .pbg .bb{filter:blur(60px) saturate(1.2) brightness(.35)}
 html.m-landscape .pl .from{display:none}
@@ -331,6 +331,7 @@ html.m-landscape .pl .ptools .gb{width:44px;height:44px}
 
 .lcov{display:none}html.m-landscape .pl .lcov{display:block}
 html.rs .pl *,html.rs .pl{transition:none!important}
+html.m-landscape .scrim{padding-left:max(0px,env(safe-area-inset-left),env(safe-area-inset-right));padding-right:max(0px,env(safe-area-inset-left),env(safe-area-inset-right))}
 </style>
 <div class="toast" id="toast"></div>
 <div class="drop" id="drop">Drop MP3s to add them</div>
