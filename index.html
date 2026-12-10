@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>My Music</title>
 <meta name="claude:search" content="A local MP3 player with a liquid glass look, tinted by the colours of the song that is playing. Add MP3 files or a folder; it reads tags and cover art, keeps them in the browser, and plays them with a full-screen player you swipe down to close, a liquid visualizer around the cover, a queue, and playlists you can fill, reorder and edit. Resembles Apple Music on iOS, with a floating glass tab bar and mini player.">
-<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796929994";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
+<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796930183";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday app, calm and exact: My Bimax structure, iOS liquid glass surfaces
@@ -156,7 +156,8 @@ nav .brand,nav .nsub{display:none}
 .m-folded .nind,.m-landscape .nind{top:3px;left:3px;width:46px;height:46px}
 .m-folded .tops,.m-landscape .tops{display:flex;position:fixed;z-index:40;flex-direction:column;gap:12px;right:max(8px,calc(env(safe-area-inset-right) - 60px));top:max(calc(env(safe-area-inset-top) + 12px),min(240px,35vh))}
 .tops button{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:rgb(var(--ink));transition:transform .22s var(--spring),filter .2s}
-.tops button:active{transform:scale(.88)}.tops button.on{filter:brightness(1.5)}
+.tops button:active{transform:scale(.88)}.tops button[hidden]{display:none!important}.tops .tb{animation:miniIn .3s var(--spring) both;margin-bottom:6px}
+html.m-folded main .back,html.m-landscape main .back{display:none}.tops button.on{filter:brightness(1.5)}
 .m-folded main,.m-landscape main{padding-right:calc(max(8px, calc(env(safe-area-inset-right) - 60px)) + 60px);padding-bottom:calc(env(safe-area-inset-bottom) + 100px)}
 .m-folded .mini,.m-landscape .mini{left:max(12px,env(safe-area-inset-left));right:calc(max(8px, calc(env(safe-area-inset-right) - 60px)) + 60px);bottom:max(16px,calc(env(safe-area-inset-bottom) + 8px));max-width:560px}
 .m-portrait main{padding-bottom:calc(env(safe-area-inset-bottom) + 170px)}
@@ -1157,7 +1158,7 @@ function Lists(){
     const l=all.find(x=>x.id===listSub);if(!l){listSub=null;return Lists()}
     const list=l.ids.map(byId).filter(Boolean),tot=list.reduce((s,t)=>s+(t.dur||0),0);
     if(editing&&l.smart)editing=false;
-    return `<div style="display:flex;justify-content:space-between;align-items:center"><button class="back" data-back>${I('left')}Playlists</button>${editing?'<button class="btn pri" data-done style="min-height:36px">Done</button>':''}</div>
+    return `<div style="display:flex;justify-content:space-between;align-items:center"><button class="back" data-back>${I('left')}Playlists</button>${editing?'<button class="btn pri" data-done style="min-height:36px;margin-left:auto">Done</button>':''}</div>
     <div class="ph">${l.smart?smartArt(l,'art'):collage(l.ids)}<div><h1>${esc(l.name)}</h1>${l.desc?`<div class="ds">${esc(l.desc)}</div>`:''}<div class="sub mono">${plural(list.length,'song')} · ${long(tot)}${l.smart?' · updates by itself':''}</div>
     ${editing?'<div class="note">Drag the handles to reorder. Tap the red button to remove a song.</div>':`<div class="btns"><button class="btn round" data-play="s" aria-label="Shuffle" ${list.length?'':'disabled style="opacity:.4"'}>${I('shuffle',18)}</button><button class="btn pri" data-play="0" ${list.length?'':'disabled style="opacity:.4"'}>${I('play',16)}Play</button><button class="btn round" data-lmenu aria-label="Playlist options">${I('more',20)}</button></div>`}</div></div>
     ${rows(list,{list:l.smart?null:l.id,from:l.name,edit:editing,addRow:!l.smart&&!editing,empty:l.smart?'Songs show up here as you play them':'This playlist is empty.'})}`;
@@ -1237,8 +1238,9 @@ function chrome(){
   ni.style.transform=MODE==='phone'?`translateX(${idx*100}%)`:MODE==='portrait'?`translateX(${idx*64}px)`:rail?`translateY(${Math.min(idx,2)*52}px)`:MODE==='desktop'?`translateY(${nav.querySelector('button.on')?.offsetTop||0}px)`:'none';
   ni.style.opacity=rail&&S.tab==='more'&&!SPAN?0:'';
   if(ni.dataset.t!==S.tab+MODE){ni.innerHTML=`<i class="${rail?'by':'bx'}"></i>`;ni.dataset.t=S.tab+MODE}
-  const tops=$('#tops');if(!tops.firstChild)tops.innerHTML=`<button data-tab="more" aria-label="More" title="More">${I('menu',22)}</button><button data-go="addmenu" aria-label="Add music" title="Add music">${I('plus',22)}</button>`;
-  tops.firstChild.classList.toggle('on',S.tab==='more');
+  const tops=$('#tops');if(!tops.firstChild)tops.innerHTML=`<button class="tb" data-back aria-label="Back" title="Back" hidden>${I('left',24)}</button><button data-tab="more" aria-label="More" title="More">${I('menu',22)}</button><button data-go="addmenu" aria-label="Add music" title="Add music">${I('plus',22)}</button>`;
+  tops.querySelector('[data-tab=more]').classList.toggle('on',S.tab==='more');
+  tops.querySelector('.tb').hidden=!((S.tab==='library'&&libSub)||(S.tab==='lists'&&listSub));
   const t=byId(cur),m=$('#mini');
   $('#navsub').textContent=t?(au.paused?'Paused · ':'Playing · ')+t.title:'Local player';
   m.classList.toggle('show',!!t);
