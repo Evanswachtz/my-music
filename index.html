@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>My Music</title>
 <meta name="claude:search" content="A local MP3 player with a liquid glass look, tinted by the colours of the song that is playing. Add MP3 files or a folder; it reads tags and cover art, keeps them in the browser, and plays them with a full-screen player you swipe down to close, a liquid visualizer around the cover, a queue, and playlists you can fill, reorder and edit. Resembles Apple Music on iOS, with a floating glass tab bar and mini player.">
-<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796929649";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
+<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796929861";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday app, calm and exact: My Bimax structure, iOS liquid glass surfaces
@@ -72,7 +72,7 @@ h3.sec{font-size:17px;font-weight:600;margin:22px 2px 10px;letter-spacing:-.01em
 .inp:focus{border-color:rgb(var(--ink)/.5)}.inp::placeholder{color:rgb(var(--mute))}
 textarea.inp{padding:10px 14px;min-height:80px;resize:vertical}
 .srch{position:relative;margin-bottom:14px}.srch svg{position:absolute;left:15px;top:14px;color:rgb(var(--mute));z-index:1}.srch .inp{padding-left:42px;border-radius:999px;min-height:48px}
-.lbody{overflow:hidden}.lbody:not(.sw) .lpage:not(.on){visibility:hidden}.ltrack{display:flex;align-items:flex-start;will-change:transform}.lpage{flex:0 0 100%;width:100%}.lpage:not(.on){max-height:110dvh;overflow:hidden}.lpage:not(.on) .row{content-visibility:visible}
+.lbody{overflow:hidden}.lbody:not(.sw) .lpage:not(.on){visibility:hidden}.lbody.sw .lpage{max-height:none}.ltrack{display:flex;align-items:flex-start;will-change:transform}.lpage{flex:0 0 100%;width:100%}.lpage:not(.on){max-height:110dvh;overflow:hidden}.lpage:not(.on) .row{content-visibility:visible}
 .seg{touch-action:pan-y;position:relative;display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:4px;border-radius:999px;margin-bottom:14px}
 .seg button{position:relative;z-index:1;height:34px;padding:0 16px;font-size:13px;color:rgb(var(--ink3));border-radius:999px}.seg button.on{color:rgb(var(--ink));text-shadow:.35px 0 0 currentColor,-.35px 0 0 currentColor}
 .seg.drag .ind{background:rgb(var(--ink)/.16)}.seg button.hot{color:rgb(var(--ink))}
@@ -1366,21 +1366,26 @@ function morph(update){if(reduce||vtBusy||!document.startViewTransition||documen
 }
 /* ---------- Library: swipe left or right anywhere to move between Songs, Albums and Artists ---------- */
 const libEls=()=>{const r=SPAN?document.querySelector('.duo>.pane'):$('.tv[data-t=library]:not([hidden])');if(!r)return{};return{root:r,track:r.querySelector('.ltrack'),ind:r.querySelector('.seg>.ind'),seg:r.querySelector('.seg'),pages:[...r.querySelectorAll('.lpage')],sel:r.querySelector('.lsel'),body:r.querySelector('.lbody')}};
+let libFin=null;
+function libSettle(){clearTimeout(setLibMode.t);if(libFin){const f=libFin;libFin=null;f()}}
 function setLibMode(m,fromDrag,vel){
-  if(m===libMode||libSub)return;const E=libEls();
-  if(!E.track){libMode=m;render(false);return}
-  const i=MODES3.indexOf(m),main=SPAN?E.root:$('#main');libMode=m;
-  // the page that comes in starts at the top of the visible area
+  if(libSub)return;libSettle();const E=libEls();
+  if(!E.track){if(m!==libMode){libMode=m;render(false)}return}
+  const i=MODES3.indexOf(m),main=SPAN?E.root:$('#main'),old=libMode;libMode=m;
   const top=E.body.getBoundingClientRect().top-main.getBoundingClientRect().top,off=Math.max(0,-top);
-  E.pages.forEach((p,k)=>{if(k===i&&!p.classList.contains('on'))p.style.transform=off?`translateY(${off}px)`:''});
-  const dur=fromDrag?Math.max(200,Math.min(340,300-Math.abs(vel||0)*80)):300;
-  E.body.classList.add('sw');E.track.style.transition=reduce?'none':`transform ${dur}ms cubic-bezier(.25,.9,.3,1)`;E.track.style.transform=`translateX(${-i*100}%)`;
-  if(E.ind){E.ind.style.transition=reduce?'none':`transform ${dur}ms cubic-bezier(.25,.9,.3,1)`;E.ind.style.transform=`translateX(${i*100}%)`}
+  // pages: incoming becomes the real page right away, the old one stays visible only while sliding
+  E.body.classList.add('sw');
+  E.pages.forEach((p,k)=>{p.classList.toggle('on',k===i);p.style.transform=''});
+  if(off)E.pages.forEach((p,k)=>{if(k!==i)p.style.transform=`translateY(${-off}px)`});
+  if(off)main.scrollTop=Math.max(0,main.scrollTop-off);
+  const dur=reduce?0:fromDrag?Math.max(200,Math.min(340,300-Math.abs(vel||0)*80)):300,ease=`${dur}ms cubic-bezier(.25,.9,.3,1)`;
+  E.track.style.transition=dur?`transform ${ease}`:'none';E.track.style.transform=`translateX(${-i*100}%)`;
+  if(E.ind){E.ind.style.transition=dur?`transform ${ease}`:'none';E.ind.style.transform=`translateX(${i*100}%)`}
   E.seg?.querySelectorAll(':scope>button').forEach(b=>{const on=b.dataset.mode===m;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
   if(E.sel)E.sel.hidden=m!=='songs';
   let rr=false;if(selMode&&m!=='songs'){selMode=false;SEL.clear();selBar();rr=true}
-  const fin=()=>{E.body.classList.remove('sw');E.pages.forEach((p,k)=>{p.classList.toggle('on',k===i);p.style.transform=''});if(off)main.scrollTop=Math.max(0,main.scrollTop-off);E.track.style.transition='none';if(rr)render(false)};
-  clearTimeout(setLibMode.t);setLibMode.t=setTimeout(fin,reduce?0:dur+20);
+  libFin=()=>{E.body.classList.remove('sw');E.pages.forEach(p=>p.style.transform='');E.track.style.transition='none';if(E.ind)E.ind.style.transition='';if(rr)render(false)};
+  setLibMode.t=setTimeout(libSettle,dur+30);
   if(!SPAN&&E.root)E.root.dataset.sig=sig();
 }
 {
@@ -1394,7 +1399,7 @@ function setLibMode(m,fromDrag,vel){
     sw.hist.push([now,e.clientX]);while(sw.hist.length>2&&now-sw.hist[0][0]>90)sw.hist.shift();
     if(!sw.on){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){sw.dead=true;return}if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy)*1.2)return;
       const E=libEls();if(!E.track){sw.dead=true;return}
-      clearTimeout(setLibMode.t);E.pages.forEach(p=>p.style.transform='');
+      libSettle();
       sw.on=true;sw.E=E;sw.w=E.body.clientWidth||main.clientWidth;sw.x0=e.clientX;
       // neighbours line up with what's on screen
       const top=E.body.getBoundingClientRect().top-main.getBoundingClientRect().top,off=Math.max(0,-top);sw.off=off;
@@ -1412,7 +1417,7 @@ function setLibMode(m,fromDrag,vel){
     let j=i;if(e.type==='pointerup'){if((dx<-g.w*.3||vel<-.35)&&i<2)j=i+1;if((dx>g.w*.3||vel>.35)&&i>0)j=i-1}
     if(j!==i)setLibMode(MODES3[j],true,vel);
     else{const E=g.E;E.track.style.transition='transform .3s cubic-bezier(.25,.9,.3,1)';E.track.style.transform=`translateX(${-i*100}%)`;if(E.ind){E.ind.style.transition='transform .3s cubic-bezier(.25,.9,.3,1)';E.ind.style.transform=`translateX(${i*100}%)`}
-      setLibMode.t=setTimeout(()=>{E.body.classList.remove('sw');E.pages.forEach(p=>{if(!p.classList.contains('on'))p.style.transform=''});E.track.style.transition='none'},320)}
+      libFin=()=>{E.body.classList.remove('sw');E.pages.forEach(p=>p.style.transform='');E.track.style.transition='none';if(E.ind)E.ind.style.transition=''};setLibMode.t=setTimeout(libSettle,330)}
   };
   main.addEventListener('pointerup',end);main.addEventListener('pointercancel',end);
   document.addEventListener('click',e=>{if(e.isTrusted&&Date.now()-swallow<350&&e.target.closest('main')){e.stopPropagation();e.preventDefault()}},true);
