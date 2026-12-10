@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>My Music</title>
 <meta name="claude:search" content="A local MP3 player with a liquid glass look, tinted by the colours of the song that is playing. Add MP3 files or a folder; it reads tags and cover art, keeps them in the browser, and plays them with a full-screen player you swipe down to close, a liquid visualizer around the cover, a queue, and playlists you can fill, reorder and edit. Resembles Apple Music on iOS, with a floating glass tab bar and mini player.">
-<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796933444";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
+<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796935087";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
 
 <style>
 /* VOICE everyday app, calm and exact: My Bimax structure, iOS liquid glass surfaces
@@ -118,7 +118,7 @@ textarea.inp{padding:10px 14px;min-height:80px;resize:vertical}
 .dragging{z-index:5;background:rgb(var(--card)/.9)!important;box-shadow:0 12px 30px rgb(0 0 0/.3);border-radius:14px;transition:none!important}
 .shift{transition:transform .3s var(--spring)}
 .chk{width:24px;height:24px;border-radius:50%;border:2px solid rgb(var(--ink)/.3);flex:none;display:flex;align-items:center;justify-content:center;transition:background-color .2s,border-color .2s,transform .3s var(--spring)}
-.on .chk{background:rgb(var(--acc));border-color:rgb(var(--acc));color:#fff;transform:scale(1.06)}
+.row.on .chk{background:rgb(var(--acc));border-color:rgb(var(--acc));color:#fff;transform:scale(1.06)}
 </style>
 <div class="app" id="app">
 <main id="main"><div class="view" id="view"><div style="padding:24px;color:rgb(var(--mute))">Loading My Music…</div></div></main>
@@ -140,9 +140,11 @@ nav .brand,nav .nsub{display:none}
 .mini .t{flex:1;min-width:0;cursor:pointer}.mini .a{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mini .b{font-size:12px;color:rgb(var(--mute));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mini .ib{color:rgb(var(--ink))}
 .mini .bar{position:absolute;left:16px;right:16px;bottom:0;height:2px;border-radius:2px;background:rgb(var(--ink)/.12);overflow:hidden}.mini .bar i{display:block;height:100%;width:0;background:rgb(var(--ink)/.8)}
-.selbar{position:fixed;z-index:45;left:12px;right:12px;margin:0 auto;max-width:520px;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 140px);display:flex;align-items:center;gap:2px;padding:6px;border-radius:999px;background:linear-gradient(180deg,rgb(var(--glt)/var(--ga1)),rgb(var(--glt)/var(--ga2))),rgb(var(--gb)/calc(var(--gba) + .1));border:.5px solid rgb(var(--gbc)/var(--gbd));-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:inset 0 .5px 0 rgb(255 255 255/var(--ghl)),0 10px 30px rgb(0 0 0/var(--gsh));animation:miniIn .3s var(--spring) both}
+.selbar{position:fixed;z-index:45;left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));margin:0 auto;max-width:520px;bottom:calc(max(10px,calc(env(safe-area-inset-bottom) - 6px)) + 70px);display:flex;align-items:center;gap:2px;padding:6px;border-radius:999px;background:linear-gradient(180deg,rgb(var(--glt)/var(--ga1)),rgb(var(--glt)/var(--ga2))),rgb(var(--gb)/calc(var(--gba) + .1));border:.5px solid rgb(var(--gbc)/var(--gbd));-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:inset 0 .5px 0 rgb(255 255 255/var(--ghl)),0 10px 30px rgb(0 0 0/var(--gsh));animation:miniIn .3s var(--spring) both}
 .selbar[hidden],.lsel[hidden]{display:none!important}.selbar .n{font-size:12px;font-weight:600;padding:0 4px 0 10px;white-space:nowrap;flex:none;max-width:30%;overflow:hidden;text-overflow:ellipsis}.selbar button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;height:48px;border-radius:999px;font-size:10px;color:rgb(var(--ink2))}.selbar button:disabled{opacity:.35}.selbar button.dng{color:rgb(var(--bad))}.selbar button:active{background:rgb(var(--ink)/.1)}
-.m-folded .selbar,.m-landscape .selbar{left:max(12px,env(safe-area-inset-left));margin:0;max-width:none;right:calc(max(8px, calc(env(safe-area-inset-right) - 60px)) + 60px);bottom:calc(max(16px,calc(var(--sb) + 8px)) + 72px)}
+.m-folded .selbar,.m-landscape .selbar{left:max(12px,env(safe-area-inset-left));margin:0;max-width:560px;right:calc(max(8px, calc(env(safe-area-inset-right) - 60px)) + 60px);bottom:max(16px,calc(env(safe-area-inset-bottom) + 8px))}
+.m-portrait .selbar{bottom:max(72px,calc(var(--sb) + 64px))}.m-desktop .selbar{left:268px;right:28px;bottom:16px;max-width:720px;margin:0 auto}
+html:has(#selbar:not([hidden])) .mini{display:none!important}
 .covg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}.covg button{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:rgb(var(--ink)/.08)}.covg img{width:100%;height:100%;object-fit:cover;display:block}.covg span{position:absolute;left:0;right:0;bottom:0;padding:14px 6px 4px;font-size:10px;text-align:left;color:#fff;background:linear-gradient(transparent,rgb(0 0 0/.75));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 .tops{display:none}
