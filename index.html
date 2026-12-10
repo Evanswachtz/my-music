@@ -74,11 +74,12 @@ h1{font-size:clamp(24px,6vw,30px);line-height:1.1;letter-spacing:-.02em;font-wei
 .alb .a{font-size:14px;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.alb .b{font-size:12px;color:rgb(var(--mute));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .back{display:inline-flex;align-items:center;gap:2px;height:40px;color:rgb(var(--acc));font-size:14px;margin:-6px 0 4px -6px}
 </style>
+<div id="app">
 <main id="main"><div id="view"><div style="padding:24px;color:rgb(var(--mute))">Loading My Music…</div></div></main>
 
 <style>
 .now{display:grid;gap:22px;align-items:start}
-@media(min-width:900px){.now{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px}}
+@media(min-width:900px){html:not(.spanned) .now{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px}}
 .sleeve{position:relative;width:100%;max-width:440px;margin:6px auto 0;aspect-ratio:1;border-radius:24px;overflow:hidden;border:1px solid rgb(var(--line));background:rgb(var(--card));box-shadow:0 18px 50px rgba(0,0,0,.28);transition:transform .7s var(--spring),box-shadow .7s var(--spring)}
 .sleeve.p{transform:scale(.86);box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .sleeve img,.sleeve svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -102,30 +103,56 @@ h1{font-size:clamp(24px,6vw,30px);line-height:1.1;letter-spacing:-.02em;font-wei
 
 <style>
 nav{position:fixed;z-index:40;background:rgb(var(--card)/.96);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgb(var(--line))}
-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;color:rgb(var(--mute));min-height:48px;transition:color .3s,transform .3s var(--spring)}
+nav button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;color:rgb(var(--mute));min-height:48px;transition:color .3s,transform .3s var(--spring),background-color .2s}
 nav button:active{transform:scale(.9)}nav button.on{color:rgb(var(--ink))}
 nav .brand,#navsub{display:none}
 .nind{position:absolute;top:0;left:0;height:2px;width:25%;display:flex;justify-content:center;transition:transform .55s var(--spring);pointer-events:none}
-.nind i{width:32px;height:2px;border-radius:2px;background:rgb(var(--ink));animation:blobX .55s var(--spring) both}
-@keyframes blobX{0%{transform:scale(1.5,1)}100%{transform:none}}
-@media(max-width:699px){nav{left:0;right:0;bottom:0;border-width:1px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom)}}
-@media(min-width:700px) and (max-width:1024px){nav{left:50%;transform:translateX(-50%);bottom:max(14px,calc(env(safe-area-inset-bottom) + 6px));display:flex;padding:4px;border-radius:26px;box-shadow:0 8px 30px rgba(0,0,0,.3)}nav button{width:84px;border-radius:22px}nav button.on{background:rgb(var(--hover))}.nind{display:none}}
-@media(min-width:1025px){nav{top:0;bottom:0;left:0;width:240px;border-width:0 1px 0 0;background:rgb(var(--bg));padding:max(20px,calc(env(safe-area-inset-top) + 10px)) 12px 16px;display:flex;flex-direction:column;gap:2px;-webkit-backdrop-filter:none;backdrop-filter:none}
-nav .brand,#navsub{display:block}nav .brand{font-size:19px;font-weight:600;letter-spacing:-.01em;padding:0 10px;margin-bottom:2px}nav .brand+div{font-size:11px;color:rgb(var(--mute));padding:0 10px;margin-bottom:18px}
-nav button{flex-direction:row;justify-content:flex-start;gap:12px;font-size:14px;padding:0 12px;min-height:42px;border-radius:12px;color:rgb(var(--ink3))}nav button:hover{background:rgb(var(--hover)/.6)}nav button.on{background:rgb(var(--hover));color:rgb(var(--ink));font-weight:500}.nind{display:none}
-main{left:240px;padding-left:32px;padding-right:32px;padding-bottom:120px}}
-@media(min-width:700px){main{padding-bottom:170px}}
+.nind i{display:block;width:32px;height:2px;border-radius:2px;background:rgb(var(--ink))}
+.nind i.bx{animation:blobX .55s var(--spring) both}.nind i.by{animation:blobY .55s var(--spring) both}
+@keyframes blobX{0%{transform:scale(1.5,1)}100%{transform:none}}@keyframes blobY{0%{transform:scale(.86,1.28)}100%{transform:none}}
 .mini{position:fixed;z-index:39;display:none;align-items:center;gap:10px;height:62px;padding:0 6px 0 9px;border-radius:16px;background:rgb(var(--card)/.96);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgb(var(--line));box-shadow:0 10px 30px rgba(0,0,0,.25);overflow:hidden;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 58px);animation:miniIn .55s var(--spring) both}
 .mini.show{display:flex}
 @keyframes miniIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
 .mini .t{flex:1;min-width:0;cursor:pointer}.mini .a{font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mini .b{font-size:12px;color:rgb(var(--mute));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mini .ib{color:rgb(var(--ink))}
 .mini .bar{position:absolute;left:0;bottom:0;height:2px;background:rgb(var(--ink));width:0}
-@media(min-width:700px) and (max-width:1024px){.mini{left:50%;right:auto;width:min(520px,calc(100% - 32px));transform:translateX(-50%);bottom:max(84px,calc(env(safe-area-inset-bottom) + 76px));animation:none}}
-@media(min-width:1025px){.mini{left:256px;right:16px;bottom:16px;max-width:760px;margin:0 auto}}
+/* phone (<450): bottom tab bar */
+.m-phone nav{left:0;right:0;bottom:0;border-width:1px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom)}
+/* Duo unfolded portrait: centred icon pill */
+.m-portrait nav{left:50%;transform:translateX(-50%);bottom:max(14px,calc(env(safe-area-inset-bottom) + 6px));display:flex;padding:4px;border-radius:26px;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.m-portrait nav button{width:64px;height:48px;border-radius:22px}.m-portrait nav button span{display:none}
+.m-portrait .nind{top:4px;left:4px;width:64px;height:48px}.m-portrait .nind i{width:100%;height:100%;border-radius:22px;background:rgb(var(--hover))}
+.m-portrait main{padding-bottom:calc(env(safe-area-inset-bottom) + 170px)}
+.m-portrait .mini{left:50%;right:auto;width:min(520px,calc(100% - 32px));transform:translateX(-50%);bottom:max(76px,calc(env(safe-area-inset-bottom) + 68px));animation:none}
+/* Duo folded + unfolded landscape: tab rail bottom-right */
+.m-folded nav,.m-landscape nav{right:max(8px,env(safe-area-inset-right));bottom:max(16px,calc(env(safe-area-inset-bottom) + 8px));display:flex;flex-direction:column;gap:2px;padding:2px;border-radius:999px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.m-folded nav button,.m-landscape nav button{width:44px;height:44px;min-height:44px;border-radius:50%;color:rgb(var(--ink3))}.m-folded nav button span,.m-landscape nav button span{display:none}
+.m-folded nav button.on,.m-landscape nav button.on{color:rgb(var(--bg))}
+.m-folded .nind,.m-landscape .nind{top:2px;left:2px;width:44px;height:44px}.m-folded .nind i,.m-landscape .nind i{width:100%;height:100%;border-radius:50%}
+.m-folded main,.m-landscape main{padding-right:max(66px,env(safe-area-inset-right));padding-bottom:calc(env(safe-area-inset-bottom) + 100px)}
+.m-folded .mini,.m-landscape .mini{left:max(12px,env(safe-area-inset-left));right:max(66px,calc(env(safe-area-inset-right) + 58px));bottom:max(16px,calc(env(safe-area-inset-bottom) + 8px));max-width:560px}
+/* desktop (>=1025): sidebar */
+.m-desktop nav{top:0;bottom:0;left:0;width:240px;border-width:0 1px 0 0;background:rgb(var(--bg));padding:max(20px,calc(env(safe-area-inset-top) + 10px)) 12px 16px;display:flex;flex-direction:column;gap:2px;-webkit-backdrop-filter:none;backdrop-filter:none}
+.m-desktop nav .brand,.m-desktop #navsub{display:block}.m-desktop nav .brand{font-size:19px;font-weight:600;letter-spacing:-.01em;padding:0 10px;margin-bottom:2px}.m-desktop #navsub{font-size:11px;color:rgb(var(--mute));padding:0 10px;margin-bottom:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-desktop nav button{flex-direction:row;justify-content:flex-start;gap:12px;font-size:14px;padding:0 12px;min-height:42px;border-radius:12px;color:rgb(var(--ink3))}.m-desktop nav button:hover{background:rgb(var(--hover)/.6)}.m-desktop nav button.on{background:rgb(var(--hover));color:rgb(var(--ink));font-weight:500}.m-desktop .nind{display:none}
+.m-desktop main{left:240px;padding-left:32px;padding-right:32px;padding-bottom:120px}
+.m-desktop .mini{left:256px;right:16px;bottom:16px;max-width:760px;margin:0 auto}
+/* Spanned across the Duo hinge: one pane per screen */
+.spanned nav{top:auto!important;left:0!important;right:0!important;bottom:0!important;width:auto!important;transform:none!important;flex-direction:row!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--hinge);padding:0 0 env(safe-area-inset-bottom)!important;border-radius:0!important;border-width:1px 0 0!important;box-shadow:none!important;background:rgb(var(--card)/.96)!important}
+.spanned nav button{width:auto!important;height:auto!important;min-height:48px!important;border-radius:0!important;flex-direction:column!important;gap:0!important;font-size:10px!important;color:rgb(var(--mute))!important;background:none!important}.spanned nav button span{display:inline!important}.spanned nav button.on{color:rgb(var(--ink))!important;box-shadow:inset 0 2px 0 rgb(var(--ink))}
+.spanned .nind,.spanned nav .brand,.spanned #navsub,.spanned .mini{display:none!important}
+.spanned main{left:0!important;overflow:hidden;padding:max(12px,calc(env(safe-area-inset-top) + 8px)) 12px 0!important}
+.spanned #view{height:100%;max-width:none}
+.spanned .duo{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;column-gap:calc(var(--hinge) + 24px)!important;gap:0 calc(var(--hinge) + 24px)!important;height:100%;align-items:stretch!important}
+.spanned .duo>.pane{overflow-y:auto;scrollbar-width:none;min-height:0;padding-bottom:calc(env(safe-area-inset-bottom) + 72px)}
+.spanned .duo>.pane::-webkit-scrollbar{display:none}
+.spanned .now.duo>.pane:first-child{display:flex;align-items:center}
+.spanned .pane .now.duo{display:block!important;height:auto}.spanned .pane .now>.pane{display:block!important;overflow:visible;padding:0;margin-bottom:16px}.spanned .pane .sleeve{max-width:min(300px,60%)}
+.spanned .scrim{justify-content:flex-start;padding-left:0}.spanned .sheet{max-width:calc(50% - var(--hinge)/2)}
 </style>
 <nav id="nav" aria-label="Sections"><div class="brand">My Music</div><div id="navsub">Local player</div></nav>
 <div class="mini" id="mini"></div>
+</div>
 
 <style>
 .scrim{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;animation:bgIn .25s ease both}
@@ -146,6 +173,42 @@ main{left:240px;padding-left:32px;padding-right:32px;padding-bottom:120px}}
 .drop.on{display:flex}
 kbd{font-family:"JetBrains Mono",monospace;font-size:12px;padding:2px 6px;border-radius:6px;border:1px solid rgb(var(--line));background:rgb(var(--bg))}
 .kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid rgb(var(--line));font-size:14px}.kv:first-of-type{border-top:0}.kv span:first-child{color:rgb(var(--ink3))}
+</style>
+<style>
+/* Fold / unfold: the app opens like a book on unfold, its cover swings shut on fold (from My Bimax) */
+:root{--spring-u:cubic-bezier(.25,.8,.25,1);--spring-f:cubic-bezier(.25,.8,.25,1)}
+@supports (animation-timing-function:linear(0,1)){:root{--spring-u:linear(0,0.014,0.0509,0.1039,0.1676,0.2377,0.3105,0.3836,0.4549,0.5229,0.5866,0.6455,0.6991,0.7473,0.7902,0.828,0.8609,0.8893,0.9136,0.9341,0.9512,0.9653,0.9769,0.9861,0.9935,0.9991,1.0034,1.0065,1.0086,1.01,1.0108,1.0111,1.011,1.0107,1.0101,1.0094,1.0087,1.0079,1.007,1.0062,1.0055,1.0048,1.0041,1.0035,1.0029,1.0024,1.002,1.0016,1.0013,1.001,1.0008,1.0006,1.0004,1.0003,1.0002,1.0001,1,1,0.9999,0.9999,1);--spring-f:linear(0,0.0184,0.0653,0.1303,0.2055,0.2852,0.3653,0.4427,0.5158,0.5832,0.6443,0.6991,0.7474,0.7897,0.8262,0.8576,0.8843,0.9068,0.9256,0.9412,0.9541,0.9646,0.9731,0.9799,0.9853,0.9896,0.9929,0.9954,0.9974,0.9988,0.9998,1.0005,1.001,1.0013,1.0015,1.0015,1.0015,1.0014,1.0014,1.0012,1.0011,1.001,1.0009,1.0008,1.0007,1.0006,1.0005,1.0004,1)}}
+.unfold-run main{animation:stage 3.4s var(--spring-u) both;transform-origin:50% 40%}
+@keyframes stage{from{transform:scale(.965)}to{transform:none}}
+.unfold-run #view .pane,.unfold-run #view>*>.card,.unfold-run #view>*>.grp{animation:uMove 3s var(--spring-u) both,uFade 1.7s cubic-bezier(.16,1,.3,1) both}
+.unfold-run #view .pane:nth-child(odd){transform-origin:100% 50%;--tx:64px;--ry:-12deg}
+.unfold-run #view .pane:nth-child(even){transform-origin:0% 50%;--tx:-64px;--ry:12deg;animation-delay:140ms}
+@keyframes uMove{from{transform:perspective(1600px) translateX(var(--tx,0)) rotateY(var(--ry,0)) scale(.88)}to{transform:none}}
+@keyframes uFade{0%{opacity:0}100%{opacity:1}}
+.fold-run main{animation:stageF 2.6s var(--spring-f) both;transform-origin:50% 30%}
+@keyframes stageF{from{transform:scale(1.04)}to{transform:none}}
+.fold-run #view .pane{animation:fMove 2.4s var(--spring-f) both,uFade 1.4s cubic-bezier(.16,1,.3,1) both}
+@keyframes fMove{from{transform:scale(1.07) translateY(-10px)}to{transform:none}}
+.unfold-run nav,.fold-run nav,.unfold-run .mini,.fold-run .mini{-webkit-backdrop-filter:none;backdrop-filter:none}
+.book-fx{position:fixed;inset:0;z-index:300;pointer-events:none;perspective:2200px;perspective-origin:50% 50%;background:rgb(var(--bg));overflow:hidden;contain:strict}
+.book-clone,.book-clone *{animation:none!important;transition:none!important}
+.book-clone{position:absolute!important;inset:0!important}
+.bk-half,.bk-cover{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform;overflow:hidden;background:rgb(var(--bg))}
+.bk-l{clip-path:inset(0 50% 0 0);animation:bkL 1.2s cubic-bezier(.33,.6,.2,1) both}
+.bk-r{clip-path:inset(0 0 0 50%);animation:bkR 1.2s cubic-bezier(.33,.6,.2,1) both}
+@keyframes bkL{0%{transform:rotateY(84deg)}72%{transform:rotateY(-2.5deg)}100%{transform:rotateY(0)}}
+@keyframes bkR{0%{transform:rotateY(-84deg)}72%{transform:rotateY(2.5deg)}100%{transform:rotateY(0)}}
+.bk-shade{position:absolute;inset:0;pointer-events:none}
+.bk-shade-l{background:linear-gradient(to right,rgba(0,0,0,.15) 0%,rgba(0,0,0,.7) 50%,transparent 50%);animation:bkShade 1.2s cubic-bezier(.33,.6,.2,1) both}
+.bk-shade-r{background:linear-gradient(to left,rgba(0,0,0,.15) 0%,rgba(0,0,0,.7) 50%,transparent 50%);animation:bkShade 1.2s cubic-bezier(.33,.6,.2,1) both}
+@keyframes bkShade{from{opacity:1}to{opacity:0}}
+.bk-spine{position:absolute;top:0;bottom:0;left:50%;width:56px;transform:translateX(-50%);background:linear-gradient(to right,transparent,rgba(0,0,0,.45),transparent);animation:bkShade 1.3s ease-out both}
+.bk-under{position:absolute;inset:0;background:linear-gradient(to right,rgb(var(--bg)) 0%,rgba(0,0,0,.35) 100%);animation:bkShade .95s ease-in both}
+.bk-cover{transform-origin:0% 50%;animation:bkCover 1s cubic-bezier(.55,.05,.3,1) both;box-shadow:0 0 60px rgba(0,0,0,.5)}
+@keyframes bkCover{0%{transform:rotateY(-86deg)}78%{transform:rotateY(1.8deg)}90%{transform:rotateY(-.6deg)}100%{transform:rotateY(0)}}
+.bk-shade-cover{background:linear-gradient(to left,rgba(0,0,0,.75),rgba(0,0,0,.25));animation:bkShade 1s cubic-bezier(.55,.05,.3,1) both}
+.relayout main{animation:relay .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes relay{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
 </style>
 <div class="toast" id="toast"></div>
 <div class="drop" id="drop">Drop MP3s to add them</div>
@@ -408,6 +471,7 @@ function nameList(l,ids=[]){
 }
 
 /* ---------- views ---------- */
+
 let libMode='songs',libSub=null,listSub=null,query='',lastTab=null;
 const TABS=[['now','Playing','disc'],['library','Library','music'],['lists','Playlists','lists'],['more','More','more']];
 const sorted=l=>l.slice().sort((a,b)=>a.title.localeCompare(b.title,undefined,{sensitivity:'base'}));
@@ -421,7 +485,7 @@ function Now(){
   const t=byId(cur);
   if(!t)return `<div class="hd"><div><h1>Playing</h1><div class="sub">Nothing playing yet</div></div></div><div class="card"><div class="empty">${I('disc',34)}<div style="margin-bottom:14px">Pick a song in your library, or add MP3s from this device.</div><div class="btns" style="justify-content:center"><button class="btn pri" data-go="add">${I('up',16)}Add MP3s</button><button class="btn" data-go="library">${I('music',16)}Open library</button></div></div></div>`;
   const up=queue.slice(qi+1).map(byId).filter(Boolean);
-  return `<div class="now"><div>${art(t,'sleeve'+(au.paused?' p':''))}</div><div>
+  return `<div class="now duo"><div class="pane">${art(t,'sleeve'+(au.paused?' p':''))}</div><div class="pane">
     <div class="meta"><div class="t"><div class="a">${esc(t.title)}</div><div class="b">${esc(t.artist)} · ${esc(t.album)}</div></div><button class="ib" data-m="${esc(t.id)}" aria-label="More">${I('more')}</button></div>
     <div style="margin-top:14px"><input type="range" class="rng" id="seek" min="0" max="1000" value="0" aria-label="Seek"><div class="times mono"><span id="tc">0:00</span><span id="tr">-${fmt(t.dur)}</span></div></div>
     <div class="trans"><button class="ib" data-c="prev" aria-label="Previous">${I('prev',30)}</button><button class="ib big" data-c="toggle" aria-label="${au.paused?'Play':'Pause'}">${I(au.paused?'play':'pause',32)}</button><button class="ib" data-c="next" aria-label="Next">${I('next',30)}</button></div>
@@ -484,14 +548,16 @@ function render(anim=true){
   const changed=anim&&lastTab!==S.tab+'|'+libSub?.key+'|'+listSub;
   const prevIdx=TABS.findIndex(t=>t[0]===(lastTab||'').split('|')[0]);
   const focus=document.activeElement?.id,sel=focus==='q'?document.activeElement.selectionStart:null;
-  v.innerHTML=VIEWS[S.tab]();
+  v.innerHTML=SPAN&&S.tab!=='now'?`<div class="duo"><div class="pane">${VIEWS[S.tab]()}</div><div class="pane">${Now()}</div></div>`:VIEWS[S.tab]();
   if(changed){v.classList.remove('tab-in');void v.offsetWidth;v.classList.add('tab-in');v.style.setProperty('--dir',idx>=prevIdx?1:-1);$('#main').scrollTop=0}
   lastTab=S.tab+'|'+libSub?.key+'|'+listSub;
   if(focus==='q'){const q=$('#q');if(q){q.focus();try{q.setSelectionRange(sel,sel)}catch(e){}}}
   $('#nav').querySelectorAll('button').forEach(b=>b.remove());
-  $('#nav').insertAdjacentHTML('beforeend',TABS.map(([k,l,i])=>`<button class="${S.tab===k?'on':''}" data-tab="${k}" aria-current="${S.tab===k?'page':'false'}">${I(i,18)}<span>${l}</span></button>`).join(''));
+  $('#nav').insertAdjacentHTML('beforeend',TABS.map(([k,l,i])=>`<button class="${S.tab===k?'on':''}" data-tab="${k}" aria-label="${l}" title="${l}" aria-current="${S.tab===k?'page':'false'}">${I(i,18)}<span>${l}</span></button>`).join(''));
   let ni=$('#nind');if(!ni){$('#nav').insertAdjacentHTML('beforeend','<div class="nind" id="nind"></div>');ni=$('#nind')}
-  ni.style.transform=`translateX(${idx*100}%)`;if(ni.dataset.t!==S.tab){ni.innerHTML='<i></i>';ni.dataset.t=S.tab}
+  const rail=MODE==='folded'||MODE==='landscape';
+  ni.style.transform=MODE==='phone'?`translateX(${idx*100}%)`:MODE==='portrait'?`translateX(${idx*64}px)`:rail?`translateY(${idx*46}px)`:'none';
+  if(ni.dataset.t!==S.tab+MODE){ni.innerHTML=`<i class="${rail?'by':'bx'}"></i>`;ni.dataset.t=S.tab+MODE}
   const t=byId(cur),m=$('#mini');
   $('#navsub').textContent=t?(au.paused?'Paused · ':'Playing · ')+t.title:'Local player';
   m.classList.toggle('show',!!t&&S.tab!=='now');
@@ -499,6 +565,52 @@ function render(anim=true){
   tick();
   if(S.tab==='more'&&navigator.storage?.estimate)navigator.storage.estimate().then(e=>{const el=$('#quota');if(el)el.textContent=e.quota?(e.quota/1073741824).toFixed(1)+' GB':'unknown'}).catch(()=>{});
   else{const el=$('#quota');if(el)el.textContent='unknown'}
+}
+
+
+/* ---------- Duo / foldable layout (ported from My Bimax) ---------- */
+function readSegments(){
+  try{const segs=(window.viewport&&window.viewport.segments)||(window.getWindowSegments&&window.getWindowSegments());
+    if(segs&&segs.length===2){const [a,b]=[...segs].sort((p,q)=>p.x-q.x);if(Math.abs(a.y-b.y)<2&&b.x>a.x)return{seg:a.width,hinge:Math.max(0,b.x-(a.x+a.width))}}}catch(e){}
+  return null;
+}
+const calcMode=()=>{const w=innerWidth,h=innerHeight;if(w>=1025)return'desktop';if(w<450)return'phone';if(w>=500&&h>w)return'portrait';if(w>=700)return'landscape';return'folded'};
+let MODE=calcMode(),SPAN=readSegments();
+const MODES=['phone','folded','portrait','landscape','desktop'];
+function applyMode(){const r=document.documentElement;MODES.forEach(m=>r.classList.toggle('m-'+m,m===MODE));r.classList.toggle('spanned',!!SPAN);r.style.setProperty('--hinge',(SPAN?SPAN.hinge:0)+'px')}
+applyMode();
+const BOOK_MS={unfold:1200,fold:1000};
+function book(type){
+  const app=$('#app');if(!app||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const st=$('#main').scrollTop,html=document.documentElement;
+  const snap=()=>{const c=app.cloneNode(true);c.removeAttribute('id');c.classList.add('book-clone');c.querySelectorAll('[id]').forEach(e=>{if(e.id==='main')e.dataset.m='1';e.removeAttribute('id')});return c};
+  const ov=document.createElement('div');ov.className='book-fx';ov.setAttribute('aria-hidden','true');
+  const add=(cls,child)=>{const d=document.createElement('div');d.className=cls;if(child)d.appendChild(child);ov.appendChild(d);return d};
+  if(type==='unfold'){['l','r'].forEach(s=>{const h=add('bk-half bk-'+s,snap());const sh=document.createElement('div');sh.className='bk-shade bk-shade-'+s;h.appendChild(sh)});add('bk-spine')}
+  else{add('bk-under');const cv=add('bk-cover',snap());const sh=document.createElement('div');sh.className='bk-shade bk-shade-cover';cv.appendChild(sh)}
+  document.body.appendChild(ov);ov.querySelectorAll('[data-m]').forEach(m=>m.scrollTop=st);
+  html.classList.add(type+'-run');
+  setTimeout(()=>ov.remove(),BOOK_MS[type]+60);
+  setTimeout(()=>html.classList.remove(type+'-run'),type==='unfold'?3500:2700);
+}
+{
+  const FK='mymusic.fold',openNow=()=>readSegments()||['landscape','portrait','desktop'].includes(calcMode())?'open':'closed';
+  const remember=m=>{try{localStorage.setItem(FK,JSON.stringify({m,t:Date.now()}))}catch(e){}};
+  let fold=openNow(),timers=[],lastRead=null,rl;
+  const relayout=()=>{const m=calcMode(),sp=readSegments();const changed=m!==MODE||JSON.stringify(sp)!==JSON.stringify(SPAN);if(!changed)return false;MODE=m;SPAN=sp;applyMode();lastTab=null;render(false);return true};
+  const settle=()=>{
+    relayout();
+    const m=openNow(),stable=m===lastRead;lastRead=m;if(!stable)return;
+    if(fold!==m){fold=m;requestAnimationFrame(()=>book(m==='open'?'unfold':'fold'))}
+    remember(m);
+  };
+  const burst=()=>{timers.forEach(clearTimeout);timers=[];lastRead=null;[160,340,600,950,1400].forEach(d=>timers.push(setTimeout(settle,d)))};
+  try{const last=JSON.parse(localStorage.getItem(FK)||'null');if(last&&last.m!==fold&&Date.now()-last.t<60000){fold=last.m;setTimeout(()=>{lastRead=openNow();settle()},250)}else remember(fold)}catch(e){}
+  addEventListener('resize',()=>{const was=document.documentElement.classList.contains('relayout');if(relayout()&&!was&&!document.documentElement.className.includes('-run')){const h=document.documentElement;h.classList.add('relayout');clearTimeout(rl);rl=setTimeout(()=>h.classList.remove('relayout'),480)}burst()});
+  addEventListener('orientationchange',burst);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)burst();else remember(fold)});
+  addEventListener('pageshow',burst);
+  try{window.viewport?.addEventListener?.('segmentschange',burst)}catch(e){}
 }
 
 /* ---------- events ---------- */
