@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>My Music</title>
 <meta name="claude:search" content="A local MP3 player with a liquid glass look, tinted by the colours of the song that is playing. Add MP3 files or a folder; it reads tags and cover art, keeps them in the browser, and plays them with a full-screen player you swipe down to close, a liquid visualizer around the cover, a queue, and playlists you can fill, reorder and edit. Resembles Apple Music on iOS, with a floating glass tab bar and mini player.">
-<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796925980";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
+<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796926094";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday app, calm and exact: My Bimax structure, iOS liquid glass surfaces
@@ -215,8 +215,9 @@ nav{view-transition-name:nav}.mini{view-transition-name:mini}.tops{view-transiti
 .pin>*:not(.pbg){position:relative;z-index:1;width:100%;max-width:620px;margin-left:auto;margin-right:auto}
 .pbg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#000}
 .pbg .bb{position:absolute;left:-15%;top:-15%;width:130%;height:130%;object-fit:cover;filter:blur(48px) saturate(1.5) brightness(.5);transform:translateZ(0)}
-.pbg .sh{position:absolute;left:0;top:0;width:100%;aspect-ratio:1;max-height:86%;object-fit:cover;object-position:50% 22%;-webkit-mask-image:linear-gradient(180deg,#000 50%,transparent 97%);mask-image:linear-gradient(180deg,#000 50%,transparent 97%)}
-.pbg .pf{position:absolute;inset:0;background:linear-gradient(180deg,rgb(0 0 0/.38) 0%,transparent 15%,transparent 48%,rgb(0 0 0/.2) 72%,rgb(0 0 0/.42) 100%)}
+.pbg .sh{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.pbg .pbl{position:absolute;inset:0;-webkit-backdrop-filter:blur(36px) saturate(150%);backdrop-filter:blur(36px) saturate(150%);-webkit-mask-image:linear-gradient(180deg,transparent 42%,rgb(0 0 0/.6) 58%,#000 74%);mask-image:linear-gradient(180deg,transparent 42%,rgb(0 0 0/.6) 58%,#000 74%)}
+.pbg .pf{position:absolute;inset:0;background:linear-gradient(180deg,rgb(0 0 0/.35) 0%,transparent 14%,transparent 45%,rgb(0 0 0/.3) 68%,rgb(0 0 0/.55) 100%)}
 .grab{flex:none;height:30px;display:flex;align-items:center;justify-content:center;cursor:grab}.grab i{width:40px;height:5px;border-radius:3px;background:rgb(255 255 255/.65)}
 .from{text-align:center;font-size:12px;color:rgb(255 255 255/.78);margin:-2px auto 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 8px rgb(0 0 0/.45)}.from b{font-weight:600;color:#fff}
 #pst{flex:1 1 auto;min-height:60px;margin:0}
@@ -247,7 +248,7 @@ nav{view-transition-name:nav}.mini{view-transition-name:mini}.tops{view-transiti
 .ptools{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .rate{min-width:52px;height:44px;border-radius:999px;font-size:13px}
 .sw{position:relative;width:51px;height:31px;border-radius:999px;background:rgb(var(--ink)/.16);transition:background-color .25s;flex:none}.sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgb(0 0 0/.25);transition:transform .35s var(--spring)}.sw.on{background:rgb(52 199 89)}.sw.on::after{transform:translateX(20px)}
-@media(min-width:820px) and (min-height:520px){.pl:not(.pane) .pin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);grid-template-rows:auto auto 1fr;column-gap:48px}.pl:not(.pane) .pin>*:not(.pbg){max-width:none}.pl:not(.pane) .grab,.pl:not(.pane) .from{grid-column:1/-1}.pl:not(.pane) #pst{grid-row:3}.pl:not(.pane) .ctl{grid-row:3;align-self:end}.pl:not(.pane) .pbg .sh{width:62%;aspect-ratio:auto;height:100%;max-height:none;-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent);mask-image:linear-gradient(90deg,#000 55%,transparent)}}
+@media(min-width:820px) and (min-height:520px){.pl:not(.pane) .pin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);grid-template-rows:auto auto 1fr;column-gap:48px}.pl:not(.pane) .pin>*:not(.pbg){max-width:none}.pl:not(.pane) .grab,.pl:not(.pane) .from{grid-column:1/-1}.pl:not(.pane) #pst{grid-row:3}.pl:not(.pane) .ctl{grid-row:3;align-self:end}.pl:not(.pane) .pbg .pbl{-webkit-mask-image:linear-gradient(90deg,transparent 38%,rgb(0 0 0/.7) 55%,#000 68%);mask-image:linear-gradient(90deg,transparent 38%,rgb(0 0 0/.7) 55%,#000 68%)}.pl:not(.pane) .pbg .pf{background:linear-gradient(90deg,transparent 40%,rgb(0 0 0/.45) 100%),linear-gradient(180deg,rgb(0 0 0/.3),transparent 14%)}}
 .pane.pl{display:block}.pane.pl .pin{padding:8px 18px 16px}.pane.pl .grab{display:none}
 </style>
 
@@ -516,7 +517,10 @@ function tick(){
 }
 function session(){
   const ms=navigator.mediaSession,t=byId(cur);if(!ms||!t)return;
-  try{const u=coverURL(t);ms.metadata=new MediaMetadata({title:t.title,artist:t.artist,album:t.album,artwork:u?[{src:u,sizes:'512x512',type:t.cover.type}]:[]})}catch(e){}
+  const set=art=>{try{ms.metadata=new MediaMetadata({title:t.title,artist:t.artist,album:t.album&&t.album!=='Unknown album'?t.album:'',artwork:art})}catch(e){}};
+  const u=coverURL(t);set(u?[{src:u,sizes:'512x512'}]:[]);
+  /* lock screens don't always read in-memory covers: hand over a small self-contained copy */
+  if(t.cover||u){(async()=>{try{const img=new Image();if(/^https?:/.test(u))img.crossOrigin='anonymous';img.src=u;await img.decode();const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d'),k=Math.max(512/img.width,512/img.height),w=img.width*k,h=img.height*k;x.drawImage(img,(512-w)/2,(512-h)/2,w,h);if(t.id===cur)set([{src:c.toDataURL('image/jpeg',.86),sizes:'512x512',type:'image/jpeg'}])}catch(e){}})()}
   const h={play:()=>au.play(),pause:()=>au.pause(),previoustrack:prev,nexttrack:()=>next(),seekto:e=>{au.currentTime=e.seekTime},seekbackward:()=>{au.currentTime-=10},seekforward:()=>{au.currentTime+=10}};
   for(const k in h){try{ms.setActionHandler(k,h[k])}catch(e){}}
 }
@@ -545,9 +549,12 @@ function ensureFX(){
     for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.8)*(i<sr*.004?i/(sr*.004):1)}
     const input=ctx.createGain(),master=ctx.createGain(),dry=ctx.createGain(),wet=ctx.createGain(),pre=ctx.createDelay(.2),conv=ctx.createConvolver(),lp=ctx.createBiquadFilter(),hp=ctx.createBiquadFilter();
     pre.delayTime.value=.028;conv.buffer=ir;lp.type='lowpass';lp.frequency.value=4800;hp.type='highpass';hp.frequency.value=180;wet.gain.value=S.reverb*1.5;dry.gain.value=1-S.reverb*.35;
-    master.gain.value=VOLOK?S.vol:1;master.connect(ctx.destination);
+    master.gain.value=VOLOK?S.vol:1;
+    /* the processed sound is played by a real <audio> element, so iOS treats it as music: lock screen, Control Center and background playback */
+    let out=null;try{if(ctx.createMediaStreamDestination){const sd=ctx.createMediaStreamDestination();master.connect(sd);out=new Audio();out.srcObject=sd.stream;out.play().catch(()=>{})}}catch(e){out=null}
+    if(!out)master.connect(ctx.destination);
     input.connect(dry).connect(master);input.connect(pre).connect(hp).connect(conv).connect(lp).connect(wet).connect(master);
-    Object.assign(FX,{ctx,input,dry,wet,master});ctx.resume().catch(()=>{});return true;
+    Object.assign(FX,{ctx,input,dry,wet,master,out});ctx.resume().catch(()=>{});return true;
   }catch(e){FX.ctx=null;return false}
 }
 const DEC=new Map();
@@ -575,7 +582,7 @@ class BufPlayer extends EventTarget{
   set playbackRate(r){if(this.node){this._off=this.currentTime;this._t0=FX.ctx.currentTime;this.node.playbackRate.setValueAtTime(r,FX.ctx.currentTime)}this._rate=r}
   get muted(){return this._m}
   set muted(m){this._m=!!m;this.gain.gain.setTargetAtTime(m?0:1,FX.ctx.currentTime,.004)}
-  play(){if(FX.ctx.state!=='running')FX.ctx.resume().catch(()=>{});if(this._paused){this._paused=false;if(this.buf&&!this.node)this._startNode();clearInterval(this._tk);this._tk=setInterval(()=>this.dispatchEvent(new Event('timeupdate')),250);this.dispatchEvent(new Event('play'))}return Promise.resolve()}
+  play(){if(FX.ctx.state!=='running')FX.ctx.resume().catch(()=>{});if(FX.out&&FX.out.paused)FX.out.play().catch(()=>{});if(this._paused){this._paused=false;if(this.buf&&!this.node)this._startNode();clearInterval(this._tk);this._tk=setInterval(()=>this.dispatchEvent(new Event('timeupdate')),250);this.dispatchEvent(new Event('play'))}return Promise.resolve()}
   pause(){if(this._paused)return;this._off=this.currentTime;this._stopNode();this._paused=true;clearInterval(this._tk);this.dispatchEvent(new Event('pause'))}
   _startNode(){const n=FX.ctx.createBufferSource();n.buffer=this.buf;n.playbackRate.value=this._rate;n.connect(this.gain);
     n.onended=()=>{if(this.node!==n)return;this.node=null;this._off=this.duration;this._paused=true;clearInterval(this._tk);this.dispatchEvent(new Event('ended'))};
@@ -592,7 +599,7 @@ function switchEngine(){
   else{n=new Audio();if(want==='elfx'){try{const src=FX.ctx.createMediaElementSource(n);src.connect(FX.input);n._fx=src}catch(e){}}}
   bindAudio(n);lastPitch=null;au=n;
   const done=()=>{if(old instanceof BufPlayer){old.pause();old.destroy()}else{old.pause();old.removeAttribute('src');try{old.load()}catch(e){}try{old._fx&&old._fx.disconnect()}catch(e){}}
-    if(want==='el'&&FX.ctx){try{FX.ctx.close()}catch(e){}Object.assign(FX,{ctx:null,input:null,master:null,dry:null,wet:null})}syncPlayback()};
+    if(want==='el'&&FX.ctx){try{if(FX.out){FX.out.pause();FX.out.srcObject=null}}catch(e){}try{FX.ctx.close()}catch(e){}Object.assign(FX,{ctx:null,input:null,master:null,dry:null,wet:null,out:null})}syncPlayback()};
   if(!url){done();return}
   if(want==='buf'){n._off=old.currentTime||0;n.src=url;applyRate();if(playing){n._paused=false;n._tk=setInterval(()=>n.dispatchEvent(new Event('timeupdate')),250)}
     n.addEventListener('loadedmetadata',()=>{n._off=old.currentTime||n._off;done()},{once:true})}
@@ -612,7 +619,7 @@ function applyRate(){
 function applyReverb(){
   if(FX.ctx){const n=FX.ctx.currentTime;FX.wet.gain.setTargetAtTime(S.reverb*1.5,n,.03);FX.dry.gain.setTargetAtTime(1-S.reverb*.35,n,.03)}
 }
-document.addEventListener('pointerdown',()=>{if(wantEngine()!=='el'&&engineOf(au)!==wantEngine())switchEngine();else if(FX.ctx&&FX.ctx.state!=='running')FX.ctx.resume().catch(()=>{})},{capture:true,passive:true});
+document.addEventListener('pointerdown',()=>{if(FX.out&&FX.out.paused&&!au.paused)FX.out.play().catch(()=>{});if(wantEngine()!=='el'&&engineOf(au)!==wantEngine())switchEngine();else if(FX.ctx&&FX.ctx.state!=='running')FX.ctx.resume().catch(()=>{})},{capture:true,passive:true});
 const SRP=[['normal','Normal',1,'keep',0],['light','Light',.92,'drop',.25],['classic','Classic',.85,'drop',.4],['deep','Deep',.78,'drop',.6]];
 function srSheet(){
   const pc=()=>SRP.find(p=>Math.abs(S.speed-p[2])<.005&&S.pitch===p[3]&&Math.abs(S.reverb-p[4])<.005)?.[0];
@@ -992,8 +999,8 @@ function queueHTML(){
 }
 function bgHTML(t){
   const u=S.cover==='art'?(coverURL(t)||photoUrl(t)):(photoUrl(t)||coverURL(t));
-  if(u)return `<img class="bb" src="${esc(u)}" alt=""><img class="sh fadein" src="${esc(u)}" alt=""><div class="pf"></div>`;
-  const c=PAL.get(t.id)||VZ.cols;return `<div class="sh" style="background:linear-gradient(160deg,rgb(${c[0]}),rgb(${c[1]}) 55%,rgb(${c[2]}))"></div><div class="pf"></div>`;
+  if(u)return `<img class="sh fadein" src="${esc(u)}" alt=""><div class="pbl"></div><div class="pf"></div>`;
+  const c=PAL.get(t.id)||VZ.cols;return `<div class="sh" style="background:linear-gradient(160deg,rgb(${c[0]}),rgb(${c[1]}) 55%,rgb(${c[2]}))"></div><div class="pbl"></div><div class="pf"></div>`;
 }
 function stageHTML(t){
   if(pview==='queue')return queueHTML();
