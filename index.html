@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>My Music</title>
 <meta name="claude:search" content="A local MP3 player with a liquid glass look, tinted by the colours of the song that is playing. Add MP3 files or a folder; it reads tags and cover art, keeps them in the browser, and plays them with a full-screen player you swipe down to close, a liquid visualizer around the cover, a queue, and playlists you can fill, reorder and edit. Resembles Apple Music on iOS, with a floating glass tab bar and mini player.">
-<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796935448";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
+<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796935564";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
 
 <style>
 /* VOICE everyday app, calm and exact: My Bimax structure, iOS liquid glass surfaces
@@ -328,6 +328,9 @@ html.m-landscape .pl .ptools{position:absolute;left:max(24px,env(safe-area-inset
 html.m-landscape .pl .ptools [data-c=shuffle],html.m-landscape .pl .ptools [data-c=repeat]{display:none}
 html.m-landscape .pl .ptools [data-c=output]{order:-1;margin-right:auto}
 html.m-landscape .pl .ptools .gb{width:44px;height:44px}
+
+.lcov{display:none}html.m-landscape .pl .lcov{display:block}
+html.rs .pl *,html.rs .pl{transition:none!important}
 </style>
 <div class="toast" id="toast"></div>
 <div class="drop" id="drop">Drop MP3s to add them</div>
@@ -1472,7 +1475,7 @@ function morph(update){if(reduce||vtBusy||!document.startViewTransition||documen
   const FK='mymusic.fold',openNow=()=>readSegments()||['landscape','portrait','desktop'].includes(calcMode())?'open':'closed';
   const remember=m=>{try{localStorage.setItem(FK,JSON.stringify({m,t:Date.now()}))}catch(e){}};
   let fold=openNow(),timers=[],lastRead=null,rl;
-  const relayout=()=>{const m=calcMode(),sp=readSegments();if(m===MODE&&JSON.stringify(sp)===JSON.stringify(SPAN))return false;const spanChanged=!!sp!==!!SPAN;morph(()=>{MODE=m;SPAN=sp;applyMode();if(spanChanged)$('#view').dataset.vm='';render(false)});return true};
+  const relayout=()=>{const m=calcMode(),sp=readSegments();if(m===MODE&&JSON.stringify(sp)===JSON.stringify(SPAN))return false;const spanChanged=!!sp!==!!SPAN;const r=document.documentElement;r.classList.add('rs');clearTimeout(relayout.t);relayout.t=setTimeout(()=>r.classList.remove('rs'),450);morph(()=>{MODE=m;SPAN=sp;applyMode();if(spanChanged)$('#view').dataset.vm='';render(false);if(plOpen&&!SPAN){const ps=$('#pst'),t=byId(cur);if(ps&&t&&pview!=='queue'){ps.innerHTML=stageHTML(t);startViz()}}});return true};
   const settle=()=>{relayout();const m=openNow(),stable=m===lastRead;lastRead=m;if(!stable)return;fold=m;remember(m)};
   const burst=()=>{timers.forEach(clearTimeout);timers=[];lastRead=null;[120,300,600,1000].forEach(d=>timers.push(setTimeout(settle,d)))};
   remember(fold);
