@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>My Music</title>
 <meta name="claude:search" content="A local MP3 player with a liquid glass look, tinted by the colours of the song that is playing. Add MP3 files or a folder; it reads tags and cover art, keeps them in the browser, and plays them with a full-screen player you swipe down to close, a liquid visualizer around the cover, a queue, and playlists you can fill, reorder and edit. Resembles Apple Music on iOS, with a floating glass tab bar and mini player.">
-<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796933242";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
+<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796933444";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
 
 <style>
 /* VOICE everyday app, calm and exact: My Bimax structure, iOS liquid glass surfaces
@@ -294,7 +294,7 @@ html.m-folded .scrim,html.m-landscape .scrim{padding-right:calc(max(8px, calc(en
 .sgrp{border-radius:22px;background:rgb(var(--ink)/.06);border:0;overflow:hidden;margin-bottom:10px}
 .sheet .seg,.sheet .srch .inp,.sheet .btn:not(.pri){background:rgb(var(--ink)/.07);border-color:transparent;box-shadow:none}.sheet .seg .ind{background:rgb(var(--ink)/.16);box-shadow:inset 0 1px 0 rgb(255 255 255/.2)}.sheet .opt+.opt::before{background:rgb(var(--ink)/.08)}
 .toast{position:fixed;left:50%;top:max(14px,calc(env(safe-area-inset-top) + 6px));z-index:80;transform:translate(-50%,-20px);opacity:0;pointer-events:none;display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;background:rgb(var(--ink));color:rgb(var(--bg));font-size:13px;font-weight:500;transition:opacity .25s,transform .5s var(--spring);white-space:nowrap;box-shadow:0 10px 30px rgb(0 0 0/.25)}
-.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.on{opacity:1;transform:translate(-50%,0)}.toast.act.on{pointer-events:auto}.toast .tu{margin-left:8px;padding:3px 12px;border-radius:999px;font:inherit;font-weight:600;color:rgb(var(--acc));background:rgb(var(--bg)/.12)}
 .drop{position:fixed;inset:12px;z-index:90;border:2px dashed rgb(var(--ink3));border-radius:28px;background:rgb(var(--bg)/.8);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;font-size:18px;font-weight:600;pointer-events:none}
 .drop.on{display:flex}
 kbd{font-family:ui-monospace,"SF Mono",monospace;font-size:12px;padding:2px 7px;border-radius:7px;border:1px solid rgb(var(--ink)/.15);background:rgb(var(--ink)/.06)}
@@ -985,7 +985,9 @@ const smartArt=(l,cls)=>`<div class=\"${cls} smart\">${I(l.icon,34,1.5)}</div>`;
 
 /* ---------- sheet + toast ---------- */
 let tt;
-function toast(m,stay){const e=$('#toast');e.innerHTML=(stay?'':I('check',14))+esc(m);e.classList.add('on');clearTimeout(tt);if(!stay)tt=setTimeout(()=>e.classList.remove('on'),2200)}
+function toast(m,stay,undo){const e=$('#toast');e.innerHTML=(stay?'':I('check',14))+esc(m)+(undo?'<button class="tu" type="button">Undo</button>':'');e.classList.toggle('act',!!undo);e.classList.add('on');clearTimeout(tt);
+  if(undo)e.querySelector('.tu').onclick=ev=>{ev.stopPropagation();clearTimeout(tt);e.classList.remove('on','act');undo()};
+  if(!stay)tt=setTimeout(()=>e.classList.remove('on','act'),undo?4500:2200)}
 function sheet(title,html,mount,head=''){
   closeSheet(true);
   const s=document.createElement('div');s.className='scrim';s.id='scrim';
@@ -1607,7 +1609,7 @@ function setLibMode(m,fromDrag,vel){
     row.parentElement.insertBefore(lay,row);return lay};
   const act=(k,row)=>{const id=row.dataset.id,t=byId(id);if(!t)return;
     if(k==='next')enqueue([id],true);else if(k==='last')enqueue([id],false);
-    else if(k==='unlist'){const l=S.lists.find(z=>z.id===row.closest('[data-list]').dataset.list);const i=l?l.ids.indexOf(id):-1;if(i>-1){l.ids.splice(i,1);save();toast('Removed from playlist');setTimeout(()=>render(false),200)}}
+    else if(k==='unlist'){const l=S.lists.find(z=>z.id===row.closest('[data-list]').dataset.list);const i=l?l.ids.indexOf(id):-1;if(i>-1){l.ids.splice(i,1);save();toast('Removed from playlist',false,()=>{if(!l.ids.includes(id)){l.ids.splice(Math.min(i,l.ids.length),0,id);save();render(false);toast('Restored')}});setTimeout(()=>render(false),200)}}
     else if(k==='del'){if(t.demo){toast('Sample tones go away when you add music');return}deleteSongs([id])}};
   document.addEventListener('pointerdown',e=>{
     if(open&&!e.target.closest('.swa')){closeOpen();if(e.target.closest('.row')){sw={dead:true,id:e.pointerId};return}}
