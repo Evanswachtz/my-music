@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>My Music</title>
 <meta name="claude:search" content="A local MP3 player with a liquid glass look, tinted by the colours of the song that is playing. Add MP3 files or a folder; it reads tags and cover art, keeps them in the browser, and plays them with a full-screen player you swipe down to close, a liquid visualizer around the cover, a queue, and playlists you can fill, reorder and edit. Resembles Apple Music on iOS, with a floating glass tab bar and mini player.">
-<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796924511";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
+<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796924558";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday app, calm and exact: My Bimax structure, iOS liquid glass surfaces
@@ -508,6 +508,9 @@ function session(){
 /* ---------- slowed + reverb: lower speed with the pitch dropping, plus a generated room reverb ----------
    the audio is routed through Web Audio only once this mode is first switched on */
 const FX={ctx:null};
+/* iOS ignores audio.volume (read-only there); detect it and use a gain stage instead */
+const VOLOK=(()=>{try{const a=new Audio();a.volume=.5;return Math.abs(a.volume-.5)<.01}catch(e){return false}})();
+function applyVolume(){if(VOLOK){au.volume=S.vol;return}if(S.vol<1)ensureFX();if(FX.master)FX.master.gain.setTargetAtTime(S.vol,FX.ctx.currentTime,.015)}
 const effRate=()=>S.speed;
 const fxOn=()=>S.speed!==1||S.reverb>0||S.pitch==='drop';
 function ensureFX(){
@@ -516,10 +519,11 @@ function ensureFX(){
   try{
     const ctx=new C(),src=ctx.createMediaElementSource(au),sr=ctx.sampleRate,len=Math.floor(sr*3.6),ir=ctx.createBuffer(2,len,sr);
     for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.8)*(i<sr*.004?i/(sr*.004):1)}
-    const dry=ctx.createGain(),wet=ctx.createGain(),pre=ctx.createDelay(.2),conv=ctx.createConvolver(),lp=ctx.createBiquadFilter(),hp=ctx.createBiquadFilter();
+    const master=ctx.createGain(),dry=ctx.createGain(),wet=ctx.createGain(),pre=ctx.createDelay(.2),conv=ctx.createConvolver(),lp=ctx.createBiquadFilter(),hp=ctx.createBiquadFilter();
     pre.delayTime.value=.028;conv.buffer=ir;lp.type='lowpass';lp.frequency.value=4800;hp.type='highpass';hp.frequency.value=180;wet.gain.value=0;
-    src.connect(dry).connect(ctx.destination);src.connect(pre).connect(hp).connect(conv).connect(lp).connect(wet).connect(ctx.destination);
-    Object.assign(FX,{ctx,dry,wet});ctx.resume().catch(()=>{});
+    master.gain.value=VOLOK?1:S.vol;master.connect(ctx.destination);
+    src.connect(dry).connect(master);src.connect(pre).connect(hp).connect(conv).connect(lp).connect(wet).connect(master);
+    Object.assign(FX,{ctx,dry,wet,master});ctx.resume().catch(()=>{});
   }catch(e){FX.ctx=null}
 }
 let lastPitch=null;
@@ -532,7 +536,7 @@ function applyReverb(){
   if(S.reverb>0)ensureFX();
   if(FX.ctx){const n=FX.ctx.currentTime;FX.wet.gain.setTargetAtTime(S.reverb*1.5,n,.04);FX.dry.gain.setTargetAtTime(1-S.reverb*.35,n,.04)}
 }
-document.addEventListener('pointerdown',()=>{if(S.reverb>0)ensureFX()},{capture:true,passive:true});
+document.addEventListener('pointerdown',()=>{if(S.reverb>0||(!VOLOK&&S.vol<1))ensureFX()},{capture:true,passive:true});
 au.addEventListener('play',()=>{if(FX.ctx&&FX.ctx.state!=='running')FX.ctx.resume().catch(()=>{})});
 const SRP=[['normal','Normal',1,'keep',0],['light','Light',.92,'drop',.25],['classic','Classic',.85,'drop',.4],['deep','Deep',.78,'drop',.6]];
 function srSheet(){
@@ -1137,7 +1141,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('input',e=>{
   if(e.target.id==='q'){query=e.target.value;render(false)}
   if(e.target.id==='seek'){seeking=true;const d=au.duration||byId(cur)?.dur||0;e.target.style.setProperty('--p',e.target.value/10+'%');const a=$('#tc'),b=$('#tr');if(a)a.textContent=fmt(e.target.value/1000*d);if(b)b.textContent='-'+fmt(d-e.target.value/1000*d)}
-  if(e.target.id==='vol'){S.vol=e.target.value/100;au.volume=S.vol;au.muted=false;e.target.style.setProperty('--p',e.target.value+'%');save()}
+  if(e.target.id==='vol'){S.vol=e.target.value/100;applyVolume();au.muted=false;e.target.style.setProperty('--p',e.target.value+'%');save()}
 });
 document.addEventListener('change',e=>{
   if(e.target.id==='seek'){const d=au.duration||0;if(d)au.currentTime=e.target.value/1000*d;seeking=false}
@@ -1152,7 +1156,7 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='p'||e.key==='P'){plOpen?closePlayer():openPlayer()}
   else if(e.key==='ArrowRight'){e.preventDefault();e.shiftKey?next():au.currentTime=Math.min(au.duration||0,au.currentTime+10)}
   else if(e.key==='ArrowLeft'){e.preventDefault();e.shiftKey?prev():au.currentTime=Math.max(0,au.currentTime-10)}
-  else if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();S.vol=Math.max(0,Math.min(1,S.vol+(e.key==='ArrowUp'?.1:-.1)));au.volume=S.vol;syncPlayback();save()}
+  else if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();S.vol=Math.max(0,Math.min(1,S.vol+(e.key==='ArrowUp'?.1:-.1)));applyVolume();syncPlayback();save()}
   else if(e.key==='/'){e.preventDefault();closePlayer();S.tab='search';render();$('#q')?.focus()}
 });
 /* no double-tap zoom: swallow a quick second tap's zoom but keep its click */
