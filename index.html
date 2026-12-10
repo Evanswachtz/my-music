@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>My Music</title>
 <meta name="claude:search" content="A local MP3 player with a liquid glass look, tinted by the colours of the song that is playing. Add MP3 files or a folder; it reads tags and cover art, keeps them in the browser, and plays them with a full-screen player you swipe down to close, a liquid visualizer around the cover, a queue, and playlists you can fill, reorder and edit. Resembles Apple Music on iOS, with a floating glass tab bar and mini player.">
-<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796930183";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
+<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796930390";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday app, calm and exact: My Bimax structure, iOS liquid glass surfaces
@@ -323,6 +323,7 @@ right:'<path d="m9 18 6-6-6-6"/>',
 down:'<path d="m6 9 6 6 6-6"/>',
 listplus:'<path d="M11 12H3"/><path d="M16 6H3"/><path d="M16 18H3"/><path d="M18 9v6"/><path d="M21 12h-6"/>',
 nextup:'<path d="M16 12H3"/><path d="M16 18H3"/><path d="M10 6H3"/><path d="M21 18V8a2 2 0 0 0-2-2h-5"/><path d="m16 8-2-2 2-2"/>',
+airplay:'<path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1"/><path d="m12 15 5 6H7Z"/>',
 queue:'<path d="M3 6h13"/><path d="M3 12h9"/><path d="M3 18h9"/><path d="M17 12v8"/><path d="m14 17 3 3 3-3"/>',
 pen:'<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>',
 check:'<path d="M20 6 9 17l-5-5"/>',
@@ -1043,12 +1044,33 @@ function stageHTML(t){
   if(pview==='queue')return queueHTML();
   return S.cover==='art'?'':`<canvas id="viz" data-name="${esc(artistOf(t))}" data-photo="1" role="img" aria-label="${esc(artistOf(t))}"></canvas>`;
 }
+/* ---------- output: AirPlay / Bluetooth picker on iOS, device picker elsewhere ---------- */
+const realEl=()=>(au instanceof HTMLMediaElement&&engineOf(au)==='el')?au:(FX.out||(au instanceof HTMLMediaElement?au:null));
+const OUTOK=!!(window.WebKitPlaybackTargetAvailabilityEvent||navigator.mediaDevices?.selectAudioOutput||('setSinkId' in HTMLMediaElement.prototype)||('remote' in HTMLMediaElement.prototype));
+let outLabel='';
+const outWire=()=>{const e=realEl();return !!(e&&e.webkitCurrentPlaybackTargetIsWireless)||!!outLabel};
+const outName=()=>{const e=realEl();if(e&&e.webkitCurrentPlaybackTargetIsWireless)return 'AirPlay';return outLabel||'Choose where to play'};
+async function sinkAll(id){const els=[au instanceof HTMLMediaElement?au:null,FX.out].filter(Boolean);for(const e of els){try{await e.setSinkId(id)}catch(x){}}try{if(FX.ctx?.setSinkId)await FX.ctx.setSinkId(id)}catch(x){};S.sink=id;save()}
+async function pickOutput(){
+  const e=realEl();
+  if(e&&e.webkitShowPlaybackTargetPicker){try{e.webkitShowPlaybackTargetPicker();return}catch(x){}}
+  if(navigator.mediaDevices?.selectAudioOutput){try{const d=await navigator.mediaDevices.selectAudioOutput();await sinkAll(d.deviceId);outLabel=d.label;toast('Playing on '+(d.label||'selected output'));syncPlayback();return}catch(x){if(x.name==='NotAllowedError')return}}
+  if('setSinkId' in HTMLMediaElement.prototype&&navigator.mediaDevices?.enumerateDevices){
+    let ds=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='audiooutput');
+    if(ds.length&&!ds.some(d=>d.label)){try{const st=await navigator.mediaDevices.getUserMedia({audio:true});st.getTracks().forEach(t=>t.stop());ds=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='audiooutput')}catch(x){}}
+    if(ds.length){const curId=S.sink||'default';
+      sheet('Play on',`<div class="sgrp">${ds.map((d,i)=>`<button class="opt" data-sink="${esc(d.deviceId)}">${I('airplay')}${esc(d.label||('Output '+(i+1)))}${d.deviceId===curId?'<span style="margin-left:auto;color:rgb(var(--acc))">●</span>':''}</button>`).join('')}</div></div>`,
+        el=>el.addEventListener('click',async ev=>{const b=ev.target.closest('[data-sink]');if(!b)return;const d=ds.find(z=>z.deviceId===b.dataset.sink);await sinkAll(d.deviceId);outLabel=d.deviceId==='default'?'':d.label;closeSheet();toast('Playing on '+(d.label||'selected output'));syncPlayback()}));return}
+  }
+  if(e?.remote?.prompt){try{await e.remote.prompt();return}catch(x){}}
+  toast('Pick the output from Control Center');
+}
 function ctlHTML(t){
   return `<div class="pmeta"><div class="t"><div class="a">${esc(t.title)}</div><div class="b">${esc(t.artist)}${t.album&&t.album!=='Unknown album'?' · '+esc(t.album):''}</div></div><button class="gb" data-m="${esc(t.id)}" aria-label="More">${I('more',20)}</button></div>
   <div style="margin-top:10px">${slider('seek','seek',(au.duration?au.currentTime/au.duration:0),0,1,.001,'Seek')}<div class="times mono"><span id="tc">0:00</span><span id="tr">-${fmt(t.dur)}</span></div></div>
   <div class="trans"><button class="gb mid" data-c="prev" aria-label="Previous">${I('prev',34)}</button><button class="gb big" data-c="toggle" aria-label="${au.paused?'Play':'Pause'}">${I(au.paused?'play':'pause',34)}</button><button class="gb mid" data-c="next" aria-label="Next">${I('next',34)}</button></div>
   ${VOLOK?`<div class="vol"><button class="ib" data-c="mute" aria-label="Mute" style="width:30px;color:inherit">${I(au.muted||!S.vol?'mute':'vlo',17)}</button>${slider('vol','vol',S.vol,0,1,.01,'Volume')}${I('vol',17)}</div>`:'<div style="height:8px"></div>'}
-  <div class="ptools"><button class="gb ${S.shuffle?'on':''}" data-c="shuffle" aria-label="Shuffle" aria-pressed="${S.shuffle}">${I('shuffle',19)}</button><button class="gb rate mono ${fxOn()?'on':''}" data-c="rate" aria-label="Speed and reverb" style="width:auto;padding:0 14px">${String(+S.speed.toFixed(2))}×</button><button class="gb ${S.repeat!=='off'?'on':''}" data-c="repeat" aria-label="Repeat: ${S.repeat}">${I(S.repeat==='one'?'repeat1':'repeat',19)}</button><button class="gb ${pview==='queue'?'on':''}" data-c="qview" aria-label="Up next" aria-pressed="${pview==='queue'}">${I('queue',19)}</button></div>`;
+  <div class="ptools"><button class="gb ${S.shuffle?'on':''}" data-c="shuffle" aria-label="Shuffle" aria-pressed="${S.shuffle}">${I('shuffle',19)}</button><button class="gb rate mono ${fxOn()?'on':''}" data-c="rate" aria-label="Speed and reverb" style="width:auto;padding:0 14px">${String(+S.speed.toFixed(2))}×</button><button class="gb ${S.repeat!=='off'?'on':''}" data-c="repeat" aria-label="Repeat: ${S.repeat}">${I(S.repeat==='one'?'repeat1':'repeat',19)}</button>${OUTOK?`<button class="gb ${outWire()?'on':''}" data-c="output" aria-label="Output: ${esc(outName())}" title="${esc(outName())}">${I('airplay',19)}</button>`:''}<button class="gb ${pview==='queue'?'on':''}" data-c="qview" aria-label="Up next" aria-pressed="${pview==='queue'}">${I('queue',19)}</button></div>`;
 }
 function playerHTML(inline){
   const t=byId(cur);if(!t)return '';
@@ -1480,7 +1502,7 @@ document.addEventListener('click',e=>{
   const g=k=>e.target.closest(k);let x;
   if(x=g('[data-tab]')){const k=x.dataset.tab;if(plOpen){closePlayer();if(S.tab===k)return}showTab(k);if(k==='search'&&MODE!=='phone')setTimeout(()=>$('.tv:not([hidden]) #q')?.focus(),50);return}
   if(g('[data-open-player]')){openPlayer();return}
-  if(x=g('[data-c]')){({toggle,sr:srSheet,next:()=>next(),prev,shuffle:setShuffle,repeat:setRepeat,rate:setRate,qview:()=>{pview=pview==='queue'?'art':'queue';syncPlayback('view')},mute:()=>{au.muted=!au.muted;syncPlayback()},clearq:()=>{queue=queue.slice(0,qi+1);base=queue.slice();syncPlayback('queue')}})[x.dataset.c]();return}
+  if(x=g('[data-c]')){({toggle,output:pickOutput,sr:srSheet,next:()=>next(),prev,shuffle:setShuffle,repeat:setRepeat,rate:setRate,qview:()=>{pview=pview==='queue'?'art':'queue';syncPlayback('view')},mute:()=>{au.muted=!au.muted;syncPlayback()},clearq:()=>{queue=queue.slice(0,qi+1);base=queue.slice();syncPlayback('queue')}})[x.dataset.c]();return}
   if(x=g('[data-go]')){const k=x.dataset.go;if(k==='addmenu'){sheet('Add music',`<div class="sgrp"><button class="opt" data-go="add">${I('up')}Add MP3s</button><button class="opt" data-go="folder">${I('folder')}Add a folder</button></div><p class="note" style="margin:4px 4px 0">Add MP3s also takes .zip files; they are unpacked on your phone. You can also drag files onto the app.</p>`);return}if(k==='add'||k==='folder')closeSheet(true);if(k==='add')$('#fIn').click();else if(k==='folder')$('#dIn').click();return}
   if(x=g('[data-rq]')){e.stopPropagation();const i=+x.dataset.rq;const id=queue[i];queue.splice(i,1);base=base.filter(z=>z!==id);syncPlayback('queue');return}
   if(x=g('[data-q]')){load(+x.dataset.q);return}
