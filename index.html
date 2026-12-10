@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>My Music</title>
 <meta name="claude:search" content="A local MP3 player with a liquid glass look, tinted by the colours of the song that is playing. Add MP3 files or a folder; it reads tags and cover art, keeps them in the browser, and plays them with a full-screen player you swipe down to close, a liquid visualizer around the cover, a queue, and playlists you can fill, reorder and edit. Resembles Apple Music on iOS, with a floating glass tab bar and mini player.">
-<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796932537";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
+<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796932829";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
 
 <style>
 /* VOICE everyday app, calm and exact: My Bimax structure, iOS liquid glass surfaces
@@ -769,18 +769,21 @@ function vizFrame(now){
 }
 const EQ={n:0,h:null,pk:null};
 function drawEq(x,W,H,t,playing){
-  const n=W<380?24:32;if(EQ.n!==n){EQ.n=n;EQ.h=new Float32Array(n);EQ.pk=new Float32Array(n)}
-  const pad=Math.max(8,W*.04),gap=W<380?5:6,bw=Math.max(3,(W-pad*2-gap*(n-1))/n),base=H-10,maxH=Math.min(H-24,W*.9);
-  const x0=(W-(bw*n+gap*(n-1)))/2,r=Math.min(bw/2,5);
+  // thin mirrored bars: bass in the middle, highs toward the edges, growing up and down from a centre line
+  const bw=3,gap=W<380?5:6,span=Math.min(W-32,520),n=Math.max(16,Math.floor((span+gap)/(bw+gap))|1);
+  if(EQ.n!==n){EQ.n=n;EQ.h=new Float32Array(n)}
+  const x0=(W-(n*bw+(n-1)*gap))/2,cy=H*.5,maxH=Math.min(H*.34,150),mid=(n-1)/2;
+  x.fillStyle='#fff';
   for(let i=0;i<n;i++){
-    const u=i/(n-1);let v=band(Math.pow(u,.85));v=v*(.75+.35*Math.sin(u*Math.PI))+(playing?.03:0);
-    const tg=Math.max(.025,Math.min(1,v));EQ.h[i]+=(tg-EQ.h[i])*(tg>EQ.h[i]?.55:.14);
-    EQ.pk[i]=Math.max(EQ.pk[i]-.006,EQ.h[i]);
-    const h=Math.max(r*2,EQ.h[i]*maxH),bx=x0+i*(bw+gap);
-    const g=x.createLinearGradient(0,base-h,0,base);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(1,'rgba(255,255,255,.35)');
-    x.fillStyle=g;x.beginPath();x.roundRect?x.roundRect(bx,base-h,bw,h,r):x.rect(bx,base-h,bw,h);x.fill();
-    const py=base-Math.max(r*2,EQ.pk[i]*maxH)-6;x.fillStyle='rgba(255,255,255,.55)';x.beginPath();x.roundRect?x.roundRect(bx,py,bw,2.5,1.25):x.rect(bx,py,bw,2.5);x.fill();
+    const d=Math.abs(i-mid)/mid;                       // 0 centre .. 1 edge
+    let v=band(Math.pow(d,.9))*(1-.6*d*d); // tapers toward the edges
+    const tg=playing?Math.max(.02,Math.min(1,v)):.02;
+    EQ.h[i]+=(tg-EQ.h[i])*(tg>EQ.h[i]?.35:.12);
+    const h=Math.max(bw,EQ.h[i]*maxH),bx=x0+i*(bw+gap);
+    x.globalAlpha=.35+.6*Math.min(1,EQ.h[i]*1.4);
+    x.beginPath();x.roundRect?x.roundRect(bx,cy-h,bw,h*2,bw/2):x.rect(bx,cy-h,bw,h*2);x.fill();
   }
+  x.globalAlpha=1;
 }
 /* hold the cover to switch between the cover and the equalizer */
 {
