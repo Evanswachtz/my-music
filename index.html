@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>My Music</title>
 <meta name="claude:search" content="A local MP3 player with a liquid glass look, tinted by the colours of the song that is playing. Add MP3 files or a folder; it reads tags and cover art, keeps them in the browser, and plays them with a full-screen player you swipe down to close, a liquid visualizer around the cover, a queue, and playlists you can fill, reorder and edit. Resembles Apple Music on iOS, with a floating glass tab bar and mini player.">
-<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796925733";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
+<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796925980";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday app, calm and exact: My Bimax structure, iOS liquid glass surfaces
@@ -255,7 +255,7 @@ nav{view-transition-name:nav}.mini{view-transition-name:mini}.tops{view-transiti
 .scrim{position:fixed;inset:0;z-index:60;background:rgb(0 0 0/.3);display:flex;align-items:flex-end;justify-content:center;animation:bgIn .25s ease both}
 .scrim.closing{animation:bgOut .28s ease both}
 @keyframes bgIn{from{background-color:rgb(0 0 0/0)}}@keyframes bgOut{to{background-color:rgb(0 0 0/0)}}
-.sheet{width:100%;max-width:460px;max-height:min(90dvh,calc(100dvh - env(safe-area-inset-top) - 8px));display:flex;flex-direction:column;width:calc(100% - 16px);margin:0 8px max(8px,env(safe-area-inset-bottom));background:linear-gradient(180deg,rgb(var(--card)/.8),rgb(var(--card)/.7));-webkit-backdrop-filter:blur(60px) saturate(190%);backdrop-filter:blur(60px) saturate(190%);border:1px solid rgb(255 255 255/.16);box-shadow:inset 0 1px 0 rgb(255 255 255/.22),inset 0 -1px 0 rgb(255 255 255/.06),0 24px 70px rgb(0 0 0/.45);border-radius:34px;padding:8px 16px 16px;animation:sheetUp .62s var(--spring) backwards}
+.sheet{width:100%;max-width:460px;max-height:min(90dvh,calc(100dvh - env(safe-area-inset-top) - 8px));display:flex;flex-direction:column;width:calc(100% - 16px);margin:0 8px max(8px,env(safe-area-inset-bottom));background:linear-gradient(180deg,rgb(var(--card)/.8),rgb(var(--card)/.7));-webkit-backdrop-filter:blur(60px) saturate(190%);backdrop-filter:blur(60px) saturate(190%);border:0;box-shadow:inset 0 .5px 0 rgb(255 255 255/.28),0 24px 70px rgb(0 0 0/.45);border-radius:34px;padding:8px 16px 16px;animation:sheetUp .62s var(--spring) backwards}
 .sheet .sb{overflow-y:auto;min-height:0;margin:0 -16px;padding:0 16px}
 .closing .sheet{animation:sheetDown .3s cubic-bezier(.4,0,1,1) both}
 @keyframes sheetUp{from{transform:translateY(100%)}}@keyframes sheetDown{to{transform:translateY(105%)}}
@@ -265,8 +265,8 @@ nav{view-transition-name:nav}.mini{view-transition-name:mini}.tops{view-transiti
 .opt{width:100%;min-height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;text-align:left;font-size:15px;transition:background-color .15s;position:relative}
 .opt+.opt::before{content:"";position:absolute;top:0;left:46px;right:0;height:1px;background:rgb(var(--ink)/.09)}
 .opt:hover,.opt:active{background:rgb(var(--ink)/.06)}.opt svg{color:rgb(var(--ink3))}.opt.dng,.opt.dng svg{color:rgb(var(--bad))}
-.sgrp{border-radius:22px;background:rgb(var(--ink)/.06);border:1px solid rgb(var(--ink)/.08);overflow:hidden;margin-bottom:10px}
-.sheet .seg,.sheet .srch .inp,.sheet .btn:not(.pri){background:rgb(var(--ink)/.07);border-color:rgb(var(--ink)/.09)}.sheet .seg .ind{background:rgb(var(--ink)/.16);box-shadow:inset 0 1px 0 rgb(255 255 255/.2)}.sheet .opt+.opt::before{background:rgb(var(--ink)/.08)}
+.sgrp{border-radius:22px;background:rgb(var(--ink)/.06);border:0;overflow:hidden;margin-bottom:10px}
+.sheet .seg,.sheet .srch .inp,.sheet .btn:not(.pri){background:rgb(var(--ink)/.07);border-color:transparent;box-shadow:none}.sheet .seg .ind{background:rgb(var(--ink)/.16);box-shadow:inset 0 1px 0 rgb(255 255 255/.2)}.sheet .opt+.opt::before{background:rgb(var(--ink)/.08)}
 .toast{position:fixed;left:50%;top:max(14px,calc(env(safe-area-inset-top) + 6px));z-index:80;transform:translate(-50%,-20px);opacity:0;pointer-events:none;display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;background:rgb(var(--ink));color:rgb(var(--bg));font-size:13px;font-weight:500;transition:opacity .25s,transform .5s var(--spring);white-space:nowrap;box-shadow:0 10px 30px rgb(0 0 0/.25)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .drop{position:fixed;inset:12px;z-index:90;border:2px dashed rgb(var(--ink3));border-radius:28px;background:rgb(var(--bg)/.8);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;font-size:18px;font-weight:600;pointer-events:none}
@@ -533,7 +533,10 @@ const fxOn=()=>S.speed!==1||S.reverb>0||S.pitch==='drop';
 /* two playback engines:
    - a plain <audio> element for normal listening and speed with the pitch kept (native, smooth, works in the background)
    - for slowed + reverb, the song is decoded once and played through Web Audio, so speed and reverb change instantly */
-const needBuf=()=>S.reverb>0||(S.pitch==='drop'&&Math.abs(S.speed-1)>.001);
+/* engine: 'buf' = decoded + Web Audio (instant, pitch follows speed); 'elfx' = native player (keeps pitch) with reverb added; 'el' = plain native player */
+const wantEngine=()=>S.pitch==='drop'&&(S.reverb>0||Math.abs(S.speed-1)>.001)?'buf':S.reverb>0?'elfx':'el';
+const engineOf=a=>a instanceof BufPlayer?'buf':a._fx?'elfx':'el';
+const needBuf=()=>wantEngine()==='buf';
 function ensureFX(){
   if(FX.ctx){if(FX.ctx.state!=='running')FX.ctx.resume().catch(()=>{});return true}
   const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;
@@ -582,16 +585,19 @@ class BufPlayer extends EventTarget{
 }
 /* hand playback over between the engines without a gap: the new one starts where the old one is, then the old one stops */
 function switchEngine(){
-  const want=needBuf(),isBuf=au instanceof BufPlayer;if(want===isBuf)return;
-  if(want&&!ensureFX())return;
-  const old=au,playing=!old.paused,n=want?new BufPlayer():new Audio();
+  const want=wantEngine(),has=engineOf(au);if(want===has)return;
+  if(want!=='el'&&!ensureFX())return;
+  const old=au,playing=!old.paused;let n;
+  if(want==='buf')n=new BufPlayer();
+  else{n=new Audio();if(want==='elfx'){try{const src=FX.ctx.createMediaElementSource(n);src.connect(FX.input);n._fx=src}catch(e){}}}
   bindAudio(n);lastPitch=null;au=n;
-  const done=()=>{if(old instanceof BufPlayer){old.pause();old.destroy()}else{old.pause();old.removeAttribute('src');try{old.load()}catch(e){}}};
+  const done=()=>{if(old instanceof BufPlayer){old.pause();old.destroy()}else{old.pause();old.removeAttribute('src');try{old.load()}catch(e){}try{old._fx&&old._fx.disconnect()}catch(e){}}
+    if(want==='el'&&FX.ctx){try{FX.ctx.close()}catch(e){}Object.assign(FX,{ctx:null,input:null,master:null,dry:null,wet:null})}syncPlayback()};
   if(!url){done();return}
-  if(want){n._off=old.currentTime||0;n.src=url;applyRate();if(playing){n._paused=false;n._tk=setInterval(()=>n.dispatchEvent(new Event('timeupdate')),250)}
-    n.addEventListener('loadedmetadata',()=>{n._off=old.currentTime||n._off;done();syncPlayback()},{once:true})}
-  else{n.muted=true;n.src=url;applyRate();applyVolume();if(playing)n.play().catch(()=>{});
-    n.addEventListener('loadedmetadata',()=>{try{n.currentTime=old.currentTime||0}catch(e){}n.muted=false;done();if(FX.ctx){try{FX.ctx.close()}catch(e){}Object.assign(FX,{ctx:null,input:null,master:null,dry:null,wet:null})}syncPlayback()},{once:true})}
+  if(want==='buf'){n._off=old.currentTime||0;n.src=url;applyRate();if(playing){n._paused=false;n._tk=setInterval(()=>n.dispatchEvent(new Event('timeupdate')),250)}
+    n.addEventListener('loadedmetadata',()=>{n._off=old.currentTime||n._off;done()},{once:true})}
+  else{n.muted=true;n.src=url;applyRate();applyVolume();applyReverb();if(playing)n.play().catch(()=>{});
+    n.addEventListener('loadedmetadata',()=>{try{n.currentTime=old.currentTime||0}catch(e){}n.muted=false;done()},{once:true})}
   session();
 }
 function applyVolume(){if(!VOLOK)return;if(au instanceof BufPlayer){if(FX.master)FX.master.gain.setTargetAtTime(S.vol,FX.ctx.currentTime,.015)}else au.volume=S.vol}
@@ -606,16 +612,16 @@ function applyRate(){
 function applyReverb(){
   if(FX.ctx){const n=FX.ctx.currentTime;FX.wet.gain.setTargetAtTime(S.reverb*1.5,n,.03);FX.dry.gain.setTargetAtTime(1-S.reverb*.35,n,.03)}
 }
-document.addEventListener('pointerdown',()=>{if(needBuf()&&!(au instanceof BufPlayer))switchEngine();else if(FX.ctx&&FX.ctx.state!=='running')FX.ctx.resume().catch(()=>{})},{capture:true,passive:true});
+document.addEventListener('pointerdown',()=>{if(wantEngine()!=='el'&&engineOf(au)!==wantEngine())switchEngine();else if(FX.ctx&&FX.ctx.state!=='running')FX.ctx.resume().catch(()=>{})},{capture:true,passive:true});
 const SRP=[['normal','Normal',1,'keep',0],['light','Light',.92,'drop',.25],['classic','Classic',.85,'drop',.4],['deep','Deep',.78,'drop',.6]];
 function srSheet(){
   const pc=()=>SRP.find(p=>Math.abs(S.speed-p[2])<.005&&S.pitch===p[3]&&Math.abs(S.reverb-p[4])<.005)?.[0];
   const body=()=>{const cur=pc();return `<div class="seg" role="tablist" style="display:grid;margin:0 0 14px">${SRP.map(([k,l])=>`<button class="${cur===k?'on':''}" data-srp="${k}">${l}</button>`).join('')}</div>
     <div class="sgrp" style="padding:6px 16px 14px">
     <div class="kv" style="border:0;padding:6px 0 0"><span>Speed</span><span class="mono" id="srsv">${S.speed.toFixed(2)}×</span></div>${slider('srs','srs',S.speed,.5,2,.01,'Speed')}
-    <div class="seg" role="tablist" style="display:grid;margin:8px 0 10px">${[['keep','Keep pitch'],['drop','Pitch follows speed']].map(([k,l])=>`<button class="${(S.reverb>0?k==='drop':S.pitch===k)?'on':''}" data-pitch="${k}" ${k==='keep'&&S.reverb>0?'disabled style="opacity:.4"':''}>${l}</button>`).join('')}</div>
+    <div class="seg" role="tablist" style="display:grid;margin:8px 0 10px">${[['keep','Keep pitch'],['drop','Pitch drops']].map(([k,l])=>`<button class="${S.pitch===k?'on':''}" data-pitch="${k}">${l}</button>`).join('')}</div>
     <div class="kv" style="border:0;padding:2px 0 0"><span>Reverb</span><span class="mono" id="srrv">${Math.round(S.reverb*100)}%</span></div>${slider('srr','srr',S.reverb,0,1,.01,'Reverb')}</div>
-    <p class="note" style="margin:4px 4px 0">Light, Classic and Deep are slowed + reverb: the pitch drops with the speed, and changes apply instantly. With reverb on the pitch always follows the speed, and an iPhone may pause music in the background; Normal and Keep pitch play natively.</p>`};
+    <p class="note" style="margin:4px 4px 0">Light, Classic and Deep are slowed + reverb: the pitch drops with the speed and changes apply instantly. Keep pitch works with any speed and reverb. With reverb on, an iPhone may pause music in the background.</p>`};
   sheet('Speed and reverb',body(),el=>{
     const sb=el.querySelector('.sb'),re=()=>{sb.innerHTML=body()};let rt=0;
     const ui=()=>{const b=$('#pctl [data-c=rate]');if(b){b.textContent=String(+S.speed.toFixed(2))+'×';b.classList.toggle('on',fxOn())}};
@@ -634,7 +640,7 @@ const SL={
     a.addEventListener('seeked',done);SL.seekT=setTimeout(done,700);a.currentTime=Math.min(d-.05,v*d)}},
   vol:{input:v=>{S.vol=v;au.muted=false;applyVolume()},commit:()=>{save();const m=$('#pctl [data-c=mute]');if(m)m.innerHTML=I(!S.vol?'mute':'vlo',17)}},
   srs:{input:v=>{S.speed=v;if(au instanceof BufPlayer)applyRate();srUI()},commit:()=>{switchEngine();applyRate();save()}},
-  srr:{down:()=>{if(S.reverb===0&&!(au instanceof BufPlayer)){S.reverb=.01;switchEngine()}},input:v=>{S.reverb=v;applyReverb();srUI()},commit:()=>{save();switchEngine();applyRate()}},
+  srr:{down:()=>{if(S.reverb===0&&engineOf(au)==='el'){S.reverb=.01;switchEngine()}},input:v=>{S.reverb=v;applyReverb();srUI()},commit:()=>{save();switchEngine();applyRate()}},
 };
 {
   let dr=null;
