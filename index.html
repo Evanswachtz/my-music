@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>My Music</title>
 <meta name="claude:search" content="A local MP3 player with a liquid glass look, tinted by the colours of the song that is playing. Add MP3 files or a folder; it reads tags and cover art, keeps them in the browser, and plays them with a full-screen player you swipe down to close, a liquid visualizer around the cover, a queue, and playlists you can fill, reorder and edit. Resembles Apple Music on iOS, with a floating glass tab bar and mini player.">
-<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796926276";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
+<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796926480";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday app, calm and exact: My Bimax structure, iOS liquid glass surfaces
@@ -192,7 +192,8 @@ box-shadow:inset 0 0 0 1px rgb(255 255 255/.6),inset 5px 0 9px rgb(255 70 190/.3
 .spanned .duo>.pane{overflow-y:auto;scrollbar-width:none;min-height:0;padding-bottom:90px}.spanned .duo>.pane::-webkit-scrollbar{display:none}
 .spanned .pane.pl{position:relative;inset:auto;border-radius:24px;margin-bottom:84px;padding:0;overflow:hidden;background:rgb(var(--card)/.5)}
 /* fold / unfold: each part glides from where it was to where it goes (View Transitions); no fades, no reload */
-nav{view-transition-name:nav}.mini{view-transition-name:mini}.tops{view-transition-name:tops}main{view-transition-name:main}
+main{view-transition-name:main}.pl.on{view-transition-name:player}nav{view-transition-name:nav}.mini{view-transition-name:mini}.tops{view-transition-name:tops}
+::view-transition-group(player),::view-transition-group(nav),::view-transition-group(tops){z-index:5}::view-transition-group(main){z-index:1}
 ::view-transition-group(*){animation-duration:.55s;animation-timing-function:cubic-bezier(.32,.72,0,1)}
 ::view-transition-old(*),::view-transition-new(*){animation-duration:.55s;animation-timing-function:cubic-bezier(.32,.72,0,1);height:100%;width:100%;object-fit:fill}
 ::view-transition-old(main){animation-name:vtOut}::view-transition-new(main){animation-name:vtIn}
@@ -215,7 +216,9 @@ nav{view-transition-name:nav}.mini{view-transition-name:mini}.tops{view-transiti
 .pin>*:not(.pbg){position:relative;z-index:1;width:100%;max-width:620px;margin-left:auto;margin-right:auto}
 .pbg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#000}
 .pbg .bb{position:absolute;left:-15%;top:-15%;width:130%;height:130%;object-fit:cover;filter:blur(48px) saturate(1.5) brightness(.5);transform:translateZ(0)}
-.pbg .sh{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.pbg .bb{position:absolute;inset:-12%;width:124%;height:124%;object-fit:cover;filter:blur(50px) saturate(1.4) brightness(.72);transform:translateZ(0)}
+.pbg .sh{position:absolute;left:0;top:0;width:100%;height:auto;aspect-ratio:1;max-height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,#000 72%,transparent 100%)}
+@media (min-aspect-ratio:1/1){.pbg .sh{height:100%;width:auto;max-width:100%;-webkit-mask-image:linear-gradient(90deg,#000 72%,transparent 100%);mask-image:linear-gradient(90deg,#000 72%,transparent 100%)}.pbg .pbl{-webkit-mask-image:linear-gradient(90deg,transparent 40%,rgb(0 0 0/.7) 56%,#000 70%)!important;mask-image:linear-gradient(90deg,transparent 40%,rgb(0 0 0/.7) 56%,#000 70%)!important}.pbg .pf{background:linear-gradient(90deg,transparent 45%,rgb(0 0 0/.4) 100%),linear-gradient(180deg,rgb(0 0 0/.3),transparent 14%)!important}}
 .pbg .pbl{position:absolute;inset:0;-webkit-backdrop-filter:blur(36px) saturate(150%);backdrop-filter:blur(36px) saturate(150%);-webkit-mask-image:linear-gradient(180deg,transparent 42%,rgb(0 0 0/.6) 58%,#000 74%);mask-image:linear-gradient(180deg,transparent 42%,rgb(0 0 0/.6) 58%,#000 74%)}
 .pbg .pf{position:absolute;inset:0;background:linear-gradient(180deg,rgb(0 0 0/.35) 0%,transparent 14%,transparent 45%,rgb(0 0 0/.3) 68%,rgb(0 0 0/.55) 100%)}
 .grab{flex:none;height:30px;display:flex;align-items:center;justify-content:center;cursor:grab}.grab i{width:40px;height:5px;border-radius:3px;background:rgb(255 255 255/.65)}
@@ -1000,7 +1003,7 @@ function queueHTML(){
 }
 function bgHTML(t){
   const u=S.cover==='art'?coverURL(t):(photoUrl(t)||coverURL(t));
-  if(u)return `<img class="sh fadein" src="${esc(u)}" alt=""><div class="pbl"></div><div class="pf"></div>`;
+  if(u)return `<img class="bb" src="${esc(u)}" alt=""><img class="sh fadein" src="${esc(u)}" alt=""><div class="pbl"></div><div class="pf"></div>`;
   const c=PAL.get(t.id)||VZ.cols;return `<div class="sh" style="background:linear-gradient(160deg,rgb(${c[0]}),rgb(${c[1]}) 55%,rgb(${c[2]}))"></div><div class="pbl"></div><div class="pf"></div>`;
 }
 function stageHTML(t){
@@ -1224,7 +1227,7 @@ const MODES=['phone','folded','portrait','landscape','desktop'];
 function applyMode(){const r=document.documentElement;MODES.forEach(m=>r.classList.toggle('m-'+m,m===MODE));r.classList.toggle('spanned',!!SPAN);r.style.setProperty('--hinge',(SPAN?SPAN.hinge:0)+'px')}
 applyMode();
 let vtBusy=false;
-function morph(update){if(reduce||vtBusy||!document.startViewTransition||document.hidden){update();return}vtBusy=true;try{const v=document.startViewTransition(update);v.finished.finally(()=>{vtBusy=false})}catch(e){vtBusy=false;update()}}
+function morph(update){if(reduce||vtBusy||!document.startViewTransition||document.hidden||plOpen){update();return}vtBusy=true;try{const v=document.startViewTransition(update);v.finished.finally(()=>{vtBusy=false})}catch(e){vtBusy=false;update()}}
 {
   const FK='mymusic.fold',openNow=()=>readSegments()||['landscape','portrait','desktop'].includes(calcMode())?'open':'closed';
   const remember=m=>{try{localStorage.setItem(FK,JSON.stringify({m,t:Date.now()}))}catch(e){}};
