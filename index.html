@@ -11,14 +11,14 @@
 <link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>My Music</title>
 <meta name="claude:search" content="A local MP3 player with a liquid glass look, tinted by the colours of the song that is playing. Add MP3 files or a folder; it reads tags and cover art, keeps them in the browser, and plays them with a full-screen player you swipe down to close, a liquid visualizer around the cover, a queue, and playlists you can fill, reorder and edit. Resembles Apple Music on iOS, with a floating glass tab bar and mini player.">
-<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796930390";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796930447";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
+
 <style>
 /* VOICE everyday app, calm and exact: My Bimax structure, iOS liquid glass surfaces
    IDEA a pocket music player whose glass takes on the colour of the record that is playing
    PICTURE the full-screen player: cover in a liquid, glassy halo that moves with the music
    COLOUR Bimax greys as the base, ambient wash from the cover (--a1..--a3), white ink on the player
-   TYPE Inter + JetBrains Mono for times and counts
+   TYPE Apple system font (SF Pro) with tabular numbers
    LAYOUT phone: floating glass tab pill + mini player; Duo folded: right rail; unfolded: pill; spanned: one pane per screen; desktop: sidebar */
 :root{color-scheme:dark;--glt:255 255 255;--ga1:.07;--ga2:.015;--gbd:.13;--ghl:.2;--gbc:255 255 255;--gb:8 8 10;--gba:.62;--gbs:1;--bg:0 0 0;--card:28 28 30;--hover:44 44 46;--line:38 38 40;--ink:242 242 242;--ink2:214 214 214;--ink3:166 166 166;--mute:136 136 136;--faint:84 84 84;--acc:10 132 255;--bad:255 69 58;
 --gs:.06;--gsh:.4;--spring:cubic-bezier(.32,.72,0,1);--spring-soft:cubic-bezier(.32,.72,0,1)}
@@ -27,10 +27,10 @@
 @supports (animation-timing-function:linear(0,1)){:root{--spring:linear(0,0.0178,0.0645,0.1315,0.2113,0.2982,0.3873,0.4752,0.5591,0.6371,0.7082,0.7715,0.8269,0.8744,0.9144,0.9474,0.974,0.9949,1.0108,1.0224,1.0303,1.0353,1.0378,1.0384,1.0376,1.0356,1.033,1.0299,1.0265,1.0231,1.0197,1.0165,1.0136,1.0109,1.0085,1.0064,1.0046,1.0031,1.0019,1.0009,1.0001,0.9995,0.9991,0.9988,0.9986,0.9985,0.9985,0.9986,1);--spring-soft:linear(0,0.0305,0.1048,0.2025,0.3094,0.4162,0.5168,0.6078,0.6876,0.7557,0.8126,0.8592,0.8966,0.9262,0.949,0.9664,0.9792,0.9885,0.9951,0.9995,1.0023,1.004,1.0048,1.005,1.0049,1.0045,1.004,1.0035,1.003,1.0025,1.002,1.0016,1.0013,1.001,1.0007,1.0005,1)}}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-html,body{height:100%;margin:0;overflow:hidden;background:rgb(var(--bg));color:rgb(var(--ink));font:15px/1.5 Inter,system-ui,sans-serif;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+html,body{height:100%;margin:0;overflow:hidden;background:rgb(var(--bg));color:rgb(var(--ink));font:15px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro",system-ui,"Helvetica Neue",Arial,sans-serif;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
 input,textarea{-webkit-user-select:text;user-select:text}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
-.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mono{font-family:inherit;font-variant-numeric:tabular-nums;white-space:nowrap}
 ::selection{background:rgb(var(--ink));color:rgb(var(--bg))}
 :focus-visible{outline:2px solid rgb(var(--acc));outline-offset:2px}
 /* liquid glass surface */
@@ -68,7 +68,7 @@ h3.sec{font-size:17px;font-weight:600;margin:22px 2px 10px;letter-spacing:-.01em
 .btns{display:flex;gap:8px;flex-wrap:wrap}
 .ib{width:44px;height:44px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;color:rgb(var(--ink3));transition:background-color .2s,transform .22s var(--spring),color .2s;flex:none}
 @media(hover:hover){.ib:hover{background:rgb(var(--ink)/.07)}}.ib:active{transform:scale(.86)}
-.inp{width:100%;min-height:44px;background:rgb(var(--ink)/.06);border:1px solid rgb(var(--ink)/.12);border-radius:14px;padding:0 14px;font:16px Inter,system-ui,sans-serif;color:rgb(var(--ink));outline:none}
+.inp{width:100%;min-height:44px;background:rgb(var(--ink)/.06);border:1px solid rgb(var(--ink)/.12);border-radius:14px;padding:0 14px;font:16px -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro",system-ui,"Helvetica Neue",Arial,sans-serif;color:rgb(var(--ink));outline:none}
 .inp:focus{border-color:rgb(var(--ink)/.5)}.inp::placeholder{color:rgb(var(--mute))}
 textarea.inp{padding:10px 14px;min-height:80px;resize:vertical}
 .srch{position:relative;margin-bottom:14px}.srch svg{position:absolute;left:15px;top:14px;color:rgb(var(--mute));z-index:1}.srch .inp{padding-left:42px;border-radius:999px;min-height:48px}
@@ -286,7 +286,7 @@ html.m-folded .sheet,html.m-landscape .sheet{max-height:calc(100dvh - max(16px,e
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .drop{position:fixed;inset:12px;z-index:90;border:2px dashed rgb(var(--ink3));border-radius:28px;background:rgb(var(--bg)/.8);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;font-size:18px;font-weight:600;pointer-events:none}
 .drop.on{display:flex}
-kbd{font-family:"JetBrains Mono",monospace;font-size:12px;padding:2px 7px;border-radius:7px;border:1px solid rgb(var(--ink)/.15);background:rgb(var(--ink)/.06)}
+kbd{font-family:ui-monospace,"SF Mono",monospace;font-size:12px;padding:2px 7px;border-radius:7px;border:1px solid rgb(var(--ink)/.15);background:rgb(var(--ink)/.06)}
 .kv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid rgb(var(--ink)/.09);font-size:14px}.kv:first-of-type{border-top:0}.kv span:first-child{color:rgb(var(--ink3))}
 </style>
 <div class="toast" id="toast"></div>
@@ -763,14 +763,14 @@ const lift=(c,k)=>c.map(v=>Math.min(255,Math.round(v+k)));
 function nameLayout(x,name,W,H,photo){
   const words=name.split(/\s+/).filter(Boolean),bw=photo?W:W*.98,bh=photo?Math.min(H*.7,W*.5):H*.94;
   for(let sz=Math.floor(Math.min(bh*.6,bw*.42));sz>=12;sz-=Math.max(1,Math.round(sz*.05))){
-    x.font=`800 ${sz}px Inter, system-ui, sans-serif`;try{x.letterSpacing=(-sz*.035)+'px'}catch(e){}
+    x.font=`800 ${sz}px -apple-system, system-ui, sans-serif`;try{x.letterSpacing=(-sz*.035)+'px'}catch(e){}
     const lines=[];let c='',ok=true;
     for(const w of words){const tr=c?c+' '+w:w;if(x.measureText(tr).width<=bw)c=tr;else{if(!c||x.measureText(w).width>bw){ok=false;break}lines.push(c);c=w}}
     if(!ok)continue;if(c)lines.push(c);
     const lh=sz*.94,total=lines.length*lh;
     if(total<=bh&&lines.length<=4){const top=photo?H*.97-total:(H-total)/2;return{key:name+'|'+W+'|'+H+'|'+!!photo,font:x.font,sz,ls:-sz*.035,align:photo?'left':'center',x0:photo?0:W/2,lines:lines.map((l,i)=>[l,top+sz*.8+i*lh]),top:top+sz*.06,bot:top+total-sz*.08}}
   }
-  return{key:name+'|'+W+'|'+H+'|'+!!photo,font:'800 12px Inter',sz:12,ls:0,align:'center',x0:W/2,lines:[[name,H/2]],top:H/2-10,bot:H/2+2};
+  return{key:name+'|'+W+'|'+H+'|'+!!photo,font:'800 12px -apple-system,system-ui,sans-serif',sz:12,ls:0,align:'center',x0:W/2,lines:[[name,H/2]],top:H/2-10,bot:H/2+2};
 }
 function drawName(x,cv,W,H,PW,PH,dpr,t,bass,mid,playing){
   const name=cv.dataset.name||'?',photo=!!cv.dataset.photo,key=name+'|'+W+'|'+H+'|'+photo;
@@ -818,7 +818,7 @@ function gen(t){
   for(const w of words){if(!curL)curL=w;else if((curL+' '+w).length<=11)curL+=' '+w;else{lines.push(curL);curL=w}}if(curL)lines.push(curL);
   const ls=lines.slice(0,3);if(lines.length>3)ls[2]=ls[2].slice(0,9)+'…';
   const longest=Math.max(...ls.map(l=>l.length)),fs=Math.max(11,Math.min(40,88/(longest*.6))),lh=fs*.96,top=(100-ls.length*lh)/2+fs*.8;
-  return `<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="rgb(var(--card))"/><text font-family="Inter,system-ui,sans-serif" font-weight="800" font-size="${fs.toFixed(1)}" letter-spacing="-.03em" fill="rgb(var(--ink))" fill-opacity=".82" text-anchor="middle">${ls.map((l,i)=>`<tspan x="50" y="${(top+i*lh).toFixed(1)}">${esc(l)}</tspan>`).join('')}</text></svg>`;
+  return `<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="rgb(var(--card))"/><text font-family="-apple-system,system-ui,sans-serif" font-weight="800" font-size="${fs.toFixed(1)}" letter-spacing="-.03em" fill="rgb(var(--ink))" fill-opacity=".82" text-anchor="middle">${ls.map((l,i)=>`<tspan x="50" y="${(top+i*lh).toFixed(1)}">${esc(l)}</tspan>`).join('')}</text></svg>`;
 }
 /* artist photos: the first-named artist is looked up on Deezer by name; only the name leaves the device */
 const AP=(()=>{try{return JSON.parse(localStorage.getItem('mymusic.photos')||'{}')}catch(e){return{}}})(),AQ=[],AQS=new Set();let aqBusy=false;
