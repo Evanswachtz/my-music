@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>My Music</title>
 <meta name="claude:search" content="A local MP3 player with a liquid glass look, tinted by the colours of the song that is playing. Add MP3 files or a folder; it reads tags and cover art, keeps them in the browser, and plays them with a full-screen player you swipe down to close, a liquid visualizer around the cover, a queue, and playlists you can fill, reorder and edit. Resembles Apple Music on iOS, with a floating glass tab bar and mini player.">
-<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796930914";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
+<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796931163";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
 
 <style>
 /* VOICE everyday app, calm and exact: My Bimax structure, iOS liquid glass surfaces
@@ -238,7 +238,7 @@ main{view-transition-name:main}.pl.on{view-transition-name:player}nav{view-trans
 .ctl{flex:none}
 .qh{display:flex;align-items:center;justify-content:space-between;margin:2px 4px 8px;font-weight:600}
 .pmeta{display:flex;align-items:center;gap:10px}
-.spec{display:grid;grid-template-columns:auto 1fr;gap:0;padding:4px 16px;margin:0}.spec dt{padding-right:14px}.spec>*{padding:11px 0;border-bottom:.5px solid rgb(var(--ink)/.1);font-size:15px}.spec>:nth-last-child(-n+2){border-bottom:0}.spec dt{color:rgb(var(--ink3))}.spec dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.spec .hl{color:rgb(var(--acc));font-weight:600}.pmeta .t{flex:1;min-width:0}
+.spec{display:grid;grid-template-columns:auto 1fr;gap:0;padding:2px 14px;margin:0}.spec dt{padding-right:14px}.spec>*{padding:7px 0;border-bottom:.5px solid rgb(var(--ink)/.1);font-size:13.5px;line-height:1.35}.spec .wt{color:rgb(var(--ink)/.3)}.spec>:nth-last-child(-n+2){border-bottom:0}.spec dt{color:rgb(var(--ink3))}.spec dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.spec .hl{color:rgb(var(--acc));font-weight:600}.pmeta .t{flex:1;min-width:0}
 .pmeta .a{font-size:22px;font-weight:700;letter-spacing:-.015em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 12px rgb(0 0 0/.3)}.pmeta .b{font-size:17px;color:rgb(255 255 255/.72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gb{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;color:#fff;background:linear-gradient(180deg,rgb(255 255 255/.22),rgb(255 255 255/.08));-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);border:1px solid rgb(255 255 255/.18);box-shadow:inset 0 1px 0 rgb(255 255 255/.34);transition:transform .22s var(--spring),background-color .2s,color .2s}
 .gb:active{transform:scale(.86)}.gb.on{background:rgb(255 255 255/.92);color:#111}
@@ -953,7 +953,7 @@ function sheet(title,html,mount,head=''){
 }
 function closeSheet(now){const s=$('#scrim');if(!s)return;if(now){s.remove();return}s.classList.add('closing');setTimeout(()=>s.remove(),300)}
 function trackMenu(id,ctx={}){
-  const t=byId(id);if(!t)return;
+  const t=byId(id);if(!t)return;loadSpec(id);
   sheet(t.title,`<div class="sgrp">
     <button class="opt" data-a="next">${I('nextup')}Play next</button>
     <button class="opt" data-a="queue">${I('listplus')}Add to queue</button>
@@ -1099,36 +1099,46 @@ function audioSpec(u8,size,dur){
   o.br=o.br||f.br;o.audioBytes=size-off;if(dur)o.avg=Math.round((size-off)*8/dur/1000);
   return o;
 }
-async function specSheet(id){
-  const t=byId(id);if(!t)return;
-  sheet('File info','<div class="sgrp" style="height:420px"></div>');const box=document.querySelector('#scrim .sb');
-  const bp=getBlob(id);await new Promise(r=>setTimeout(r,400));
-  const b=await bp;let o={};
-  if(b){try{const u8=new Uint8Array(await b.slice(0,Math.min(b.size,1<<20)).arrayBuffer());o=audioSpec(u8,b.size,t.dur)}catch(e){}}
-  const size=b?.size||t.size||0,mb=size?(size/1048576).toFixed(size<1048576*10?2:1)+' MB':'—';
-  const q=o.vbr==='VBR'?(o.avg||o.br):(o.br||o.avg);const tier=o.fmt&&/FLAC|WAV|ALAC/.test(o.fmt)?'Lossless':q?(q>=256?'High':q>=160?'Good':q>=112?'OK':'Low'):'';
-  const row=(k,v,hl)=>v||v===0?`<dt>${k}</dt><dd${hl?' class="hl"':''}>${esc(String(v))}</dd>`:'';
-  let cover='';if(t.cover){try{const im=new Image();im.src=t.cover;await im.decode();cover=`${im.naturalWidth}×${im.naturalHeight} px`}catch(e){cover='Yes'}}
+const SPEC=new Map();
+function loadSpec(id){
+  if(SPEC.has(id))return SPEC.get(id);
+  const t=byId(id);if(!t)return Promise.resolve(null);
+  const pr=(async()=>{const b=await getBlob(id);let o={};
+    if(b){try{const u8=new Uint8Array(await b.slice(0,Math.min(b.size,1<<18)).arrayBuffer());o=audioSpec(u8,b.size,t.dur)}catch(e){}}
+    o.size=b?.size||t.size||0;
+    if(t.cover){try{const im=new Image();im.src=t.cover;await im.decode();o.cover=`${im.naturalWidth}×${im.naturalHeight} px`}catch(e){o.cover='Yes'}}
+    pr.v=o;return o})();
+  SPEC.set(id,pr);return pr;
+}
+const idle=f=>(window.requestIdleCallback||(f=>setTimeout(f,300)))(f);
+function specHTML(t,o){
+  const wait=!o;o=o||{};const row=(k,v,hl)=>(v||v===0)?`<dt>${k}</dt><dd${hl?' class="hl"':''}>${esc(String(v))}</dd>`:wait?`<dt>${k}</dt><dd class="wt">·</dd>`:'';
+  const size=o.size||t.size||0,mb=size?(size/1048576).toFixed(size<1048576*10?2:1)+' MB':'';
+  const q=o.vbr==='VBR'?(o.avg||o.br):(o.br||o.avg),tier=o.fmt&&/FLAC|WAV|ALAC/.test(o.fmt)?'Lossless':q?(q>=256?'High':q>=160?'Good':q>=112?'OK':'Low'):'';
   const live=fxOn()?`${String(+S.speed.toFixed(2))}× · ${S.reverb>0?'reverb '+Math.round(S.reverb*100)+'%':'no reverb'} · ${S.pitch==='keep'?'pitch kept':'pitch drops'}`:'Original';
-  const html=`<div class="sgrp"><dl class="spec">
-    ${row('Quality',tier&&(tier+(q&&!/Lossless/.test(tier)?` · ${q} kbps`:'')),1)}
-    ${row('Format',o.fmt||(t.name?.split('.').pop()||'').toUpperCase())}
-    ${row('Bitrate',o.br?(o.vbr==='VBR'?`${o.avg||o.br} kbps average (VBR)`:`${o.br} kbps ${o.vbr||''}`):o.avg?`${o.avg} kbps`:'')}
+  return `<div class="sgrp"><dl class="spec">
+    ${row('Quality',tier&&(tier+(q&&tier!=='Lossless'?` · ${q} kbps`:'')),1)}
+    ${row('Format',o.fmt)}
+    ${row('Bitrate',o.br?(o.vbr==='VBR'?`${o.avg||o.br} kbps avg (VBR)`:`${o.br} kbps ${o.vbr||''}`):o.avg?`${o.avg} kbps`:'')}
     ${row('Sample rate',o.sr?(o.sr/1000).toFixed(o.sr%1000?1:0)+' kHz':'')}
-    ${row('Bit depth',o.bits?o.bits+'-bit':'')}
+    ${o.bits?row('Bit depth',o.bits+'-bit'):''}
     ${row('Channels',o.mode||(o.ch?o.ch===1?'Mono':o.ch===2?'Stereo':o.ch:''))}
-    ${row('Encoder',o.enc)}
-    ${row('Length',fmt(t.dur))}
-    ${row('File size',mb)}
-    ${row('Tags',o.id3)}
-    ${row('Cover',cover||'None')}
+    ${o.enc||wait?row('Encoder',o.enc):''}
+    <dt>Length</dt><dd>${fmt(t.dur)}</dd>
+    ${mb?`<dt>File size</dt><dd>${mb}</dd>`:''}
+    ${o.id3||wait?row('Tags',o.id3):''}
+    ${t.cover?row('Cover',o.cover):'<dt>Cover</dt><dd>None</dd>'}
   </dl></div><div class="sgrp"><dl class="spec">
-    ${row('File',t.name)}
-    ${row('Added',t.added?new Date(t.added).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'')}
-    ${row('Plays',t.plays||0)}
-    ${cur===id?row('Playing as',live):''}
+    ${t.name?`<dt>File</dt><dd>${esc(t.name)}</dd>`:''}
+    ${t.added?`<dt>Added</dt><dd>${new Date(t.added).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}</dd>`:''}
+    <dt>Plays</dt><dd>${t.plays||0}</dd>
+    ${cur===t.id?`<dt>Playing as</dt><dd>${esc(live)}</dd>`:''}
   </dl></div>`;
-  if(box&&box.isConnected){box.innerHTML=html;box.firstElementChild.animate?.([{opacity:0},{opacity:1}],{duration:160,easing:'ease-out'})}
+}
+function specSheet(id){
+  const t=byId(id);if(!t)return;const pr=loadSpec(id);
+  sheet('File info',specHTML(t,pr.v||null));
+  if(!pr.v)pr.then(o=>{const box=document.querySelector('#scrim .sb');if(box&&box.isConnected&&document.querySelector('#scrim .sheet[aria-label="File info"]'))box.innerHTML=specHTML(t,o)});
 }
 function ctlHTML(t){
   return `<div class="pmeta"><div class="t"><div class="a">${esc(t.title)}</div><div class="b">${esc(t.artist)}${t.album&&t.album!=='Unknown album'?' · '+esc(t.album):''}</div></div><button class="gb" data-spec="${esc(t.id)}" aria-label="File info">${I('info',20)}</button><button class="gb" data-m="${esc(t.id)}" aria-label="More">${I('more',20)}</button></div>
@@ -1151,6 +1161,7 @@ const miniHTML=t=>`<div data-open-player style="display:contents">${art(t)}<div 
 /* playback changes patch only what changed: no page rebuild, no image reloads */
 function syncPlayback(kind='state'){
   const t=byId(cur);
+  if(cur&&!SPEC.has(cur))idle(()=>loadSpec(cur));
   document.querySelectorAll('.view .row.cur').forEach(r=>{if(r.dataset.id!==cur){r.classList.remove('cur');r.querySelector('.eq')?.remove()}});
   if(cur)document.querySelectorAll(`.view .row[data-id="${CSS.escape(cur)}"]`).forEach(r=>{if(!r.classList.contains('cur')){r.classList.add('cur');const a=r.querySelector('.a');if(a&&!a.querySelector('.eq'))a.insertAdjacentHTML('afterbegin','<span class="eq"><i></i><i></i><i></i></span>')}});
   document.querySelectorAll('.view .grp').forEach(g=>g.classList.toggle('paused',au.paused));
