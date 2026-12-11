@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>My Music</title>
 <meta name="claude:search" content="A local MP3 player with a liquid glass look, tinted by the colours of the song that is playing. Add MP3 files or a folder; it reads tags and cover art, keeps them in the browser, and plays them with a full-screen player you swipe down to close, a liquid visualizer around the cover, a queue, and playlists you can fill, reorder and edit. Resembles Apple Music on iOS, with a floating glass tab bar and mini player.">
-<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796965462";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
+<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796965536";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
 
 <style>
 /* VOICE everyday app, calm and exact: My Bimax structure, iOS liquid glass surfaces
@@ -390,7 +390,7 @@ html.m-desktop .mini .dx{display:flex}
 .mini .dplay{width:36px;height:36px;border-radius:50%;background:rgb(var(--ink))!important;color:rgb(var(--bg))!important}
 .mini .dprog{display:flex;align-items:center;gap:10px;font-size:11px;color:rgb(var(--mute))}
 .mini .dprog .sl{flex:1;margin:0}
-.mini .dprog span{min-width:36px}.mini .dprog span:last-child{text-align:right}
+.mini .dprog>span{min-width:36px}.mini .dprog>span:last-child{text-align:right}
 .mini .drt{grid-column:3;justify-content:flex-end;align-items:center;gap:4px}
 .mini .drt .ib{color:rgb(var(--ink2))}.mini .drt .ib.on{color:rgb(var(--acc))}
 .mini .drate{width:auto!important;min-width:40px;padding:0 8px;font-size:12px;font-weight:600}
@@ -493,7 +493,7 @@ html.m-desktop .mini .a{font-size:13px}html.m-desktop .mini .b{font-size:11.5px}
 .mini .dbtns{gap:8px}
 .mini .dbtns [data-c=prev] svg,.mini .dbtns [data-c=next] svg{width:18px;height:18px}
 .mini .dplay{width:32px!important;height:32px!important}.mini .dplay svg{width:16px!important;height:16px!important}
-.mini .dprog{font-size:10.5px;gap:8px}.mini .dprog span{min-width:32px}
+.mini .dprog{font-size:10.5px;gap:8px}.mini .dprog>span{min-width:32px}
 .mini .dvol{width:110px}
 .mini .drate{min-width:34px;font-size:11px}
 html.m-desktop .selbar{height:66px;border-radius:16px}
