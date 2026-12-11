@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>My Music</title>
 <meta name="claude:search" content="A local MP3 player with a liquid glass look, tinted by the colours of the song that is playing. Add MP3 files or a folder; it reads tags and cover art, keeps them in the browser, and plays them with a full-screen player you swipe down to close, a liquid visualizer around the cover, a queue, and playlists you can fill, reorder and edit. Resembles Apple Music on iOS, with a floating glass tab bar and mini player.">
-<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1797016225";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
+<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1797016477";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
 
 <style>
 /* VOICE everyday app, calm and exact: My Bimax structure, iOS liquid glass surfaces
@@ -1162,8 +1162,31 @@ function vizFrame(now){
   else if(cv.dataset.name!==undefined)drawName(x,cv,W,H,PW,PH,dpr,t,bass,mid,playing);
   else{cv.parentElement.style.setProperty('--beat',(playing?bass:0).toFixed(3));drawHalo(x,W,H,t,bass,playing)}
 }
-const EQ={n:0,h:null,pk:null};
+const EQ={n:0,h:null,pk:null,dm:null};
+function drawEqKK(x,W,H,t,playing){
+  // DOOM: each bar is a column of Kirby-krackle dots (green halo, black core)
+  const step=W<380?13:15,span=Math.min(W-28,540),n=Math.max(13,Math.floor(span/step)|1);
+  if(EQ.n!==n){EQ.n=n;EQ.h=new Float32Array(n)}
+  const x0=(W-(n-1)*step)/2,cy=H*.5,maxH=Math.min(H*.36,160),mid=(n-1)/2,hs=(a,b)=>{const v=Math.sin(a*127.1+b*311.7)*43758.5453;return v-Math.floor(v)};
+  const G=new Path2D(),K=new Path2D(),S=new Path2D();
+  for(let i=0;i<n;i++){
+    const d=Math.abs(i-mid)/mid;let v=band(Math.pow(d,.9))*(1-.6*d*d);
+    const tg=playing?Math.max(.03,Math.min(1,v)):.03;EQ.h[i]+=(tg-EQ.h[i])*(tg>EQ.h[i]?.35:.12);
+    const h=EQ.h[i]*maxH,bx=x0+i*step,cnt=Math.max(0,Math.floor(h/(step*.72)));
+    for(let j=-cnt;j<=cnt;j++){
+      const q=hs(i,j),edge=cnt?Math.abs(j)/(cnt+.5):0,r=(step*.42)*(.55+.7*q)*(1-.4*edge)*(1+.08*Math.sin(t*4+q*9));
+      const px=bx+(hs(j,i)-.5)*step*.45,py=cy+j*step*.72+(q-.5)*2;
+      G.moveTo(px+r,py);G.arc(px,py,r,0,6.283);
+      K.moveTo(px+r*.66,py+r*.08);K.arc(px+r*.08,py+r*.08,r*.58,0,6.283);
+      if(q>.78){const a=q*40;S.moveTo(px+Math.cos(a)*r*1.5+1,py+Math.sin(a)*r*1.5);S.arc(px+Math.cos(a)*r*1.5,py+Math.sin(a)*r*1.5,1,0,6.283)}
+    }
+  }
+  x.shadowColor='rgba(61,255,143,.9)';x.shadowBlur=12;x.fillStyle='#4dff8e';x.fill(G);
+  x.shadowBlur=0;x.fillStyle='#010a04';x.fill(K);x.fillStyle='#c8ffdc';x.fill(S);
+}
 function drawEq(x,W,H,t,playing){
+  const dmm=document.documentElement.classList.contains('doom');if(EQ.dm!==dmm){EQ.dm=dmm;EQ.n=0}
+  if(dmm)return drawEqKK(x,W,H,t,playing);
   // thin mirrored bars: bass in the middle, highs toward the edges, growing up and down from a centre line
   const bw=3,gap=W<380?5:6,span=Math.min(W-32,520),n=Math.max(16,Math.floor((span+gap)/(bw+gap))|1);
   if(EQ.n!==n){EQ.n=n;EQ.h=new Float32Array(n)}
@@ -1758,7 +1781,7 @@ function kkLoop(now){
   KK.cl=KK.cl.filter(c=>c.age<c.life);kkDraw(KK.x,KK.cl,W,H,dt,now/1000);
   KK.raf=requestAnimationFrame(kkLoop);
 }
-function kkStart(){if(!KK.raf){KK.last=0;KK.raf=requestAnimationFrame(kkLoop)}}
+function kkStart(){if(KK.cv)KK.cv.remove()}
 function doomIntro(big){
   if(reduce)return;
   const ov=document.createElement('div');ov.className='doomin'+(big?'':' small');
