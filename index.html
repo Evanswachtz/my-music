@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>My Music</title>
 <meta name="claude:search" content="A local MP3 player with a liquid glass look, tinted by the colours of the song that is playing. Add MP3 files or a folder; it reads tags and cover art, keeps them in the browser, and plays them with a full-screen player you swipe down to close, a liquid visualizer around the cover, a queue, and playlists you can fill, reorder and edit. Resembles Apple Music on iOS, with a floating glass tab bar and mini player.">
-<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796964890";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
+<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796965148";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
 
 <style>
 /* VOICE everyday app, calm and exact: My Bimax structure, iOS liquid glass surfaces
@@ -529,6 +529,20 @@ html.m-desktop .side .skey kbd{margin-left:auto;font-size:10px;padding:1px 6px;b
 @media(max-width:1180px){.mini .drt [data-spec],.mini .drt [data-c=output]{display:none}.mini .dvol{width:84px}}
 html.m-desktop .mini{grid-template-columns:minmax(150px,1fr) minmax(280px,540px) minmax(220px,1fr)}
 .pclose{display:none}html.m-desktop .pl .pclose{display:flex;position:absolute;top:16px;left:20px;z-index:3;width:36px;height:36px;border-radius:50%;align-items:center;justify-content:center;color:#fff;background:rgb(255 255 255/.12);border:.5px solid rgb(255 255 255/.16)}@media(hover:hover){html.m-desktop .pl .pclose:hover{background:rgb(255 255 255/.22)}}html.m-desktop .pl .grab{cursor:pointer}
+
+html.m-desktop .mini{height:84px;padding:0 18px 0 12px;border-radius:18px}
+html.m-desktop .mini .dnp .art{width:56px!important;height:56px!important;border-radius:7px}
+html.m-desktop .mini .a{font-size:14px}html.m-desktop .mini .b{font-size:12px;margin-top:1px}
+.mini .dctr{gap:6px;padding:4px 0}
+.mini .dbtns{gap:14px}
+.mini .dx .ib{width:34px;height:34px}
+.mini .dplay{width:38px!important;height:38px!important}.mini .dplay svg{width:18px!important;height:18px!important}
+.mini .dprog{font-size:11px}
+html.m-desktop:has(#mini.show) nav,html.m-desktop:has(#mini.show) #rp{bottom:106px}
+html.m-desktop main{padding-bottom:128px}
+html.m-desktop .selbar{height:84px;border-radius:18px}
+html.m-desktop .pclose{display:none!important}
+.mini .dx .ib{width:32px;height:32px}.mini .dplay{width:34px!important;height:34px!important}.mini .dctr{gap:4px;padding:0;justify-content:center;height:100%}.mini .dx .sl{height:14px}.mini .dprog{line-height:14px}
 </style>
 <div class="toast" id="toast"></div>
 <div class="drop" id="drop">Drop MP3s to add them</div>
@@ -1338,7 +1352,7 @@ function rpRender(){
   const t=byId(cur);if(!t)return;const u=coverURL(t),key=cur+'|'+queue.slice(qi,qi+60).join(',')+'|'+u;if(el.dataset.k===key)return;el.dataset.k=key;
   const up=queue.slice(qi+1,qi+60).map(byId).filter(Boolean);
   el.innerHTML=`<div class="rph"><div><div class="cap">Now playing</div><b>${esc(from||'Library')}</b></div><button class="ib" data-c="qview" aria-label="Close panel">${I('x',16)}</button></div>
-    <div class="rpc" data-open-player>${u?`<img src="${esc(u)}" alt="">`:art(t)}</div>
+    <div class="rpc">${u?`<img src="${esc(u)}" alt="">`:art(t)}</div>
     <div class="rpt"><div><div class="a">${esc(t.title)}</div><div class="b">${esc(t.artist)}${t.album?' · '+esc(t.album):''}</div></div><button class="ib" data-m="${esc(t.id)}" aria-label="More">${I('more',18)}</button></div>
     <div class="rpq"><div class="rqh"><b>Up next</b>${up.length?`<button class="lnk" data-c="clearq">Clear</button>`:''}</div>
     ${up.length?up.map((x,i)=>`<div class="row" data-q="${qi+1+i}">${art(x)}<div class="t"><div class="a">${esc(x.title)}</div><div class="b">${esc(x.artist)}</div></div><button class="ib" data-rq="${qi+1+i}" aria-label="Remove from queue">${I('x',14)}</button></div>`).join(''):`<div class="note">Nothing after this song.</div>`}</div>`;
@@ -1464,7 +1478,7 @@ function renderPlayer(){
   else if(!plOpen)p.innerHTML='';
   tick();startViz();
 }
-const miniHTML=t=>`<button class="ib mx ${S.shuffle?'on':''}" data-c="shuffle" aria-label="Shuffle">${I('shuffle',19)}</button><button class="ib mx" data-c="prev" aria-label="Previous">${I('prev',22)}</button><button class="ib mx ${S.repeat!=='off'?'on':''}" data-c="repeat" aria-label="Repeat">${I(S.repeat==='one'?'repeat1':'repeat',19)}</button><button class="ib mx" data-m="${esc(t.id)}" aria-label="More">${I('more',20)}</button><button class="ib mx" data-c="qview" aria-label="Up next">${I('queue',20)}</button><div ${MODE==='desktop'?'class="dnp" data-c="npv" title="Now playing"':'data-open-player'} style="display:contents">${art(t)}<div class="t"><div class="a">${esc(t.title)}</div><div class="b">${esc(t.artist)}</div></div></div>${MODE==='desktop'?`<div class="dx dctr"><div class="dbtns"><button class="ib ${S.shuffle?'on':''}" data-c="shuffle" aria-label="Shuffle">${I('shuffle',17)}</button><button class="ib" data-c="prev" aria-label="Previous">${I('prev',20)}</button><button class="ib dplay" data-c="toggle" aria-label="${au.paused?'Play':'Pause'}">${I(au.paused?'play':'pause',20)}</button><button class="ib" data-c="next" aria-label="Next">${I('next',20)}</button><button class="ib ${S.repeat!=='off'?'on':''}" data-c="repeat" aria-label="Repeat">${I(S.repeat==='one'?'repeat1':'repeat',17)}</button></div><div class="dprog"><span class="mono" id="dtc">0:00</span>${slider('dseek','seek',(au.duration?au.currentTime/au.duration:0),0,1,.001,'Seek')}<span class="mono" id="dtr">-${fmt(t.dur)}</span></div></div><div class="dx drt"><button class="ib drate ${fxOn()?'on':''}" data-c="sr" aria-label="Speed and reverb" title="Speed and reverb">${fxOn()?String(+S.speed.toFixed(2))+'×':'1×'}</button><button class="ib" data-spec="${esc(t.id)}" aria-label="File info" title="File info">${I('info',18)}</button><button class="ib ${S.rp!==false?'on':''}" data-c="qview" aria-label="Now playing and up next" title="Now playing and up next">${I('queue',18)}</button>${OUTOK?`<button class="ib" data-c="output" aria-label="Output" title="Output">${I('airplay',18)}</button>`:''}${VOLOK?`<div class="dvol"><button class="ib" data-c="mute" aria-label="Mute">${I(au.muted||!S.vol?'mute':'vlo',17)}</button>${slider('dvol','vol',S.vol,0,1,.01,'Volume')}</div>`:''}<button class="ib" data-open-player aria-label="Full screen player" title="Full screen player">${I('up',18)}</button></div>`:''}<button class="ib" data-c="toggle" aria-label="${au.paused?'Play':'Pause'}">${I(au.paused?'play':'pause',24)}</button><button class="ib" data-c="next" aria-label="Next">${I('next',24)}</button><div class="bar"><i id="mbar"></i></div>`;
+const miniHTML=t=>`<button class="ib mx ${S.shuffle?'on':''}" data-c="shuffle" aria-label="Shuffle">${I('shuffle',19)}</button><button class="ib mx" data-c="prev" aria-label="Previous">${I('prev',22)}</button><button class="ib mx ${S.repeat!=='off'?'on':''}" data-c="repeat" aria-label="Repeat">${I(S.repeat==='one'?'repeat1':'repeat',19)}</button><button class="ib mx" data-m="${esc(t.id)}" aria-label="More">${I('more',20)}</button><button class="ib mx" data-c="qview" aria-label="Up next">${I('queue',20)}</button><div ${MODE==='desktop'?'class="dnp" data-c="npv" title="Now playing"':'data-open-player'} style="display:contents">${art(t)}<div class="t"><div class="a">${esc(t.title)}</div><div class="b">${esc(t.artist)}</div></div></div>${MODE==='desktop'?`<div class="dx dctr"><div class="dbtns"><button class="ib ${S.shuffle?'on':''}" data-c="shuffle" aria-label="Shuffle">${I('shuffle',17)}</button><button class="ib" data-c="prev" aria-label="Previous">${I('prev',20)}</button><button class="ib dplay" data-c="toggle" aria-label="${au.paused?'Play':'Pause'}">${I(au.paused?'play':'pause',20)}</button><button class="ib" data-c="next" aria-label="Next">${I('next',20)}</button><button class="ib ${S.repeat!=='off'?'on':''}" data-c="repeat" aria-label="Repeat">${I(S.repeat==='one'?'repeat1':'repeat',17)}</button></div><div class="dprog"><span class="mono" id="dtc">0:00</span>${slider('dseek','seek',(au.duration?au.currentTime/au.duration:0),0,1,.001,'Seek')}<span class="mono" id="dtr">-${fmt(t.dur)}</span></div></div><div class="dx drt"><button class="ib drate ${fxOn()?'on':''}" data-c="sr" aria-label="Speed and reverb" title="Speed and reverb">${fxOn()?String(+S.speed.toFixed(2))+'×':'1×'}</button><button class="ib" data-spec="${esc(t.id)}" aria-label="File info" title="File info">${I('info',18)}</button><button class="ib ${S.rp!==false?'on':''}" data-c="qview" aria-label="Now playing and up next" title="Now playing and up next">${I('queue',18)}</button>${OUTOK?`<button class="ib" data-c="output" aria-label="Output" title="Output">${I('airplay',18)}</button>`:''}${VOLOK?`<div class="dvol"><button class="ib" data-c="mute" aria-label="Mute">${I(au.muted||!S.vol?'mute':'vlo',17)}</button>${slider('dvol','vol',S.vol,0,1,.01,'Volume')}</div>`:''}</div>`:''}<button class="ib" data-c="toggle" aria-label="${au.paused?'Play':'Pause'}">${I(au.paused?'play':'pause',24)}</button><button class="ib" data-c="next" aria-label="Next">${I('next',24)}</button><div class="bar"><i id="mbar"></i></div>`;
 /* playback changes patch only what changed: no page rebuild, no image reloads */
 function syncPlayback(kind='state'){
   const t=byId(cur);
@@ -1491,6 +1505,7 @@ function syncPlayback(kind='state'){
 }
 function openPlayer(){
   if(!byId(cur))return;if(SPAN){return}
+  if(MODE==='desktop'){S.rp=true;save();rpRender();syncPlayback();if(innerWidth<1240)qSheet();return}
   plOpen=true;const p=$('#player');p.classList.remove('closing','settle');p.style.transform='';p.classList.add('on');renderPlayer();
 }
 function closePlayer(){
@@ -1699,7 +1714,7 @@ function morph(update){if(reduce||vtBusy||!document.startViewTransition||documen
   const FK='mymusic.fold',openNow=()=>readSegments()||['landscape','portrait','desktop'].includes(calcMode())?'open':'closed';
   const remember=m=>{try{localStorage.setItem(FK,JSON.stringify({m,t:Date.now()}))}catch(e){}};
   let fold=openNow(),timers=[],lastRead=null,rl;
-  const relayout=()=>{const m=calcMode(),sp=readSegments();if(m===MODE&&JSON.stringify(sp)===JSON.stringify(SPAN))return false;const spanChanged=!!sp!==!!SPAN;const r=document.documentElement;r.classList.add('rs');clearTimeout(relayout.t);relayout.t=setTimeout(()=>r.classList.remove('rs'),450);morph(()=>{MODE=m;SPAN=sp;applyMode();if(spanChanged)$('#view').dataset.vm='';render(false);if(plOpen&&!SPAN){const ps=$('#pst'),t=byId(cur);if(ps&&t&&pview!=='queue'){ps.innerHTML=stageHTML(t);startViz()}}});return true};
+  const relayout=()=>{const m=calcMode(),sp=readSegments();if(m===MODE&&JSON.stringify(sp)===JSON.stringify(SPAN))return false;const spanChanged=!!sp!==!!SPAN;const r=document.documentElement;r.classList.add('rs');clearTimeout(relayout.t);relayout.t=setTimeout(()=>r.classList.remove('rs'),450);if(m==='desktop'&&plOpen)closePlayer();morph(()=>{MODE=m;SPAN=sp;applyMode();if(spanChanged)$('#view').dataset.vm='';render(false);if(plOpen&&!SPAN){const ps=$('#pst'),t=byId(cur);if(ps&&t&&pview!=='queue'){ps.innerHTML=stageHTML(t);startViz()}}});return true};
   const settle=()=>{relayout();const m=openNow(),stable=m===lastRead;lastRead=m;if(!stable)return;fold=m;remember(m)};
   const burst=()=>{timers.forEach(clearTimeout);timers=[];lastRead=null;[120,300,600,1000].forEach(d=>timers.push(setTimeout(settle,d)))};
   remember(fold);
@@ -1999,7 +2014,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){if($('#scrim'))return closeSheet();return closePlayer()}
   if($('#scrim'))return;
   if(e.key===' '){e.preventDefault();toggle()}
-  else if(e.key==='p'||e.key==='P'){plOpen?closePlayer():openPlayer()}
+  else if(e.key==='p'||e.key==='P'){if(MODE==='desktop'){S.rp=S.rp===false;save();rpRender();syncPlayback()}else plOpen?closePlayer():openPlayer()}
   else if(e.key==='ArrowRight'){e.preventDefault();e.shiftKey?next():au.currentTime=Math.min(au.duration||0,au.currentTime+10)}
   else if(e.key==='ArrowLeft'){e.preventDefault();e.shiftKey?prev():au.currentTime=Math.max(0,au.currentTime-10)}
   else if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();S.vol=Math.max(0,Math.min(1,S.vol+(e.key==='ArrowUp'?.1:-.1)));applyVolume();syncPlayback();save()}
@@ -2012,7 +2027,7 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='i'||e.key==='I'){if(cur)specSheet(cur)}
   else if(e.key==='?'){keysSheet()}
 });
-function keysSheet(){const k=[['Space','Play / pause'],['← / →','Back / forward 10 s'],['Shift + ← / →','Previous / next song'],['↑ / ↓','Volume'],['M','Mute'],['S','Shuffle'],['R','Repeat'],['Q','Now playing panel / Up next'],['I','File info'],['P','Full-screen player'],['/ or Ctrl + F','Search'],['Esc','Close'],['?','This list']];
+function keysSheet(){const k=[['Space','Play / pause'],['← / →','Back / forward 10 s'],['Shift + ← / →','Previous / next song'],['↑ / ↓','Volume'],['M','Mute'],['S','Shuffle'],['R','Repeat'],['Q','Now playing panel / Up next'],['I','File info'],['P','Full-screen player (phone) / panel (desktop)'],['/ or Ctrl + F','Search'],['Esc','Close'],['?','This list']];
   sheet('Keyboard shortcuts',`<div class="sgrp"><dl class="spec">${k.map(([a,b])=>`<dt><kbd>${a}</kbd></dt><dd>${b}</dd>`).join('')}</dl></div>`)}
 /* right-click a song row for its menu (desktop habit) */
 document.addEventListener('contextmenu',e=>{const row=e.target.closest('.view .row[data-id],#rp .row[data-q]');if(!row||matchMedia('(hover:none)').matches)return;e.preventDefault();
