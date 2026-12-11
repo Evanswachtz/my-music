@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>My Music</title>
 <meta name="claude:search" content="A local MP3 player with a liquid glass look, tinted by the colours of the song that is playing. Add MP3 files or a folder; it reads tags and cover art, keeps them in the browser, and plays them with a full-screen player you swipe down to close, a liquid visualizer around the cover, a queue, and playlists you can fill, reorder and edit. Resembles Apple Music on iOS, with a floating glass tab bar and mini player.">
-<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1797015170";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
+<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1797015583";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
 
 <style>
 /* VOICE everyday app, calm and exact: My Bimax structure, iOS liquid glass surfaces
@@ -610,6 +610,49 @@ html.m-landscape .pl .gb.mid,html.m-desktop .pl .gb.mid{width:58px;height:58px}h
 @keyframes spin{to{transform:rotate(360deg)}}
 html.m-landscape .lyv .lyl p,html.m-desktop .lyv .lyl p{font-size:24px}
 html.m-landscape .pl .ptools [data-c=lyrics]{order:-1}
+
+/* lyrics: no flicker (opacity only, no filters) + word-by-word fill */
+.lyv .lyl.syn p{filter:none!important;transform:none!important;opacity:.32;transition:opacity .45s ease;will-change:opacity}
+.lyv .lyl.syn p.past{opacity:.32}
+.lyv .lyl.syn p.on{opacity:1}
+.lyv .lyl.syn p .w{color:rgb(255 255 255/.38)}
+.lyv .lyl.syn p.past .w{color:#fff}
+.lyv .lyl.syn p.on .w{--f:0%;background:linear-gradient(90deg,#fff calc(var(--f) - 8%),rgb(255 255 255/.38) calc(var(--f) + 8%));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lyv .lyl.syn p:not(.on):not(.past) .w{color:#fff}
+.lyv .dots{display:inline-flex;gap:7px;padding:8px 0}.lyv .dots i{width:9px;height:9px;border-radius:50%;background:#fff;opacity:.5}
+.lyv .lyl.syn p.on .dots i{animation:dotp 1.4s ease-in-out infinite}.lyv .lyl.syn p.on .dots i:nth-child(2){animation-delay:.2s}.lyv .lyl.syn p.on .dots i:nth-child(3){animation-delay:.4s}
+@keyframes dotp{50%{opacity:1;transform:scale(1.25)}}
+/* cleaner bottom row: plain icons like Apple Music, shuffle/repeat live in the queue view */
+.pl .ptools [data-c=shuffle],.pl .ptools [data-c=repeat]{display:none!important}
+.pl .ptools{justify-content:space-around}
+.pl .ptools .gb{background:none!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:rgb(255 255 255/.72)}
+.pl .ptools .gb.on:not(.rate){background:rgb(255 255 255/.9)!important;color:#111}
+.pl .ptools .gb.rate{width:auto!important;min-width:46px;padding:0 10px;font-size:14px}
+.pl .ptools .gb.rate.on{color:#fff;background:rgb(255 255 255/.16)!important}
+.pl .ptools .gb:active{box-shadow:none!important;opacity:.6}
+
+/* ---------- DOOM mode (MF DOOM songs): green villain glow ---------- */
+html.doom{--doom:61 255 143}
+html.doom .pl .pbg::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:radial-gradient(120% 70% at 50% 112%,rgb(var(--doom)/.42),transparent 62%),radial-gradient(80% 50% at 50% -10%,rgb(0 90 40/.5),transparent 70%),linear-gradient(180deg,rgb(0 30 14/.35),rgb(0 14 6/.55));
+  mix-blend-mode:hard-light;animation:doomPulse 3.2s ease-in-out infinite}
+html.doom .pl .pbg .pf::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgb(0 200 90/.6),rgb(0 150 70/.5) 55%,rgb(0 90 40/.55));mix-blend-mode:color;pointer-events:none}html.doom .pl .pbg .pf{isolation:auto}
+html.doom .pl .pbg::before{content:'';position:absolute;inset:-40% 0 0;pointer-events:none;z-index:3;opacity:.55;
+  background-image:radial-gradient(circle,rgb(var(--doom)/.9) 0 1.2px,transparent 1.6px),radial-gradient(circle,rgb(var(--doom)/.6) 0 1px,transparent 1.4px);
+  background-size:90px 120px,140px 170px;background-position:0 0,40px 60px;animation:doomRise 9s linear infinite;-webkit-mask-image:linear-gradient(0deg,#000,transparent 75%);mask-image:linear-gradient(0deg,#000,transparent 75%)}
+@keyframes doomPulse{50%{opacity:.75}}
+@keyframes doomRise{to{background-position:0 -240px,40px -280px}}
+html.doom .pl .sl .fi{background:rgb(var(--doom));box-shadow:0 0 12px rgb(var(--doom)/.8)}
+html.doom .pl .sl .kn{background:rgb(var(--doom))}
+html.doom .pl .pmeta .a,html.doom .qv2 .qhd .a{text-shadow:0 0 18px rgb(var(--doom)/.7);color:#eafff2}
+html.doom .pl .gb.big,html.doom .pl .gb.mid{color:#d8ffe8;filter:drop-shadow(0 0 10px rgb(var(--doom)/.55))}
+html.doom .pl .from::after{content:'DOOM MODE';margin-left:8px;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.14em;color:#04170b;background:rgb(var(--doom));box-shadow:0 0 14px rgb(var(--doom)/.8)}
+html.doom .lyv .lyl.syn p.on .w{background:linear-gradient(90deg,rgb(var(--doom)) calc(var(--f) - 8%),rgb(255 255 255/.38) calc(var(--f) + 8%));-webkit-background-clip:text;background-clip:text;color:transparent}
+html.doom .lyv .lyl.syn p.on{text-shadow:none;filter:drop-shadow(0 0 10px rgb(var(--doom)/.45))}
+html.doom .mini{box-shadow:0 0 0 .5px rgb(var(--doom)/.6),0 0 24px rgb(var(--doom)/.25)}
+html.doom .mini .a{color:rgb(var(--doom))}
+html.doom #rp .rpc{box-shadow:0 0 30px rgb(var(--doom)/.45)}
+@media(prefers-reduced-motion:reduce){html.doom .pl .pbg::after,html.doom .pl .pbg::before{animation:none}}
 </style>
 <div class="toast" id="toast"></div>
 <div class="drop" id="drop">Drop MP3s to add them</div>
@@ -1096,7 +1139,7 @@ function drawEq(x,W,H,t,playing){
   const bw=3,gap=W<380?5:6,span=Math.min(W-32,520),n=Math.max(16,Math.floor((span+gap)/(bw+gap))|1);
   if(EQ.n!==n){EQ.n=n;EQ.h=new Float32Array(n)}
   const x0=(W-(n*bw+(n-1)*gap))/2,cy=H*.5,maxH=Math.min(H*.34,150),mid=(n-1)/2;
-  x.fillStyle='#fff';
+  const dm=document.documentElement.classList.contains('doom');x.fillStyle=dm?'#3dff8f':'#fff';if(dm){x.shadowColor='rgba(61,255,143,.85)';x.shadowBlur=14}
   for(let i=0;i<n;i++){
     const d=Math.abs(i-mid)/mid;                       // 0 centre .. 1 edge
     let v=band(Math.pow(d,.9))*(1-.6*d*d); // tapers toward the edges
@@ -1106,7 +1149,7 @@ function drawEq(x,W,H,t,playing){
     x.globalAlpha=.35+.6*Math.min(1,EQ.h[i]*1.4);
     x.beginPath();x.roundRect?x.roundRect(bx,cy-h,bw,h*2,bw/2):x.rect(bx,cy-h,bw,h*2);x.fill();
   }
-  x.globalAlpha=1;
+  x.globalAlpha=1;x.shadowBlur=0;
 }
 /* hold the cover to switch between the cover and the equalizer */
 {
@@ -1463,7 +1506,17 @@ function pHead(t){return `<div class="qhd">${art(t)}<div class="t"><div class="a
 const LYR=(()=>{try{return JSON.parse(localStorage.getItem('mymusic.lyrics')||'{}')}catch(e){return{}}})();
 const saveLYR=()=>{try{const k=Object.keys(LYR);if(k.length>400)k.slice(0,k.length-400).forEach(x=>delete LYR[x]);localStorage.setItem('mymusic.lyrics',JSON.stringify(LYR))}catch(e){}};
 const LYRP=new Map();
-function parseLRC(txt){const out=[];for(const line of String(txt||'').split(/\r?\n/)){const ts=[...line.matchAll(/\[(\d+):(\d+(?:[.:]\d+)?)\]/g)];if(!ts.length)continue;const text=line.replace(/\[[^\]]*\]/g,'').trim();for(const m of ts)out.push({t:(+m[1])*60+parseFloat(m[2].replace(':','.')),x:text})}return out.sort((a,b)=>a.t-b.t)}
+function parseLRC(txt){const out=[];const tm=(m,x)=>(+m)*60+parseFloat(String(x).replace(':','.'));
+  for(const line of String(txt||'').split(/\r?\n/)){const ts=[...line.matchAll(/\[(\d+):(\d+(?:[.:]\d+)?)\]/g)];if(!ts.length)continue;const body=line.replace(/\[[^\]]*\]/g,'');
+    let words=null;if(/<\d+:\d+/.test(body)){words=[];const re=/<(\d+):(\d+(?:[.:]\d+)?)>([^<]*)/g;let m;while((m=re.exec(body))){const w=m[3];if(w.trim())words.push({t:tm(m[1],m[2]),x:w})}}
+    const text=body.replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();for(const m of ts)out.push({t:tm(m[1],m[2]),x:text,w:words})}
+  out.sort((a,b)=>a.t-b.t);
+  // word timings: real ones when the file has them, otherwise spread over the sung part of the line by word length
+  out.forEach((l,i)=>{const nx=out[i+1]?out[i+1].t:l.t+6;const toks=l.x?l.x.split(' '):[];
+    if(l.w&&l.w.length){l.ws=l.w.map((w,k)=>({x:w.x.trim(),s:w.t,e:l.w[k+1]?l.w[k+1].t:Math.min(nx,w.t+1.2)}));l.real=true;return}
+    const chars=toks.reduce((a,w)=>a+w.length+1,0)||1,dur=Math.max(.6,Math.min(nx-l.t-.2,chars*.075+.5));let c=l.t;
+    l.ws=toks.map(w=>{const d=dur*(w.length+1)/chars,o={x:w,s:c,e:c+d};c+=d;return o})});
+  return out}
 function lyrQuery(t){const ti=cleanT(t.title||'').replace(/\s*[\(\[](feat|ft|with)[^\)\]]*[\)\]]/ig,'').replace(/\s+-\s+(\d{4}\s+)?(remaster|remastered|radio edit|original mix|single version|live).*$/i,'').trim();
   const ar=String(t.artist||'').split(/\s*(?:,|&|\/|;| feat\.? | ft\.? | x )\s*/i)[0].trim();return{ti,ar}}
 function getLyrics(t,force){
@@ -1480,20 +1533,30 @@ function lyricsHTML(){
   const t=byId(cur),o=LYR[t.id];
   let body;
   if(!o)body=`<div class="lymsg"><span class="spin"></span>Finding lyrics…</div>`;
-  else if(o.s){const L=parseLRC(o.s);LY={id:t.id,lines:L};body=`<div class="lyl syn">${L.map((l,i)=>`<p data-ly="${i}" data-t="${l.t.toFixed(2)}">${l.x?esc(l.x):'<span class="dots">•••</span>'}</p>`).join('')}<div class="lyend">Lyrics from LRCLIB</div></div>`}
+  else if(o.s){const L=parseLRC(o.s);LY={id:t.id,lines:L};body=`<div class="lyl syn">${L.map((l,i)=>`<p data-ly="${i}" data-t="${l.t.toFixed(2)}">${l.x?l.ws.map((w,k)=>`<span class="w" data-k="${k}">${esc(w.x)}</span>`).join(' '):'<span class="dots"><i></i><i></i><i></i></span>'}</p>`).join('')}<div class="lyend">Lyrics from LRCLIB${L.some(l=>l.real)?'':' · word timing estimated'}</div></div>`}
   else if(o.p){LY={id:t.id,lines:null};body=`<div class="lyl pln">${o.p.split(/\n/).map(x=>`<p>${esc(x)||'&nbsp;'}</p>`).join('')}<div class="lyend">Lyrics from LRCLIB · not time-synced</div></div>`}
   else body=`<div class="lymsg">${o.i?'This song is instrumental.':'No lyrics found for this song.'}<button class="btn" data-c="lyrretry">Search again</button></div>`;
   return `<div class="qv2 lyv">${pHead(t)}${body}</div>`;
 }
-let lyIdx=-2,lyUser=0;
+let lyIdx=-2,lyUser=0,lyRaf=0;
 function lyrTick(){
   if(pview!=='lyr'||!LY||!LY.lines||LY.id!==cur)return;const box=$('#pst .lyl.syn');if(!box)return;
-  const c=(au.currentTime||0)+.25,L=LY.lines;let i=-1;for(let k=0;k<L.length;k++){if(L[k].t<=c)i=k;else break}
-  if(i===lyIdx)return;lyIdx=i;
-  box.querySelectorAll('p.on,p.past').forEach(p=>p.classList.remove('on','past'));
-  box.querySelectorAll('p').forEach((p,k)=>{if(k<i)p.classList.add('past')});
-  const el=box.querySelector(`p[data-ly="${i}"]`);if(el)el.classList.add('on');
-  if(Date.now()-lyUser>3000){const y=el?el.offsetTop-box.clientHeight*.28:0;box.scrollTo({top:Math.max(0,y),behavior:reduce?'auto':'smooth'})}
+  if(!lyRaf)lyRaf=requestAnimationFrame(lyFrame);
+  const c=(au.currentTime||0)+.15,L=LY.lines;let i=-1;for(let k=0;k<L.length;k++){if(L[k].t<=c)i=k;else break}
+  if(i===lyIdx)return;const old=lyIdx;lyIdx=i;
+  const P=box.children;
+  if(old<-1||Math.abs(i-old)>1){for(let k=0;k<L.length;k++){P[k].classList.toggle('past',k<i);P[k].classList.toggle('on',k===i)}}
+  else{if(old>=0&&P[old]){P[old].classList.remove('on');if(old<i)P[old].classList.add('past')}if(i>=0&&P[i]){P[i].classList.remove('past');P[i].classList.add('on')}if(i<old&&P[old])P[old].classList.remove('past')}
+  const el=i>=0?P[i]:null;
+  if(Date.now()-lyUser>3000){const y=el?el.offsetTop-box.clientHeight*.28:0;box.scrollTo({top:Math.max(0,y),behavior:reduce||old<-1?'auto':'smooth'})}
+}
+function lyFrame(){
+  lyRaf=-1;if(pview!=='lyr'||!plOpen||!LY||!LY.lines||LY.id!==cur){lyRaf=0;return}
+  const box=$('#pst .lyl.syn');if(!box){lyRaf=0;return}lyrTick();
+  const i=lyIdx,l=LY.lines[i],p=i>=0?box.children[i]:null;
+  if(p&&l&&l.ws){const c=au.currentTime||0,ws=p.querySelectorAll('.w');
+    for(let k=0;k<ws.length;k++){const w=l.ws[k];if(!w)continue;const f=c>=w.e?100:c<=w.s?0:Math.round((c-w.s)/(w.e-w.s)*100);const e=ws[k];if(e._f!==f){e._f=f;e.style.setProperty('--f',f+'%')}}}
+  lyRaf=requestAnimationFrame(lyFrame);
 }
 function showLyrics(){const t=byId(cur);if(!t)return;lyIdx=-2;
   if(!LYR[t.id]||(!LYR[t.id].s&&!LYR[t.id].p))getLyrics(t,!!LYR[t.id]&&!LYR[t.id].s&&!LYR[t.id].p&&Date.now()-LYR[t.id].at>6e4).then(()=>{if(pview==='lyr'&&cur===t.id){$('#pst').innerHTML=stageHTML(t);lyIdx=-2;lyrTick()}})}
@@ -1628,8 +1691,10 @@ function renderPlayer(){
 }
 const miniHTML=t=>`<button class="ib mx ${S.shuffle?'on':''}" data-c="shuffle" aria-label="Shuffle">${I('shuffle',19)}</button><button class="ib mx" data-c="prev" aria-label="Previous">${I('prev',22)}</button><button class="ib mx ${S.repeat!=='off'?'on':''}" data-c="repeat" aria-label="Repeat">${I(S.repeat==='one'?'repeat1':'repeat',19)}</button><button class="ib mx" data-m="${esc(t.id)}" aria-label="More">${I('more',20)}</button><button class="ib mx" data-c="qview" aria-label="Up next">${I('queue',20)}</button><div ${MODE==='desktop'?'class="dnp" data-c="npv" title="Now playing"':'data-open-player'} style="display:contents">${art(t)}<div class="t"><div class="a">${esc(t.title)}</div><div class="b">${esc(t.artist)}</div></div></div>${MODE==='desktop'?`<div class="dx dctr"><div class="dbtns"><button class="ib ${S.shuffle?'on':''}" data-c="shuffle" aria-label="Shuffle">${I('shuffle',17)}</button><button class="ib" data-c="prev" aria-label="Previous">${I('prev',20)}</button><button class="ib dplay" data-c="toggle" aria-label="${au.paused?'Play':'Pause'}">${I(au.paused?'play':'pause',20)}</button><button class="ib" data-c="next" aria-label="Next">${I('next',20)}</button><button class="ib ${S.repeat!=='off'?'on':''}" data-c="repeat" aria-label="Repeat">${I(S.repeat==='one'?'repeat1':'repeat',17)}</button></div><div class="dprog"><span class="mono" id="dtc">0:00</span>${slider('dseek','seek',(au.duration?au.currentTime/au.duration:0),0,1,.001,'Seek')}<span class="mono" id="dtr">-${fmt(t.dur)}</span></div></div><div class="dx drt"><button class="ib drate ${fxOn()?'on':''}" data-c="sr" aria-label="Speed and reverb" title="Speed and reverb">${fxOn()?String(+S.speed.toFixed(2))+'×':'1×'}</button><button class="ib" data-spec="${esc(t.id)}" aria-label="File info" title="File info">${I('info',18)}</button><button class="ib ${S.rp!==false?'on':''}" data-c="qview" aria-label="Now playing and up next" title="Now playing and up next">${I('queue',18)}</button>${OUTOK?`<button class="ib" data-c="output" aria-label="Output" title="Output">${I('airplay',18)}</button>`:''}${VOLOK?`<div class="dvol"><button class="ib" data-c="mute" aria-label="Mute">${I(au.muted||!S.vol?'mute':'vlo',17)}</button>${slider('dvol','vol',S.vol,0,1,.01,'Volume')}</div>`:''}</div>`:''}<button class="ib mrate ${fxOn()?'on':''}" data-c="sr" aria-label="Speed and reverb" title="Speed and reverb">${fxOn()?String(+S.speed.toFixed(2))+'×':I('gauge',20)}</button><button class="ib" data-c="toggle" aria-label="${au.paused?'Play':'Pause'}">${I(au.paused?'play':'pause',24)}</button><button class="ib" data-c="next" aria-label="Next">${I('next',24)}</button><div class="bar"><i id="mbar"></i></div>`;
 /* playback changes patch only what changed: no page rebuild, no image reloads */
+const DOOMRE=/\b(mf\s*doom|metal\s*fingers|madvillain|viktor\s*vaughn|king\s*geedorah|danger\s*doom|dangerdoom|jj\s*doom|nehruviandoom|doomstarks)\b/i;
+const isDoom=t=>!!t&&DOOMRE.test([t.artist,t.album,t.title].join(' '));
 function syncPlayback(kind='state'){
-  const t=byId(cur);
+  const t=byId(cur);document.documentElement.classList.toggle('doom',isDoom(t));
   if(MODE==='desktop'||document.documentElement.classList.contains('rpon'))rpRender();
   if((kind==='queue'||kind==='track')&&qOpen()){const sb=qOpen().querySelector('.sb'),y=sb.scrollTop;sb.innerHTML=qBody();sb.scrollTop=y}
   if(cur&&!SPEC.has(cur))idle(()=>loadSpec(cur));
