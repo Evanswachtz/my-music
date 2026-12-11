@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>My Music</title>
 <meta name="claude:search" content="A local MP3 player with a liquid glass look, tinted by the colours of the song that is playing. Add MP3 files or a folder; it reads tags and cover art, keeps them in the browser, and plays them with a full-screen player you swipe down to close, a liquid visualizer around the cover, a queue, and playlists you can fill, reorder and edit. Resembles Apple Music on iOS, with a floating glass tab bar and mini player.">
-<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1797004922";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
+<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1797014504";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
 
 <style>
 /* VOICE everyday app, calm and exact: My Bimax structure, iOS liquid glass surfaces
@@ -550,6 +550,19 @@ html.m-desktop .mini{height:90px}.mini .dctr{gap:10px}html.m-desktop:has(#mini.s
 .mini .mrate.on{color:rgb(var(--acc))}
 html.m-desktop .mini .mrate{display:none}
 html.m-landscape .mini .mrate{order:8}
+
+/* press feedback without scaling glass (scaling a blurred element makes iOS draw square blocks behind it) */
+.btn:active,.tops button:active,.gb:active,.chip:active,.mini:active{transform:none!important}
+.btn,.tops button,.gb,.chip{isolation:isolate;-webkit-tap-highlight-color:transparent}
+.btn:active,.tops button:active,.chip:active{box-shadow:inset 0 0 0 100px rgb(var(--ink)/.1)}
+.gb:active{box-shadow:inset 0 0 0 100px rgb(255 255 255/.14)}
+.gb.mid:active,.gb.big:active,.trans .lx:active{box-shadow:none;transform:scale(.86)!important;opacity:.7}
+/* bigger previous / play / next */
+.gb.big{width:96px;height:96px}.gb.big svg{width:56px;height:56px}
+.gb.mid{width:76px;height:76px}.gb.mid svg{width:44px;height:44px}
+html.m-folded .pl .gb.big{width:96px;height:96px}
+html.m-landscape .pl .gb.big,html.m-desktop .pl .gb.big{width:80px;height:80px}html.m-landscape .pl .gb.big svg,html.m-desktop .pl .gb.big svg{width:46px;height:46px}
+html.m-landscape .pl .gb.mid,html.m-desktop .pl .gb.mid{width:62px;height:62px}html.m-landscape .pl .gb.mid svg,html.m-desktop .pl .gb.mid svg{width:36px;height:36px}
 </style>
 <div class="toast" id="toast"></div>
 <div class="drop" id="drop">Drop MP3s to add them</div>
