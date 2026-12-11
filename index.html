@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>My Music</title>
 <meta name="claude:search" content="A local MP3 player with a liquid glass look, tinted by the colours of the song that is playing. Add MP3 files or a folder; it reads tags and cover art, keeps them in the browser, and plays them with a full-screen player you swipe down to close, a liquid visualizer around the cover, a queue, and playlists you can fill, reorder and edit. Resembles Apple Music on iOS, with a floating glass tab bar and mini player.">
-<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1797015968";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
+<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1797016225";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
 
 <style>
 /* VOICE everyday app, calm and exact: My Bimax structure, iOS liquid glass surfaces
@@ -653,13 +653,33 @@ html.doom .mini .a{color:rgb(var(--doom))}
 html.doom #rp .rpc{box-shadow:0 0 30px rgb(var(--doom)/.45)}
 
 
-.kkfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;opacity:.9;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 78%);mask-image:linear-gradient(180deg,#000 55%,transparent 78%)}
-.doomin{position:fixed;inset:0;z-index:9999;pointer-events:none;display:flex;align-items:center;justify-content:center;animation:doomFlash 1.5s ease-out forwards;background:radial-gradient(circle at 50% 50%,rgb(61 255 143/.55),rgb(0 40 18/.85) 55%,rgb(0 0 0/.92))}
-.doomin.small{animation-duration:.8s;background:radial-gradient(circle at 50% 50%,rgb(61 255 143/.35),rgb(0 40 18/.4) 60%,transparent)}
-.doomin canvas{position:absolute;inset:0;width:100%;height:100%}
-.doomin b{position:relative;font-size:clamp(64px,22vw,180px);font-weight:900;letter-spacing:.08em;color:#eafff2;text-shadow:0 0 18px #3dff8f,0 0 60px #3dff8f,0 0 120px rgb(61 255 143/.6);animation:doomWord 1.5s cubic-bezier(.2,.9,.25,1) forwards}
-@keyframes doomFlash{0%{opacity:0}8%{opacity:1}60%{opacity:1}100%{opacity:0}}
-@keyframes doomWord{0%{transform:scale(1.9);opacity:0;filter:blur(8px)}14%{transform:scale(1);opacity:1;filter:none}70%{transform:scale(1.04);opacity:1}100%{transform:scale(1.12);opacity:0}}
+.kkfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;opacity:.62;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 78%);mask-image:linear-gradient(180deg,#000 55%,transparent 78%)}
+.doomin{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden;background:#010a04;animation:dzOut 1.9s ease forwards}
+.doomin.small{background:none;animation:dzOut .8s ease forwards}
+.doomin canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.8}
+.dz-rays{position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg at 50% 50%,rgb(61 255 143/.22) 0 4deg,transparent 4deg 12deg);animation:dzSpin 1.9s linear forwards;opacity:0;animation:dzRays 1.9s ease forwards}
+.dz-tone{position:absolute;inset:0;background-image:radial-gradient(circle,rgb(61 255 143/.55) 1.6px,transparent 2.2px);background-size:11px 11px;-webkit-mask-image:radial-gradient(circle at 50% 50%,transparent 18%,#000 75%);mask-image:radial-gradient(circle at 50% 50%,transparent 18%,#000 75%);opacity:.0;animation:dzTone 1.9s ease forwards}
+.doomin.small .dz-tone{animation:dzToneS .8s ease forwards}
+.dz-p{position:absolute;inset:0;background:#0b3a1d;border:6px solid #000;box-shadow:inset 0 0 0 3px #3dff8f}
+.dz-p::after{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgb(61 255 143/.5) 2px,transparent 2.6px);background-size:12px 12px}
+.dz-p.p1{clip-path:polygon(0 0,62% 0,38% 100%,0 100%);animation:dzP1 .62s cubic-bezier(.3,.9,.3,1) forwards}
+.dz-p.p2{clip-path:polygon(62% 0,100% 0,100% 55%,48% 55%);background:#0f4a26;animation:dzP2 .62s cubic-bezier(.3,.9,.3,1) .1s both}
+.dz-p.p3{clip-path:polygon(48% 55%,100% 55%,100% 100%,38% 100%);background:#072c15;animation:dzP3 .62s cubic-bezier(.3,.9,.3,1) .2s both}
+.dz-word{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.dz-word span{font-size:clamp(78px,26vw,220px);font-weight:900;font-style:italic;letter-spacing:.02em;line-height:1;transform:skew(-8deg) rotate(-4deg);
+  background:linear-gradient(180deg,#d9ffe8 0%,#6bff9f 45%,#17c25a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-text-stroke:clamp(4px,1.3vw,9px) #000;paint-order:stroke fill;filter:drop-shadow(clamp(5px,1.6vw,12px) clamp(5px,1.6vw,12px) 0 #000) drop-shadow(0 0 24px rgb(61 255 143/.55));
+  opacity:0;animation:dzSlam 1.9s cubic-bezier(.2,1.4,.35,1) .58s forwards}
+.dz-cap{position:absolute;left:50%;bottom:calc(50% - clamp(90px,22vw,190px));transform:translateX(-50%) rotate(-4deg);padding:6px 14px;background:#fff36b;color:#000;border:3px solid #000;font-weight:900;font-size:clamp(11px,3vw,15px);letter-spacing:.08em;box-shadow:5px 5px 0 #000;white-space:nowrap;max-width:86vw;overflow:hidden;text-overflow:ellipsis;opacity:0;animation:dzCap 1.9s ease .78s forwards}
+@keyframes dzOut{0%{opacity:1}78%{opacity:1}100%{opacity:0}}
+@keyframes dzRays{0%,30%{opacity:0;transform:rotate(0)}40%{opacity:1}100%{opacity:.8;transform:rotate(18deg)}}
+@keyframes dzTone{0%,30%{opacity:0;transform:scale(1.2)}45%{opacity:.9}100%{opacity:.6;transform:scale(1)}}
+@keyframes dzToneS{0%{opacity:0}30%{opacity:.6}100%{opacity:0}}
+@keyframes dzP1{0%{transform:translateX(-105%)}60%{transform:none}100%{transform:translateX(0);opacity:0}}
+@keyframes dzP2{0%{transform:translateY(-105%)}60%{transform:none}100%{opacity:0}}
+@keyframes dzP3{0%{transform:translateX(105%)}60%{transform:none}100%{opacity:0}}
+@keyframes dzSlam{0%{opacity:0;transform:skew(-8deg) rotate(-4deg) scale(2.6)}12%{opacity:1;transform:skew(-8deg) rotate(-4deg) scale(.94)}20%{transform:skew(-8deg) rotate(-4deg) scale(1.03)}70%{opacity:1;transform:skew(-8deg) rotate(-4deg) scale(1)}100%{opacity:0;transform:skew(-8deg) rotate(-4deg) scale(1.08)}}
+@keyframes dzCap{0%{opacity:0;transform:translateX(-50%) rotate(-4deg) translateY(14px)}15%{opacity:1;transform:translateX(-50%) rotate(-4deg)}70%{opacity:1}100%{opacity:0}}
 .pl .sl .fi,.pl .sl .kn,.pl .gb.big,.pl .gb.mid,.pl .pmeta .a,.mini{transition:background-color .8s,box-shadow .8s,color .8s,filter .8s}
 .kkfx{animation:kkIn 1s ease both}@keyframes kkIn{from{opacity:0}}
 </style>
@@ -1706,11 +1726,11 @@ const KK={cv:null,x:null,cl:[],raf:0,last:0};
 function kkCluster(W,H,burst){
   const side=Math.random();let x,y;
   if(burst){const a=Math.random()*Math.PI*2,r=Math.random()*Math.min(W,H)*.08;x=W/2+Math.cos(a)*r;y=H/2+Math.sin(a)*r}
-  else if(side<.4){x=Math.random()*W*.18;y=H*(.08+Math.random()*.55)}else if(side<.8){x=W-Math.random()*W*.18;y=H*(.08+Math.random()*.55)}else{x=W*(.15+Math.random()*.7);y=H*(.02+Math.random()*.1)}
-  const R=(burst?14:10)+Math.random()*(burst?40:34),n=6+((Math.random()*10)|0),dots=[];
-  for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,d=Math.pow(Math.random(),.7)*R;dots.push({ox:Math.cos(a)*d,oy:Math.sin(a)*d,r:2+Math.random()*R*.42,ph:Math.random()*6.3})}
-  const ang=burst?Math.random()*Math.PI*2:-Math.PI/2+(Math.random()-.5)*1.2,sp=burst?(160+Math.random()*420):(8+Math.random()*22);
-  return{x,y,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,dots,age:0,life:burst?(0.7+Math.random()*.6):(2.6+Math.random()*3),burst}
+  else if(side<.35){x=W*(.02+Math.random()*.2);y=H*(.06+Math.random()*.6)}else if(side<.7){x=W*(.78+Math.random()*.2);y=H*(.06+Math.random()*.6)}else{x=W*(.05+Math.random()*.9);y=H*(.03+Math.random()*.5)}
+  const R=burst?(10+Math.random()*26):(4+Math.random()*10),n=burst?(5+((Math.random()*8)|0)):(3+((Math.random()*5)|0)),dots=[];
+  for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,d=Math.pow(Math.random(),.6)*R*1.6;dots.push({ox:Math.cos(a)*d,oy:Math.sin(a)*d,r:(burst?2:1.2)+Math.random()*R*.38,ph:Math.random()*6.3})}
+  const ang=burst?Math.random()*Math.PI*2:-Math.PI/2+(Math.random()-.5)*1.6,sp=burst?(160+Math.random()*420):(4+Math.random()*10);
+  return{x,y,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,dots,age:0,life:burst?(0.7+Math.random()*.6):(4+Math.random()*4),burst}
 }
 function kkDraw(x,list,W,H,dt,t){
   x.clearRect(0,0,W,H);
@@ -1718,7 +1738,7 @@ function kkDraw(x,list,W,H,dt,t){
     const k=c.age/c.life,a=k<.18?k/.18:k>.7?Math.max(0,(1-k)/.3):1;if(a<=0)continue;
     x.globalAlpha=a;
     for(const d of c.dots){const r=d.r*(.85+.15*Math.sin(t*3+d.ph))*(c.burst?1+k*.6:1),px=c.x+d.ox,py=c.y+d.oy;
-      x.shadowColor='rgba(70,255,140,.95)';x.shadowBlur=r*1.6;x.fillStyle='#4dff8e';x.beginPath();x.arc(px,py,r,0,6.283);x.fill()}
+      x.shadowColor='rgba(70,255,140,.8)';x.shadowBlur=r*1.2;x.fillStyle='#4dff8e';x.beginPath();x.arc(px,py,r,0,6.283);x.fill()}
     x.shadowBlur=0;x.fillStyle='#010a04';
     for(const d of c.dots){const r=d.r*(.85+.15*Math.sin(t*3+d.ph))*(c.burst?1+k*.6:1);x.beginPath();x.arc(c.x+d.ox+r*.08,c.y+d.oy+r*.06,r*(.62+.12*Math.sin(d.ph*3)),0,6.283);x.fill()}
     x.fillStyle='#c8ffdc';for(const d of c.dots){if(d.r<5)continue;x.beginPath();x.arc(c.x+d.ox+d.r*1.15*Math.cos(d.ph),c.y+d.oy+d.r*1.15*Math.sin(d.ph),1.3,0,6.283);x.fill()}
@@ -1734,20 +1754,22 @@ function kkLoop(now){
   if(KK.cv.width!==Math.round(W*s)||KK.cv.height!==Math.round(H*s)){KK.cv.width=Math.round(W*s);KK.cv.height=Math.round(H*s);KK.x.setTransform(s,0,0,s,0,0)}
   const dt=Math.min(.05,KK.last?(now-KK.last)/1000:.016);KK.last=now;
   const beat=typeof band==='function'?band(.08):0;
-  if(KK.cl.filter(c=>!c.burst).length<(W>600?16:11)&&Math.random()<.08+beat*.25)KK.cl.push(kkCluster(W,H,false));
+  if(KK.cl.filter(c=>!c.burst).length<(W>600?22:15)&&Math.random()<.05+beat*.15)KK.cl.push(kkCluster(W,H,false));
   KK.cl=KK.cl.filter(c=>c.age<c.life);kkDraw(KK.x,KK.cl,W,H,dt,now/1000);
   KK.raf=requestAnimationFrame(kkLoop);
 }
 function kkStart(){if(!KK.raf){KK.last=0;KK.raf=requestAnimationFrame(kkLoop)}}
 function doomIntro(big){
-  if(reduce){return}
-  const ov=document.createElement('div');ov.className='doomin'+(big?'':' small');ov.innerHTML=`<canvas></canvas>${big?'<b>DOOM</b>':''}`;document.body.appendChild(ov);
-  const cv=ov.querySelector('canvas'),x=cv.getContext('2d'),W=innerWidth,H=innerHeight,s=Math.min(2,devicePixelRatio||1);cv.width=W*s;cv.height=H*s;x.setTransform(s,0,0,s,0,0);
-  const list=[];for(let i=0;i<(big?70:30);i++)list.push(kkCluster(W,H,true));
-  let t0=0,last=0;const dur=big?1500:800;
+  if(reduce)return;
+  const ov=document.createElement('div');ov.className='doomin'+(big?'':' small');
+  ov.innerHTML=big?`<div class="dz-rays"></div><div class="dz-p p1"></div><div class="dz-p p2"></div><div class="dz-p p3"></div><div class="dz-tone"></div><canvas></canvas><div class="dz-word"><span>DOOM</span></div><div class="dz-cap">NOW PLAYING · ${esc(byId(cur)?.title||'')}</div>`:`<div class="dz-tone"></div><canvas></canvas>`;
+  document.body.appendChild(ov);
+  const cv=ov.querySelector('canvas'),x=cv.getContext('2d'),W=innerWidth,H=innerHeight,s2=Math.min(2,devicePixelRatio||1);cv.width=W*s2;cv.height=H*s2;x.setTransform(s2,0,0,s2,0,0);
+  const list=[];const go=()=>{for(let i=0;i<(big?34:18);i++)list.push(kkCluster(W,H,true))};
+  let t0=0,last=0;const dur=big?1900:800;
   const f=now=>{if(!t0)t0=last=now;const dt=Math.min(.05,(now-last)/1000);last=now;kkDraw(x,list,W,H,dt,now/1000);if(now-t0<dur)requestAnimationFrame(f);else ov.remove()};
-  requestAnimationFrame(f);
-  if(big){const app=$('#player.on')||document.body;app.animate?.([{transform:'translate(0,0)'},{transform:'translate(-6px,3px)'},{transform:'translate(5px,-4px)'},{transform:'translate(-3px,2px)'},{transform:'translate(0,0)'}],{duration:380,delay:90,easing:'ease-out'})}
+  setTimeout(()=>{go();requestAnimationFrame(f)},big?620:0);
+  if(big){const app=$('#player.on')||$('#view');setTimeout(()=>app?.animate?.([{transform:'translate(0,0)'},{transform:'translate(-7px,4px)'},{transform:'translate(6px,-5px)'},{transform:'translate(-3px,2px)'},{transform:'translate(0,0)'}],{duration:320,easing:'ease-out'}),640)}
 }
 let doomWas=null;
 function doomCheck(t){
