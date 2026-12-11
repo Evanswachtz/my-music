@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>My Music</title>
 <meta name="claude:search" content="A local MP3 player with a liquid glass look, tinted by the colours of the song that is playing. Add MP3 files or a folder; it reads tags and cover art, keeps them in the browser, and plays them with a full-screen player you swipe down to close, a liquid visualizer around the cover, a queue, and playlists you can fill, reorder and edit. Resembles Apple Music on iOS, with a floating glass tab bar and mini player.">
-<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796964265";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
+<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1796964453";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
 
 <style>
 /* VOICE everyday app, calm and exact: My Bimax structure, iOS liquid glass surfaces
@@ -413,6 +413,79 @@ html.m-desktop .ph h1{font-size:clamp(40px,5.2vw,84px);font-weight:800;letter-sp
 html.m-desktop .ph .btns{justify-content:flex-start;margin-top:16px}
 html.m-desktop .hd h1{font-size:44px;font-weight:800;letter-spacing:-.03em}
 .mini .dx .sl{height:22px}.mini .dx .sl .tr{height:4px}.mini .dx .sl .kn{width:12px;height:12px;margin:-6px 0 0 -6px;opacity:0;transform:none!important;transition:opacity .15s}@media(hover:hover){.mini .dx .sl:hover .kn{opacity:1}.mini .dx .sl:hover .fi{background:rgb(var(--acc))}}.mini .dx .sl.drag .kn{opacity:1}
+
+/* ---------- desktop refinement: macOS / Spotify metrics (13px body, 28-32px sidebar rows, compact controls) ---------- */
+html.m-desktop body{font-size:13px}
+html.m-desktop nav{width:232px;padding:14px 8px 10px;border-radius:18px}
+html.m-desktop main{left:252px;padding:20px 28px 110px}
+html.m-desktop .view{max-width:none}
+html.m-desktop nav .brand{font-size:16px;padding:0 10px}
+html.m-desktop nav .nsub{font-size:11px;padding:0 10px;margin-bottom:10px}
+.m-desktop .side .si{min-height:30px;font-size:13px;gap:10px;padding:0 10px;border-radius:7px}
+.m-desktop .side .si svg{width:16px;height:16px}
+.m-desktop .side .sx{min-height:30px;margin-bottom:4px;border-radius:8px}
+.m-desktop .side .sh{font-size:11px;padding:16px 10px 4px;letter-spacing:.04em}
+.m-desktop .side .pa{width:20px;height:20px;border-radius:4px}
+/* header + controls */
+html.m-desktop .hd{flex-wrap:nowrap;align-items:center;gap:8px;margin:0 0 14px}
+html.m-desktop .hd>div:first-child{margin-right:auto}
+html.m-desktop .hd h1{font-size:28px;font-weight:700;letter-spacing:-.02em}
+html.m-desktop .hd .sub{font-size:12px;margin-top:2px}
+html.m-desktop .btn{min-height:30px;padding:0 13px;font-size:13px;gap:6px}
+html.m-desktop .btn svg{width:14px;height:14px}
+html.m-desktop .btn.round{width:32px;min-height:32px;padding:0}
+html.m-desktop .seg{padding:3px;margin-bottom:12px}
+html.m-desktop .seg button{height:26px;padding:0 14px;font-size:12.5px}
+html.m-desktop .seg .ind{top:3px;bottom:3px;left:3px}
+/* table */
+html.m-desktop .thead{font-size:11.5px;padding:0 8px 6px;gap:12px}
+html.m-desktop .thead .h0{width:32px}html.m-desktop .thead .ht{flex:2.2 1 0}html.m-desktop .thead .c{flex:1.4 1 0}
+html.m-desktop .row{min-height:44px;padding:4px 8px;gap:12px;border-radius:6px}
+html.m-desktop .row>.art{width:32px;height:32px;border-radius:4px}
+html.m-desktop .row>.n{width:32px;font-size:12px}
+html.m-desktop .row>.t{flex:2.2 1 0}html.m-desktop .row>.t .a{font-size:13px}
+html.m-desktop .row>.c{flex:1.4 1 0;font-size:12.5px}
+html.m-desktop .row>.d{font-size:12px}
+html.m-desktop .row>.ib{width:28px;height:28px}
+html.m-desktop .grp:has(.row:nth-child(2)) .row:nth-child(even){background:rgb(var(--ink)/.025)}
+@media(hover:hover){html.m-desktop .row:hover{background:rgb(var(--ink)/.07)!important}}
+/* grids */
+html.m-desktop .tiles{grid-template-columns:repeat(auto-fill,minmax(164px,1fr));gap:22px 18px}
+html.m-desktop .tile .art{border-radius:8px}
+html.m-desktop .tile .a{font-size:13px;margin-top:7px}html.m-desktop .tile .b{font-size:12px}
+/* detail header */
+html.m-desktop .ph{gap:24px;margin:4px 0 22px}
+html.m-desktop .ph .art{width:192px;border-radius:8px}
+html.m-desktop .ph h1{font-size:clamp(30px,3.6vw,56px);font-weight:800;letter-spacing:-.03em}
+html.m-desktop .ph .ds{font-size:13px}html.m-desktop .ph .sub{font-size:12px}
+html.m-desktop .ph .btns{margin-top:12px;gap:8px}
+html.m-desktop .ph .btn.pri{min-width:96px;min-height:32px;font-size:13px}
+html.m-desktop .ph .btn.round{width:32px;min-height:32px}
+html.m-desktop .back{font-size:13px;margin-bottom:8px}
+/* player bar */
+html.m-desktop:has(#mini.show) nav,html.m-desktop:has(#mini.show) #rp{bottom:88px}
+html.m-desktop .mini{height:66px;border-radius:16px;padding:0 14px 0 9px;grid-template-columns:minmax(180px,1fr) minmax(320px,540px) minmax(180px,1fr);gap:14px}
+html.m-desktop .mini [data-open-player] .art{width:46px;height:46px;border-radius:6px}
+html.m-desktop .mini .a{font-size:13px}html.m-desktop .mini .b{font-size:11.5px}
+.mini .dx .ib{width:30px;height:30px}
+.mini .dx .ib svg{width:16px;height:16px}
+.mini .dbtns{gap:8px}
+.mini .dbtns [data-c=prev] svg,.mini .dbtns [data-c=next] svg{width:18px;height:18px}
+.mini .dplay{width:32px!important;height:32px!important}.mini .dplay svg{width:16px!important;height:16px!important}
+.mini .dprog{font-size:10.5px;gap:8px}.mini .dprog span{min-width:32px}
+.mini .dvol{width:110px}
+.mini .drate{min-width:34px;font-size:11px}
+html.m-desktop .selbar{height:66px;border-radius:16px}
+/* now playing panel */
+#rp{width:288px;border-radius:18px;padding:14px}
+html.m-desktop.rpon main{right:308px}
+#rp .rph{margin-bottom:10px}#rp .rph .cap{font-size:11px;color:rgb(var(--mute));text-transform:uppercase;letter-spacing:.04em}#rp .rph b{font-size:13px;display:block;max-width:220px}
+#rp .rpc{border-radius:10px}
+#rp .rpt{margin:12px 2px 4px}#rp .rpt .a{font-size:17px}#rp .rpt .b{font-size:12px}
+#rp .rpq{border-radius:12px;padding:8px 4px 4px}
+#rp .rqh{font-size:13px}
+#rp .row{min-height:44px;padding:4px 6px;gap:10px}#rp .row .art{width:34px;height:34px;border-radius:4px}#rp .row .a{font-size:13px}#rp .row .b{font-size:11.5px}
+#rp .row .ib{width:26px;height:26px}
 </style>
 <div class="toast" id="toast"></div>
 <div class="drop" id="drop">Drop MP3s to add them</div>
@@ -1221,7 +1294,7 @@ function rpRender(){
   if(!el){el=document.createElement('aside');el.id='rp';el.className='rp';document.body.appendChild(el)}
   const t=byId(cur);if(!t)return;const u=coverURL(t),key=cur+'|'+queue.slice(qi,qi+60).join(',')+'|'+u;if(el.dataset.k===key)return;el.dataset.k=key;
   const up=queue.slice(qi+1,qi+60).map(byId).filter(Boolean);
-  el.innerHTML=`<div class="rph"><b>${esc(from||'Now playing')}</b><button class="ib" data-c="qview" aria-label="Close panel">${I('x',16)}</button></div>
+  el.innerHTML=`<div class="rph"><div><div class="cap">Now playing</div><b>${esc(from||'Library')}</b></div><button class="ib" data-c="qview" aria-label="Close panel">${I('x',16)}</button></div>
     <div class="rpc" data-open-player>${u?`<img src="${esc(u)}" alt="">`:art(t)}</div>
     <div class="rpt"><div><div class="a">${esc(t.title)}</div><div class="b">${esc(t.artist)}${t.album?' · '+esc(t.album):''}</div></div><button class="ib" data-m="${esc(t.id)}" aria-label="More">${I('more',18)}</button></div>
     <div class="rpq"><div class="rqh"><b>Up next</b>${up.length?`<button class="lnk" data-c="clearq">Clear</button>`:''}</div>
