@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>My Music</title>
 <meta name="claude:search" content="A local MP3 player with a liquid glass look, tinted by the colours of the song that is playing. Add MP3 files or a folder; it reads tags and cover art, keeps them in the browser, and plays them with a full-screen player you swipe down to close, a liquid visualizer around the cover, a queue, and playlists you can fill, reorder and edit. Resembles Apple Music on iOS, with a floating glass tab bar and mini player.">
-<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1797016657";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
+<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1797016797";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
 
 <style>
 /* VOICE everyday app, calm and exact: My Bimax structure, iOS liquid glass surfaces
@@ -655,21 +655,21 @@ html.doom #rp .rpc{box-shadow:0 0 30px rgb(var(--doom)/.45)}
 
 .kkfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;opacity:.62;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 78%);mask-image:linear-gradient(180deg,#000 55%,transparent 78%)}
 .doomin{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden}
-.doomin canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.75;animation:dzFade .9s ease forwards}
-.dz-bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgb(4 40 18/.72),rgb(1 12 5/.5) 70%);animation:dzFade .9s ease forwards}
+.doomin canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.75;animation:dzFade 1.5s ease forwards}
+.dz-bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgb(4 40 18/.72),rgb(1 12 5/.5) 70%);animation:dzFade 1.5s ease forwards}
 .doomin.small .dz-bg{background:radial-gradient(circle at 50% 50%,rgb(61 255 143/.18),transparent 65%);animation-duration:.7s}
-.dz-rays{position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg at 50% 50%,rgb(61 255 143/.14) 0 4deg,transparent 4deg 12deg);animation:dzSpin .9s linear forwards}
+.dz-rays{position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg at 50% 50%,rgb(61 255 143/.14) 0 4deg,transparent 4deg 12deg);animation:dzSpin 1.5s linear forwards}
 .dz-tone{position:absolute;inset:0;background-image:radial-gradient(circle,rgb(61 255 143/.35) 1.4px,transparent 2px);background-size:11px 11px;-webkit-mask-image:radial-gradient(circle at 50% 50%,transparent 22%,#000 80%);mask-image:radial-gradient(circle at 50% 50%,transparent 22%,#000 80%)}
 .dz-word{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .dz-word span{font-size:clamp(54px,16vw,130px);font-weight:900;font-style:italic;letter-spacing:.02em;line-height:1;
   background:linear-gradient(180deg,#d9ffe8 0%,#6bff9f 45%,#17c25a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
   -webkit-text-stroke:clamp(3px,.9vw,6px) #000;paint-order:stroke fill;filter:drop-shadow(clamp(4px,1.1vw,8px) clamp(4px,1.1vw,8px) 0 #000);
-  opacity:0;animation:dzSlam .95s cubic-bezier(.2,1.35,.35,1) forwards}
-.dz-cap{position:absolute;left:50%;top:calc(50% + clamp(44px,11vw,92px));transform:translateX(-50%) rotate(-3deg);padding:6px 14px;background:#fff36b;color:#000;border:3px solid #000;font-weight:900;font-size:clamp(11px,3vw,15px);letter-spacing:.06em;box-shadow:4px 4px 0 #000;white-space:nowrap;max-width:86vw;overflow:hidden;text-overflow:ellipsis;opacity:0;animation:dzCap 2.6s ease .15s forwards}
-@keyframes dzFade{0%{opacity:0}15%{opacity:1}70%{opacity:1}100%{opacity:0}}
+  opacity:0;animation:dzSlam 1.5s cubic-bezier(.2,1.35,.35,1) forwards}
+.dz-cap{position:absolute;left:50%;top:calc(50% + clamp(44px,11vw,92px));transform:translateX(-50%) rotate(-3deg);padding:6px 14px;background:#fff;color:#000;border:3px solid #000;font-weight:900;font-size:clamp(11px,3vw,15px);letter-spacing:.06em;box-shadow:4px 4px 0 #000;white-space:nowrap;max-width:86vw;overflow:hidden;text-overflow:ellipsis;opacity:0;animation:dzCap 1.35s ease .15s forwards}
+@keyframes dzFade{0%{opacity:0}10%{opacity:1}78%{opacity:1}100%{opacity:0}}
 @keyframes dzSpin{to{transform:rotate(14deg)}}
 @keyframes dzSlam{0%{opacity:0;transform:skew(-8deg) rotate(-4deg) scale(1.9)}16%{opacity:1;transform:skew(-8deg) rotate(-4deg) scale(.96)}26%{transform:skew(-8deg) rotate(-4deg) scale(1.02)}72%{opacity:1;transform:skew(-8deg) rotate(-4deg) scale(1)}100%{opacity:0;transform:skew(-8deg) rotate(-4deg) scale(1.05)}}
-@keyframes dzCap{0%{opacity:0;transform:translateX(-50%) rotate(-3deg) translateY(12px)}8%{opacity:1;transform:translateX(-50%) rotate(-3deg)}85%{opacity:1;transform:translateX(-50%) rotate(-3deg)}100%{opacity:0;transform:translateX(-50%) rotate(-3deg) translateY(-6px)}}
+@keyframes dzCap{0%{opacity:0;transform:translateX(-50%) rotate(-3deg) translateY(12px)}12%{opacity:1;transform:translateX(-50%) rotate(-3deg)}76%{opacity:1;transform:translateX(-50%) rotate(-3deg)}100%{opacity:0;transform:translateX(-50%) rotate(-3deg)}}
 .pl .sl .fi,.pl .sl .kn,.pl .gb.big,.pl .gb.mid,.pl .pmeta .a,.mini{transition:background-color .8s,box-shadow .8s,color .8s,filter .8s}
 .kkfx{animation:kkIn 1s ease both}@keyframes kkIn{from{opacity:0}}
 </style>
@@ -1779,10 +1779,10 @@ function doomIntro(big){
   document.body.appendChild(ov);
   const cv=ov.querySelector('canvas'),x=cv.getContext('2d'),W=innerWidth,H=innerHeight,s2=Math.min(2,devicePixelRatio||1);cv.width=W*s2;cv.height=H*s2;x.setTransform(s2,0,0,s2,0,0);
   const list=[];for(let i=0;i<(big?14:8);i++){const c=kkCluster(W,H,true);c.dots.forEach(d=>d.r*=.6);list.push(c)}
-  let t0=0,last=0;const fx=900;
+  let t0=0,last=0;const fx=1300;
   const f=now=>{if(!t0)t0=last=now;const dt=Math.min(.05,(now-last)/1000);last=now;if(now-t0<fx){kkDraw(x,list,W,H,dt,now/1000);requestAnimationFrame(f)}else x.clearRect(0,0,W,H)};
   requestAnimationFrame(f);
-  setTimeout(()=>ov.remove(),big?2700:800);
+  setTimeout(()=>ov.remove(),big?1550:800);
 }
 let doomWas=null;
 function doomCheck(t){
