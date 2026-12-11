@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>My Music</title>
 <meta name="claude:search" content="A local MP3 player with a liquid glass look, tinted by the colours of the song that is playing. Add MP3 files or a folder; it reads tags and cover art, keeps them in the browser, and plays them with a full-screen player you swipe down to close, a liquid visualizer around the cover, a queue, and playlists you can fill, reorder and edit. Resembles Apple Music on iOS, with a floating glass tab bar and mini player.">
-<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1797017170";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
+<script>/* reload when a newer version is on GitHub Pages */(function(){var V="1797026675";if(!/github\.io$/.test(location.hostname))return;function c(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==V&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}).catch(function(){})}c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()})})()</script>
 
 <style>
 /* VOICE everyday app, calm and exact: My Bimax structure, iOS liquid glass surfaces
@@ -744,12 +744,12 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- storage ---------- */
 const KEY='mymusic.v1';
-let S={lookup:true,tab:'library',lists:[],last:null,vol:1,rate:1,shuffle:false,repeat:'off',cover:'art',photos:true,sr:{on:false,speed:.85,reverb:.4}};
+let S={lookup:true,tab:'library',lists:[],last:null,vol:1,rate:1,shuffle:false,repeat:'off',cover:'art',photos:true,sr:{on:false,speed:.92,reverb:.4}};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 if(!['library','lists','search','more'].includes(S.tab))S.tab='library';
 S.lists.forEach(l=>{l.ids=l.ids||[];l.desc=l.desc||''});
 if(!S.coverV2){S.cover='art';S.coverV2=1}
-S.sr=Object.assign({on:false,speed:.85,reverb:.4},S.sr||{});
+S.sr=Object.assign({on:false,speed:.92,reverb:.4},S.sr||{});
 if(S.speed===undefined){if(S.sr.on){S.speed=S.sr.speed;S.pitch='drop';S.reverb=S.sr.reverb}else{S.speed=S.rate||1;S.pitch='keep';S.reverb=0}}
 let pendingAt=null,lastSave=0;const save=()=>{try{lastSave=Date.now();S.last=cur?{id:cur,t:(pendingAt!=null?pendingAt:au.currentTime)||0,queue,base,qi,from}:null;localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let db=null,tracks=[],demos=[];const mem=new Map(),covers=new Map();
@@ -1057,7 +1057,7 @@ function applyReverb(){
   if(FX.ctx){const n=FX.ctx.currentTime;FX.wet.gain.setTargetAtTime(S.reverb*1.5,n,.03);FX.dry.gain.setTargetAtTime(1-S.reverb*.35,n,.03)}
 }
 document.addEventListener('pointerdown',()=>{if(FX.out&&FX.out.paused&&!au.paused)FX.out.play().catch(()=>{});if(wantEngine()!=='el'&&engineOf(au)!==wantEngine())switchEngine();else if(FX.ctx&&FX.ctx.state!=='running')FX.ctx.resume().catch(()=>{})},{capture:true,passive:true});
-const SRP=[['normal','Normal',1,'keep',0],['light','Light',.92,'drop',.25],['classic','Classic',.85,'drop',.4],['deep','Deep',.78,'drop',.6]];
+const SRP=[['normal','Normal',1,'keep',0],['light','Light',.96,'drop',.25],['classic','Classic',.92,'drop',.4],['deep','Deep',.88,'drop',.6]];
 function srSheet(){
   const pc=()=>SRP.find(p=>Math.abs(S.speed-p[2])<.005&&S.pitch===p[3]&&Math.abs(S.reverb-p[4])<.005)?.[0];
   const body=()=>{const cur=pc();return `<div class="seg" role="tablist" style="display:grid;margin:0 0 14px">${SRP.map(([k,l])=>`<button class="${cur===k?'on':''}" data-srp="${k}">${l}</button>`).join('')}</div>
